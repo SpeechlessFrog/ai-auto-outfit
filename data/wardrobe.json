@@ -1,0 +1,872 @@
+{
+  "generated_at": "2026-12-04T21:51:20+08:00",
+  "source_dir": "raw_photos",
+  "total_items": 38,
+  "items": [
+    {
+      "id": "outer_001",
+      "source_file": "IMG_6451.JPG",
+      "name": "荧光黄绿超薄防晒衣",
+      "category": "外套",
+      "layer": "外层",
+      "color": "黄绿",
+      "fit": "宽松",
+      "style": [
+        "运动",
+        "户外",
+        "机能"
+      ],
+      "temp_range": [
+        22,
+        35
+      ],
+      "windproof": true,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "outer_002",
+      "source_file": "IMG_6475.JPG",
+      "name": "米白机能立领夹克",
+      "category": "外套",
+      "layer": "外层",
+      "color": "米白",
+      "fit": "微宽松",
+      "style": [
+        "机能",
+        "工装",
+        "简约"
+      ],
+      "temp_range": [
+        -6,
+        10
+      ],
+      "windproof": true,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "outer_003",
+      "source_file": "IMG_6453.JPG",
+      "name": "深蓝牛仔长袖衬衫",
+      "category": "外套",
+      "layer": "外层",
+      "color": "深蓝",
+      "fit": "宽松",
+      "style": [
+        "复古",
+        "工装"
+      ],
+      "temp_range": [
+        15,
+        26
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "outer_004",
+      "source_file": "IMG_6454.JPG",
+      "name": "浅蓝条纹短袖衬衫",
+      "category": "外套",
+      "layer": "外层",
+      "color": "浅蓝白条纹",
+      "fit": "宽松",
+      "style": [
+        "学院",
+        "休闲"
+      ],
+      "temp_range": [
+        20,
+        32
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "outer_005",
+      "source_file": "IMG_6457.JPG",
+      "name": "花灰Nike加绒拉链卫衣",
+      "category": "外套",
+      "layer": "外层",
+      "color": "花灰",
+      "fit": "微宽松",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        -2,
+        12
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "outer_006",
+      "source_file": "IMG_6467.JPG",
+      "name": "绿蓝格纹短袖衬衫",
+      "category": "外套",
+      "layer": "外层",
+      "color": "绿蓝格纹",
+      "fit": "宽松",
+      "style": [
+        "复古",
+        "休闲"
+      ],
+      "temp_range": [
+        18,
+        32
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_001",
+      "source_file": "IMG_6434.JPG",
+      "name": "军绿落肩短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "军绿",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "街头"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_002",
+      "source_file": "IMG_6436.JPG",
+      "name": "浅蓝圆领短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "浅蓝",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "清新"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_003",
+      "source_file": "IMG_6437.JPG",
+      "name": "奶白手绘小狗短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "奶白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "简约"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_005",
+      "source_file": "IMG_6439.JPG",
+      "name": "白色CHILD HOOD短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "日系"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_006",
+      "source_file": "IMG_6443.JPG",
+      "name": "米白SUPERBOY短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "米白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "复古"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_007",
+      "source_file": "IMG_6444.JPG",
+      "name": "米白大树印花短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "米白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "文艺"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_008",
+      "source_file": "IMG_6445.JPG",
+      "name": "白色Trip印花短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "街头"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_009",
+      "source_file": "IMG_6448.JPG",
+      "name": "灰紫扎染短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "灰紫",
+      "fit": "宽松",
+      "style": [
+        "潮流",
+        "复古"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_010",
+      "source_file": "IMG_6450.JPG",
+      "name": "芥末绿人物印花T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "芥末绿",
+      "fit": "宽松",
+      "style": [
+        "复古",
+        "文艺"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_011",
+      "source_file": "IMG_6452.JPG",
+      "name": "雾蓝马球刺绣Polo衫",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "雾蓝",
+      "fit": "合身",
+      "style": [
+        "简约",
+        "商务休闲"
+      ],
+      "temp_range": [
+        16,
+        28
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_015",
+      "source_file": "IMG_6459.JPG",
+      "name": "白色长袖打底T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "白",
+      "fit": "合身",
+      "style": [
+        "简约",
+        "基础"
+      ],
+      "temp_range": [
+        14,
+        26
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_016",
+      "source_file": "IMG_6461.JPG",
+      "name": "炭灰Jordan长袖卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "炭灰",
+      "fit": "微宽松",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        8,
+        20
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_017",
+      "source_file": "IMG_6462.JPG",
+      "name": "白色绿格小熊长袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "街头"
+      ],
+      "temp_range": [
+        14,
+        26
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_018",
+      "source_file": "IMG_6466.JPG",
+      "name": "深灰GIANTS圆领卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "深灰",
+      "fit": "微宽松",
+      "style": [
+        "复古",
+        "运动"
+      ],
+      "temp_range": [
+        6,
+        18
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_020",
+      "source_file": "IMG_6468.JPG",
+      "name": "奶白GLASGOW连帽卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "奶白",
+      "fit": "微宽松",
+      "style": [
+        "学院",
+        "复古"
+      ],
+      "temp_range": [
+        6,
+        18
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_021",
+      "source_file": "IMG_6469.JPG",
+      "name": "米白人物插画卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "米白",
+      "fit": "宽松",
+      "style": [
+        "潮流",
+        "艺术"
+      ],
+      "temp_range": [
+        3,
+        17
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_022",
+      "source_file": "IMG_6470.JPG",
+      "name": "花灰无袖连帽卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "花灰",
+      "fit": "合身",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        10,
+        22
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_023",
+      "source_file": "IMG_6471.JPG",
+      "name": "白色MENTAL POWERS长袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "白",
+      "fit": "微宽松",
+      "style": [
+        "简约",
+        "街头"
+      ],
+      "temp_range": [
+        14,
+        26
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_024",
+      "source_file": "IMG_6472.JPG",
+      "name": "紫色Nike圆领卫衣",
+      "category": "上衣",
+      "layer": "中层",
+      "color": "紫色",
+      "fit": "宽松",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        10,
+        22
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_025",
+      "source_file": "IMG_6473.JPG",
+      "name": "深藏蓝向日葵短袖T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "深藏蓝",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "日系"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "top_026",
+      "source_file": "IMG_6474.JPG",
+      "name": "深藏蓝棕榈印花T恤",
+      "category": "上衣",
+      "layer": "内搭",
+      "color": "深藏蓝",
+      "fit": "宽松",
+      "style": [
+        "街头",
+        "度假"
+      ],
+      "temp_range": [
+        18,
+        30
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_001",
+      "source_file": "IMG_6440.JPG",
+      "name": "花灰字母满印短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "花灰",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "运动"
+      ],
+      "temp_range": [
+        20,
+        33
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_002",
+      "source_file": "IMG_6442.JPG",
+      "name": "浅花灰Nike束脚卫裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "浅花灰",
+      "fit": "微宽松",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        5,
+        20
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_003",
+      "source_file": "IMG_6446.JPG",
+      "name": "藏蓝运动短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "藏蓝",
+      "fit": "宽松",
+      "style": [
+        "运动",
+        "沙滩"
+      ],
+      "temp_range": [
+        22,
+        35
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_004",
+      "source_file": "IMG_6449.JPG",
+      "name": "深蓝牛仔抽绳短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "深蓝",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "复古"
+      ],
+      "temp_range": [
+        22,
+        34
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_005",
+      "source_file": "IMG_6455.JPG",
+      "name": "浅花灰薄款直筒卫裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "浅花灰",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "运动"
+      ],
+      "temp_range": [
+        12,
+        26
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_006",
+      "source_file": "IMG_6456.JPG",
+      "name": "米白针织抽绳短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "米白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "简约"
+      ],
+      "temp_range": [
+        20,
+        32
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_007",
+      "source_file": "IMG_6460.JPG",
+      "name": "黑色Nike束脚卫裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "黑",
+      "fit": "微宽松",
+      "style": [
+        "运动",
+        "街头"
+      ],
+      "temp_range": [
+        3,
+        18
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_008",
+      "source_file": "IMG_6463.JPG",
+      "name": "白色彩虹抽绳短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "白",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "运动"
+      ],
+      "temp_range": [
+        20,
+        32
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_009",
+      "source_file": "IMG_6464.JPG",
+      "name": "花灰Nike针织短裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "花灰",
+      "fit": "宽松",
+      "style": [
+        "运动",
+        "休闲"
+      ],
+      "temp_range": [
+        20,
+        32
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_010",
+      "source_file": "IMG_6465.JPG",
+      "name": "黑色Nike火焰标卫裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "黑",
+      "fit": "微宽松",
+      "style": [
+        "运动",
+        "街头"
+      ],
+      "temp_range": [
+        3,
+        18
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    },
+    {
+      "id": "bottom_011",
+      "source_file": "IMG_6438.JPG",
+      "name": "白灰渐变抽绳卫裤",
+      "category": "裤子",
+      "layer": "下装",
+      "color": "白灰渐变",
+      "fit": "宽松",
+      "style": [
+        "休闲",
+        "运动"
+      ],
+      "temp_range": [
+        8,
+        22
+      ],
+      "windproof": false,
+      "waterproof": false,
+      "available": true
+    }
+  ],
+  "scan_report": {
+    "total_files": 40,
+    "recognized_items": 38,
+    "skipped": [
+      {
+        "file": "IMG_6458.JPG",
+        "reason": "全黑废片：整幅像素最大亮度仅 37/255，提亮后无任何可辨认内容（疑似镜头遮挡或口袋误拍）"
+      }
+    ],
+    "duplicates": [
+      {
+        "file": "IMG_6441.JPG",
+        "same_as": "IMG_6440.JPG",
+        "reason": "同款同色同印花的灰色字母满印短裤，判断为同一件的第二次拍摄，已合并为 bottom_001"
+      }
+    ],
+    "not_found": [
+      "未发现以鞋子为主体的照片（部分照片背景里出现过运动鞋，但非拍摄对象）",
+      "未发现配饰类单品"
+    ],
+    "version": 2,
+    "id_changes": [
+      {
+        "from": "top_004",
+        "to": "bottom_011",
+        "file": "IMG_6438.JPG",
+        "reason": "归类变更"
+      },
+      {
+        "from": "top_012",
+        "to": "outer_003",
+        "file": "IMG_6453.JPG",
+        "reason": "归类变更"
+      },
+      {
+        "from": "top_013",
+        "to": "outer_004",
+        "file": "IMG_6454.JPG",
+        "reason": "归类变更"
+      },
+      {
+        "from": "top_014",
+        "to": "outer_005",
+        "file": "IMG_6457.JPG",
+        "reason": "归类变更"
+      },
+      {
+        "from": "top_019",
+        "to": "outer_006",
+        "file": "IMG_6467.JPG",
+        "reason": "归类变更"
+      }
+    ],
+    "corrections": [
+      {
+        "id": "bottom_011",
+        "file": "IMG_6438",
+        "change": "更正品类：卫衣 → 卫裤（下装），改名「白灰渐变抽绳卫裤」"
+      },
+      {
+        "id": "outer_003",
+        "file": "IMG_6453",
+        "change": "上衣 → 外套（薄款牛仔外穿衬衫），温度 10~24℃ → 15~26℃"
+      },
+      {
+        "id": "outer_004",
+        "file": "IMG_6454",
+        "change": "上衣 → 外套（很薄），温度 18~30℃ → 20~32℃"
+      },
+      {
+        "id": "outer_005",
+        "file": "IMG_6457",
+        "change": "上衣 → 外套；棉绒内里、特别厚，温度 6~18℃ → -2~12℃"
+      },
+      {
+        "id": "outer_006",
+        "file": "IMG_6467",
+        "change": "上衣 → 外套，温度 18~30℃ → 18~32℃"
+      },
+      {
+        "id": "outer_002",
+        "file": "IMG_6475",
+        "change": "全衣橱最厚：温度 8~22℃ → -6~10℃"
+      },
+      {
+        "id": "top_021",
+        "file": "IMG_6469",
+        "change": "偏厚：温度 8~20℃ → 3~17℃"
+      },
+      {
+        "id": "top_024",
+        "file": "IMG_6472",
+        "change": "偏薄且不太防风：温度 8~20℃ → 10~22℃"
+      },
+      {
+        "id": "bottom_005",
+        "file": "IMG_6455",
+        "change": "最薄的长裤：温度 5~20℃ → 12~26℃"
+      }
+    ]
+  },
+  "version": 2,
+  "updated_at": "2026-12-04T22:06:18+08:00"
+}

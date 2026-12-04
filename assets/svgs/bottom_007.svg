@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- 柔和磨砂炭黑卫裤面料 -->
+    <linearGradient id="blkGrad" x1="16%" y1="6%" x2="84%" y2="94%">
+      <stop offset="0%" stop-color="#353942"/>
+      <stop offset="48%" stop-color="#252830"/>
+      <stop offset="100%" stop-color="#191B21"/>
+    </linearGradient>
+    <linearGradient id="blkWaist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2F333B"/>
+      <stop offset="100%" stop-color="#1E2027"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 后腰内衬与白色NIKE领标 -->
+    <path d="M84,33 Q150,24 216,33 L215,44 Q150,38 85,44 Z" fill="#181A20" stroke="#0D0F13" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="142" y="29.5" width="16" height="8.5" rx="1.2" fill="#F2F4F7" stroke="#6E7480" stroke-width="0.6"/>
+    <path d="M145.5,34.5 C145,35.8 146.2,36.6 148,36 L154.5,33.4 L148.6,34.8 C147.2,35.1 146.4,34.6 146.7,33.6 Z" fill="#23262E"/>
+
+    <!-- 黑色微宽松束脚卫裤主体（裤管微盈润、脚踝自然堆褶收口） -->
+    <path d="M83,35 L217,35 C225,62 231,94 229,128 L216,255 C215,258 212,260 208,260 L181,260 C177,260 175,258 174,254 L154,128 C153,124 147,124 146,128 L126,254 C125,258 123,260 119,260 L92,260 C88,260 85,258 84,255 L71,128 C69,94 75,62 83,35 Z" fill="url(#blkGrad)" stroke="#0E1015" stroke-width="2.35" stroke-linejoin="round"/>
+
+    <!-- 右侧髋部（画面左外侧）实拍标志性米白撞色外露拉链 -->
+    <path d="M80,61 C76,80 74,98 75,118" stroke="#ECECE6" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M80,61 C76,80 74,98 75,118" stroke="#9AA1AC" stroke-width="1.6" stroke-dasharray="1.8,1.8" stroke-linecap="butt"/>
+    <rect x="72.5" y="116" width="3.8" height="6.5" rx="1" fill="#D5D9E0" stroke="#363B45" stroke-width="0.8"/>
+
+    <!-- 左侧中段外侧缝（画面右）实拍白色竖向小织标 -->
+    <path d="M227,148 L232,148.5 L231,164 L226,163.5 Z" fill="#EAECEF" stroke="#2D313A" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="229" y1="151" x2="228.4" y2="161" stroke="#6E7480" stroke-width="0.7" stroke-dasharray="1.5,1.2"/>
+
+    <!-- 双侧竖向嵌线口袋 -->
+    <rect x="86" y="66" width="8.5" height="52" rx="1.8" fill="#1D2027" stroke="#3E4350" stroke-width="1.2"/>
+    <rect x="205.5" y="66" width="8.5" height="52" rx="1.8" fill="#1D2027" stroke="#3E4350" stroke-width="1.2"/>
+
+    <!-- 松紧抽褶腰头 -->
+    <path d="M82,34 Q150,41 218,34 L220,54 Q150,61 80,54 Z" fill="url(#blkWaist)" stroke="#0E1015" stroke-width="2.15" stroke-linejoin="round"/>
+    <path d="M83,41 Q150,48 217,41" stroke="#4D5362" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.55"/>
+    <path d="M82,48 Q150,55 218,48" stroke="#4D5362" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.55"/>
+    <g stroke="#4D5362" stroke-width="0.95" stroke-linecap="round" opacity="0.42">
+      <line x1="96" y1="38" x2="95" y2="53"/>
+      <line x1="112" y1="39" x2="111" y2="54"/>
+      <line x1="128" y1="40" x2="127" y2="55"/>
+      <line x1="172" y1="40" x2="173" y2="55"/>
+      <line x1="188" y1="39" x2="189" y2="54"/>
+      <line x1="204" y1="38" x2="205" y2="53"/>
+    </g>
+
+    <!-- 中缝与黑色面料微光泽垂褶 -->
+    <path d="M150,57 L150,126" stroke="#454B59" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M104,120 C101,168 99,210 98,246" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.11"/>
+    <path d="M196,120 C199,168 201,210 202,246" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.11"/>
+    <path d="M126,158 C122,192 118,224 116,248" stroke="#090A0D" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+    <path d="M174,158 C178,192 182,224 184,248" stroke="#090A0D" stroke-width="2.2" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- 松紧束脚口（圆润微收松紧褶口） -->
+    <path d="M89,257 L121,257 L119,271 C118,273 116,274 113,274 L97,274 C94,274 92,273 91,271 Z" fill="url(#blkWaist)" stroke="#0E1015" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M179,257 L211,257 L209,271 C208,273 206,274 203,274 L187,274 C184,274 182,273 181,271 Z" fill="url(#blkWaist)" stroke="#0E1015" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#4D5362" stroke-width="1" stroke-linecap="round" opacity="0.48">
+      <line x1="97" y1="260" x2="97" y2="271"/>
+      <line x1="105" y1="260" x2="105" y2="271"/>
+      <line x1="113" y1="260" x2="113" y2="271"/>
+      <line x1="187" y1="260" x2="187" y2="271"/>
+      <line x1="195" y1="260" x2="195" y2="271"/>
+      <line x1="203" y1="260" x2="203" y2="271"/>
+    </g>
+
+    <!-- 黑色圆抽绳（实拍腰间微打结垂坠） -->
+    <path d="M144,49 C142,64 148,72 154,70 C159,68 159,58 155,49" stroke="#4A505E" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M144,49 C142,64 148,72 154,70 C159,68 159,58 155,49" stroke="#181A20" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M148,68 C147,96 147,122 147,142" stroke="#4A505E" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M148,68 C147,96 147,122 147,142" stroke="#181A20" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M153,68 C156,74 159,80 162,85" stroke="#4A505E" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M153,68 C156,74 159,80 162,85" stroke="#181A20" stroke-width="2.1" stroke-linecap="round"/>
+    <circle cx="151" cy="69" r="3" fill="#181A20" stroke="#4A505E" stroke-width="0.9"/>
+
+    <!-- 右大腿上部（画面左袋口下）实拍白色小Swoosh刺绣 -->
+    <path d="M88.5,127.5 C86.5,130.5 88.8,132.8 93.2,131.6 L105.5,127.6 L94.2,129.4 C91.4,129.8 89.8,128.9 90.4,126.8 C89.5,127 88.9,127.2 88.5,127.5 Z" fill="#F2F5FA"/>
+
+    <!-- 左小腿下摆（画面右脚踝上方）实拍大竖白Swoosh + 竖排NIKE + 橙红十字点缀 -->
+    <g transform="translate(177,204)">
+      <!-- 大号流畅白色竖弯Swoosh -->
+      <path d="M10,12 C16,22 21,35 19.5,44.5 C18.2,49.8 12.2,52.5 6.8,49.5 C2.5,47.2 0.8,43 2.5,39.8 C4.6,42.5 8.4,43.8 11.4,42.2 C14.2,40.6 14.2,35.5 12.6,27.5 C11.4,21.5 10,16 10,12 Z" fill="#E6EEF8"/>
+      <!-- 右侧竖排 NIKE 字样 -->
+      <text transform="translate(29,33.5) rotate(-86)" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="7.8" letter-spacing="0.4" fill="#E6EEF8">NIKE</text>
+      <!-- 顶部微字块与橙红十字点缀 -->
+      <rect x="25.5" y="13" width="5" height="6" rx="0.8" fill="#8C97AB" opacity="0.85"/>
+      <line x1="26.5" y1="15" x2="29.5" y2="15" stroke="#1E2128" stroke-width="0.8"/>
+      <line x1="26.5" y1="17" x2="29.5" y2="17" stroke="#1E2128" stroke-width="0.8"/>
+      <path d="M28,8.5 L28,11.5 M26.5,10 L29.5,10" stroke="#E55840" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="28" cy="21" r="1.05" fill="#E6EEF8"/>
+    </g>
+  </g>
+</svg>

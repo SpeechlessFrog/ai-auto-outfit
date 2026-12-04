@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- 温润米白色针织棉 -->
+    <linearGradient id="creamGrad" x1="15%" y1="6%" x2="85%" y2="94%">
+      <stop offset="0%" stop-color="#FAF8F2"/>
+      <stop offset="52%" stop-color="#F1EEE6"/>
+      <stop offset="100%" stop-color="#E4E0D5"/>
+    </linearGradient>
+    <linearGradient id="waistCream" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3EB"/>
+      <stop offset="100%" stop-color="#E6E2D7"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 后腰内衬弧面 -->
+    <path d="M74,56 Q150,47 226,56 L225,68 Q150,62 75,68 Z" fill="#DDD8CC" stroke="#535048" stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- 宽松米白针织短裤主体 -->
+    <path d="M73,58 C70,60 67,65 66,72 L50,231 C50,236 53,240 59,240 L134,243 C139,243 143,239 144,232 L150,164 L156,232 C157,239 161,243 166,243 L241,240 C247,240 250,236 250,231 L234,72 C233,65 230,60 227,58 Z" fill="url(#creamGrad)" stroke="#535048" stroke-width="2.3" stroke-linejoin="round"/>
+
+    <!-- 柔和面料垂坠褶皱 -->
+    <path d="M90,104 C87,148 84,190 82,226" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M210,104 C213,148 216,190 218,226" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M132,160 C128,188 126,214 126,234" stroke="#A6A092" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+    <path d="M168,160 C172,188 174,214 174,234" stroke="#A6A092" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+
+    <!-- 松紧抽褶腰头 -->
+    <path d="M72,57 Q150,64 228,57 L230,80 Q150,87 70,80 Z" fill="url(#waistCream)" stroke="#535048" stroke-width="2.15" stroke-linejoin="round"/>
+    <path d="M73,65 Q150,72 227,65" stroke="#535048" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.3"/>
+    <path d="M72,73 Q150,80 228,73" stroke="#535048" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.3"/>
+    <g stroke="#535048" stroke-width="0.9" stroke-linecap="round" opacity="0.22">
+      <line x1="88" y1="60" x2="87" y2="79"/>
+      <line x1="106" y1="62" x2="105" y2="80"/>
+      <line x1="124" y1="63" x2="123" y2="81"/>
+      <line x1="176" y1="63" x2="177" y2="81"/>
+      <line x1="194" y1="62" x2="195" y2="80"/>
+      <line x1="212" y1="60" x2="213" y2="79"/>
+    </g>
+
+    <!-- 斜插侧口袋与双明线 + 假门襟弧线 -->
+    <path d="M76,82 C72,102 66,118 61,132" stroke="#535048" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M81,82 C77,104 71,120 65,134" stroke="#535048" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.32"/>
+    <path d="M224,82 C228,102 234,118 239,132" stroke="#535048" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/>
+    <path d="M219,82 C223,104 229,120 235,134" stroke="#535048" stroke-width="0.9" stroke-dasharray="2.5,2" opacity="0.32"/>
+    <path d="M150,84 L150,164" stroke="#535048" stroke-width="1.4" opacity="0.36"/>
+    <path d="M150,86 L158,86 L158,136 C158,144 154,148 150,150" stroke="#535048" stroke-width="1" stroke-dasharray="3,2.4" opacity="0.28"/>
+
+    <!-- 裤脚车线 -->
+    <path d="M53,230 L142,233" stroke="#535048" stroke-width="1.15" stroke-dasharray="3.2,2.4" opacity="0.34"/>
+    <path d="M158,233 L247,230" stroke="#535048" stroke-width="1.15" stroke-dasharray="3.2,2.4" opacity="0.34"/>
+
+    <!-- 米白扁织带抽绳 + 实拍哑光黑色小绳头 -->
+    <path d="M142,74 C144,102 145,126 144,148" stroke="#C0BBB0" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M142,74 C144,102 145,126 144,148" stroke="#F8F6F0" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M158,74 C156,104 156,134 157,158" stroke="#C0BBB0" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M158,74 C156,104 156,134 157,158" stroke="#F8F6F0" stroke-width="3.6" stroke-linecap="round"/>
+    <!-- 黑色小绳头 -->
+    <rect x="142.4" y="146" width="3.2" height="8" rx="1.1" fill="#1E2128"/>
+    <rect x="155.4" y="156" width="3.2" height="8" rx="1.1" fill="#1E2128"/>
+
+    <!-- 左侧大腿（画面右）实拍黑色花体 "Reanly" + 矩形织标贴布 "MIND STYLE" -->
+    <g transform="translate(202,164) rotate(-8)">
+      <text x="0" y="-4" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="11.5" fill="#23262C">Reanly</text>
+      <!-- 织标小方贴布 -->
+      <rect x="-15" y="1" width="30" height="12.5" rx="1.2" fill="#EAE6DC" stroke="#B7B2A6" stroke-width="0.85"/>
+      <!-- 左侧深色底 MIND -->
+      <rect x="-12.5" y="3.2" width="13.5" height="5.4" rx="0.6" fill="#23272F"/>
+      <text x="-5.8" y="7.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="4.3" fill="#F5F3EC">MIND</text>
+      <!-- 右侧小点与 STYLE -->
+      <circle cx="4" cy="4.4" r="0.55" fill="#464A52"/>
+      <circle cx="6.5" cy="4.4" r="0.55" fill="#464A52"/>
+      <circle cx="9" cy="4.4" r="0.55" fill="#464A52"/>
+      <text x="6.5" y="10.8" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="4.2" fill="#262A32">STYLE</text>
+      <line x1="-12" y1="10.6" x2="-1" y2="10.6" stroke="#6E727A" stroke-width="0.7" opacity="0.7"/>
+    </g>
+  </g>
+</svg>

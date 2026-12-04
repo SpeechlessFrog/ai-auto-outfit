@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- 实拍带靛蓝紫调的藏蓝轻薄梭织尼龙短裤 -->
+    <linearGradient id="navyGrad" x1="14%" y1="6%" x2="86%" y2="94%">
+      <stop offset="0%" stop-color="#545B98"/>
+      <stop offset="50%" stop-color="#434982"/>
+      <stop offset="100%" stop-color="#333869"/>
+    </linearGradient>
+    <linearGradient id="waistNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A518A"/>
+      <stop offset="100%" stop-color="#363C6E"/>
+    </linearGradient>
+    <linearGradient id="limeLining" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ACC84D"/>
+      <stop offset="100%" stop-color="#8FA938"/>
+    </linearGradient>
+    <linearGradient id="cargoFlap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58609E"/>
+      <stop offset="100%" stop-color="#3D4378"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 标志性牛油果绿后腰内衬 + 冰蓝白内边条（充分展现实拍亮点） -->
+    <path d="M72,58 Q150,39 228,58 L225,84 Q150,74 75,84 Z" fill="url(#limeLining)" stroke="#212547" stroke-width="2.1" stroke-linejoin="round"/>
+    <g stroke="#6C8329" stroke-width="1" stroke-linecap="round" opacity="0.45">
+      <line x1="94" y1="53" x2="94" y2="71"/>
+      <line x1="112" y1="49" x2="112" y2="69"/>
+      <line x1="130" y1="47" x2="130" y2="68"/>
+      <line x1="150" y1="46" x2="150" y2="67"/>
+      <line x1="170" y1="47" x2="170" y2="68"/>
+      <line x1="188" y1="49" x2="188" y2="69"/>
+      <line x1="206" y1="53" x2="206" y2="71"/>
+    </g>
+    <!-- 内侧浅冰蓝白边条 -->
+    <path d="M84,68 Q150,61 216,68" stroke="#E0ECF6" stroke-width="3.4" stroke-linecap="round"/>
+
+    <!-- 短裤主体（运动梭织工装短裤，利落偏短版型） -->
+    <path d="M72,62 C68,66 64,78 60,104 L46,214 C46,220 50,224 55,226 L126,238 C132,239 136,235 138,229 L150,174 L162,229 C164,235 168,239 174,238 L245,226 C250,224 254,220 254,214 L240,104 C236,78 232,66 228,62 Z" fill="url(#navyGrad)" stroke="#212547" stroke-width="2.35" stroke-linejoin="round"/>
+
+    <!-- 轻薄梭织微皱折高光 -->
+    <path d="M82,126 C96,138 110,148 126,154" stroke="#7E87CA" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+    <path d="M218,126 C204,138 190,148 174,154" stroke="#7E87CA" stroke-width="1.8" stroke-linecap="round" opacity="0.24"/>
+    <path d="M74,205 C96,211 116,215 134,217" stroke="#8993D6" stroke-width="2.2" stroke-linecap="round" opacity="0.2"/>
+    <path d="M226,205 C204,211 184,215 166,217" stroke="#8993D6" stroke-width="2.2" stroke-linecap="round" opacity="0.2"/>
+
+    <!-- 下摆斜向拼接缝线 -->
+    <path d="M138,214 C122,208 104,205 84,206" stroke="#212547" stroke-width="1.3" opacity="0.45"/>
+    <path d="M162,214 C178,208 196,205 216,206" stroke="#212547" stroke-width="1.3" opacity="0.45"/>
+
+    <!-- 两侧立体工装贴袋 + 翻盖 + 浅冰蓝圆润小织带提耳 -->
+    <path d="M55,148 L84,158 C86,162 84,196 80,210 L49,202 Z" fill="#3D4376" stroke="#212547" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M56,144 L86,154 C87,164 81,173 72,172 L52,164 Z" fill="url(#cargoFlap)" stroke="#212547" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="48.5" y="164" width="4.8" height="9" rx="2.2" transform="rotate(8 51 168)" fill="#DCE8F4" stroke="#2D355C" stroke-width="1.1"/>
+    <line x1="81" y1="154" x2="86" y2="156" stroke="#ACC84D" stroke-width="1.5" stroke-linecap="round"/>
+
+    <path d="M245,148 L216,158 C214,162 216,196 220,210 L251,202 Z" fill="#3D4376" stroke="#212547" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M244,144 L214,154 C213,164 219,173 228,172 L248,164 Z" fill="url(#cargoFlap)" stroke="#212547" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="246.7" y="164" width="4.8" height="9" rx="2.2" transform="rotate(-8 249 168)" fill="#DCE8F4" stroke="#2D355C" stroke-width="1.1"/>
+    <line x1="219" y1="154" x2="214" y2="156" stroke="#ACC84D" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- 上方斜插口袋 + 绿色加固枣结 -->
+    <path d="M76,90 L57,124" stroke="#212547" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <path d="M224,90 L243,124" stroke="#212547" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+    <line x1="74" y1="90" x2="78" y2="92" stroke="#ACC84D" stroke-width="1.6" stroke-linecap="round"/>
+    <line x1="226" y1="90" x2="222" y2="92" stroke="#ACC84D" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- 前腰藏蓝松紧腰头 + 顶部细微绿色滚边 -->
+    <path d="M71,61 Q150,77 229,61 L231,83 Q150,99 69,83 Z" fill="url(#waistNavy)" stroke="#212547" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M74,63 Q150,79 226,63" stroke="#ACC84D" stroke-width="1.6" stroke-dasharray="2.4,2" stroke-linecap="round" opacity="0.92"/>
+    <path d="M72,72 Q150,88 228,72" stroke="#212547" stroke-width="1" stroke-dasharray="3.5,3" opacity="0.45"/>
+    <g stroke="#212547" stroke-width="1" stroke-linecap="round" opacity="0.38">
+      <line x1="88" y1="68" x2="86" y2="84"/>
+      <line x1="106" y1="72" x2="104" y2="88"/>
+      <line x1="124" y1="75" x2="123" y2="91"/>
+      <line x1="176" y1="75" x2="177" y2="91"/>
+      <line x1="194" y1="72" x2="196" y2="88"/>
+      <line x1="212" y1="68" x2="214" y2="84"/>
+    </g>
+
+    <!-- 中缝与裤脚车线 -->
+    <path d="M150,91 L150,174" stroke="#212547" stroke-width="1.5" opacity="0.5"/>
+    <path d="M51,218 L131,231" stroke="#212547" stroke-width="1.2" stroke-dasharray="3,2.5" opacity="0.42"/>
+    <path d="M249,218 L169,231" stroke="#212547" stroke-width="1.2" stroke-dasharray="3,2.5" opacity="0.42"/>
+
+    <!-- 实拍粗扁冰白色抽绳 + 末端浅蓝圆头绳扣 -->
+    <path d="M142,84 C144,122 146,164 148,198" stroke="#93A5BF" stroke-width="6" stroke-linecap="round"/>
+    <path d="M142,84 C144,122 146,164 148,198" stroke="#F1F5F9" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M158,84 C156,118 155,152 154,180" stroke="#93A5BF" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M158,84 C156,118 155,152 154,180" stroke="#F1F5F9" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="148.2" cy="201" r="4.1" fill="#D5E5F5" stroke="#4D6287" stroke-width="1.15"/>
+  </g>
+</svg>

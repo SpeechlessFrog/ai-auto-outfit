@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.16"/>
+    </filter>
+    <!-- Washed charcoal / slate-black fleece matching real photo -->
+    <linearGradient id="charcoalGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#4A505B"/>
+      <stop offset="50%" stop-color="#3A3F4A"/>
+      <stop offset="100%" stop-color="#2C3039"/>
+    </linearGradient>
+    <linearGradient id="ribCharcoal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E434E"/>
+      <stop offset="100%" stop-color="#30343E"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M113,44 C130,36 170,36 187,44 C176,68 124,68 113,44 Z"
+          fill="#2A2E37" stroke="#181B21" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Signature white & red inner neck tape stripe (real photo detail) -->
+    <path d="M122,49.5 C138,54 162,54 178,49.5" fill="none" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M123,51.6 C138,55.8 162,55.8 177,51.6" fill="none" stroke="#D9232E" stroke-width="1.15" stroke-linecap="round"/>
+
+    <!-- Relaxed-fit charcoal crewneck sweatshirt body -->
+    <path d="M113,44 L76,56 C58,62 46,82 38,122 L23,225 C22,232 27,237 34,238 L55,240 C61,240 65,236 67,229 L82,145 L82,256 C82,262 86,266 93,266 L207,266 C214,266 218,262 218,256 L218,145 L233,229 C235,236 239,240 245,240 L266,238 C273,237 278,232 277,225 L262,122 C254,82 242,62 224,56 L187,44 C175,67 125,67 113,44 Z"
+          fill="url(#charcoalGrad)" stroke="#181B21" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M108,46 C122,74 178,74 192,46" fill="none" stroke="#181B21" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#3F4550" stroke-width="6.5"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#181B21" stroke-width="2"/>
+    <path d="M105,49 C120,79 180,79 195,49" fill="none" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.3"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M68,61 C69,88 76,118 82,145" stroke="#181B21" stroke-width="1.3" opacity="0.45" stroke-linecap="round"/>
+    <path d="M232,61 C231,88 224,118 218,145" stroke="#181B21" stroke-width="1.3" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Ribbed cuffs -->
+    <path d="M25,216 L67,221 L65,237 C63,239 59,240 55,240 L34,238 C28,237 24,233 23,227 Z"
+          fill="url(#ribCharcoal)" stroke="#181B21" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M275,216 L233,221 L235,237 C237,239 241,240 245,240 L266,238 C272,237 276,233 277,227 Z"
+          fill="url(#ribCharcoal)" stroke="#181B21" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35,219 L33,237 M46,220 L44,238 M57,221 L55,239" stroke="#181B21" stroke-width="0.9" opacity="0.4"/>
+    <path d="M265,219 L267,237 M254,220 L256,238 M243,221 L245,239" stroke="#181B21" stroke-width="0.9" opacity="0.4"/>
+
+    <!-- Ribbed bottom waistband hem -->
+    <rect x="82" y="246" width="136" height="20" rx="5" fill="url(#ribCharcoal)" stroke="#181B21" stroke-width="2.1"/>
+    <path d="M98,247 V265 M114,247 V265 M130,247 V265 M146,247 V265 M162,247 V265 M178,247 V265 M194,247 V265"
+          stroke="#181B21" stroke-width="0.85" opacity="0.35"/>
+
+    <!-- Subtle fleece drape highlights -->
+    <path d="M95,152 C99,188 97,216 95,238" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.1"/>
+    <path d="M204,158 C200,192 202,218 204,238" stroke="#000000" stroke-width="2.2" stroke-linecap="round" opacity="0.16"/>
+
+    <!-- Centered red embroidered Jumpman logo (razor-sharp athletic split stance matching photo) -->
+    <g transform="translate(150, 128) scale(1.08)">
+      <!-- Basketball raised high in hand -->
+      <circle cx="2.8" cy="-16.4" r="2.15" fill="#DC2626"/>
+      <!-- Jumpman crisp athletic silhouette -->
+      <path d="M2.4,-14.1
+               C2.9,-13.7 3.0,-12.4 2.5,-9.8
+               L1.7,-5.8
+               C2.6,-4.8 3.2,-2.5 3.6,0.2
+               L6.8,3.6
+               L13.2,7.2
+               C14.1,7.7 14.3,8.5 13.7,9.0
+               C13.0,9.5 11.7,9.1 10.7,8.5
+               L3.8,5.1
+               L0.9,2.8
+               L-2.1,5.2
+               L-7.2,10.2
+               C-7.9,10.9 -9.0,11.3 -9.6,10.7
+               C-10.2,10.1 -9.5,9.1 -8.7,8.2
+               L-4.3,3.5
+               L-2.1,-0.8
+               L-2.8,-4.1
+               L-6.2,-0.8
+               C-6.9,-0.2 -7.7,-0.2 -7.9,-0.8
+               C-8.1,-1.3 -7.5,-2.1 -6.6,-3.0
+               L-2.6,-7.3
+               C-2.2,-8.0 -1.5,-8.5 -0.7,-8.7
+               C-1.4,-9.5 -1.3,-10.9 -0.4,-11.4
+               C0.5,-11.9 1.5,-11.2 1.4,-10.2
+               C1.4,-9.6 1.1,-9.1 0.7,-8.8
+               L1.5,-11.6
+               C1.7,-12.7 1.9,-13.7 2.4,-14.1 Z"
+            fill="#DC2626" stroke="#991B1B" stroke-width="0.4" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

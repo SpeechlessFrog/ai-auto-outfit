@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="16%" y1="5%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#F4ECDE"/>
+      <stop offset="52%" stop-color="#EBE0CD"/>
+      <stop offset="100%" stop-color="#DCCFB8"/>
+    </linearGradient>
+    <linearGradient id="neckInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#CFC0A7"/>
+      <stop offset="100%" stop-color="#E2D6C2"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#D5C6AE" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F4ECDE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeR" x1="100%" y1="0%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#CFC0A6" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F4ECDE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M114,44 C128,36 172,36 186,44 C174,64 126,64 114,44 Z"
+          fill="url(#neckInner)" stroke="#3D362D" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M126,48 C138,52 162,52 174,48" stroke="#3D362D" stroke-width="0.9" opacity="0.28"/>
+
+    <!-- Relaxed drop-shoulder tee body -->
+    <path d="M114,44 L66,57 L20,122 L56,151 L74,132 L74,258 C74,263 78,266 84,266 L216,266 C222,266 226,263 226,258 L226,132 L244,151 L280,122 L234,57 L186,44 C174,64 126,64 114,44 Z"
+          fill="url(#fabGrad)" stroke="#3D362D" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Subtle sleeve depth shading -->
+    <path d="M66,57 L20,122 L56,151 L74,132 L68,94 Z" fill="url(#sleeveShadeL)"/>
+    <path d="M234,57 L280,122 L244,151 L226,132 L232,94 Z" fill="url(#sleeveShadeR)"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M114,44 C126,64 174,64 186,44 L192,48 C177,73 123,73 108,48 Z"
+          fill="#E7DBC7" stroke="#3D362D" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M112,50 C126,69 174,69 188,50" stroke="#3D362D" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.35"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M62,62 C59,88 62,110 74,132" stroke="#3D362D" stroke-width="1.4" opacity="0.38" stroke-linecap="round"/>
+    <path d="M238,62 C241,88 238,110 226,132" stroke="#3D362D" stroke-width="1.4" opacity="0.38" stroke-linecap="round"/>
+
+    <!-- Fabric folds & double-needle stitch lines -->
+    <path d="M89,154 C92,190 90,224 88,250" stroke="#FFFBF2" stroke-width="2.2" stroke-linecap="round" opacity="0.4"/>
+    <path d="M211,154 C208,190 210,224 212,250" stroke="#7A6B54" stroke-width="1.8" stroke-linecap="round" opacity="0.14"/>
+
+    <line x1="78" y1="256" x2="222" y2="256" stroke="#3D362D" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.35"/>
+    <line x1="78" y1="259" x2="222" y2="259" stroke="#3D362D" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.22"/>
+    <line x1="26" y1="117" x2="60" y2="144" stroke="#3D362D" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+    <line x1="274" y1="117" x2="240" y2="144" stroke="#3D362D" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+
+    <!-- Center-chest SUPERBOY graphic (compact chunky proportion matching real photo) -->
+    <g transform="translate(150,121)">
+      <!-- Cartoon boy head with tall upright hair & cool sunglasses -->
+      <g transform="translate(0,-6) scale(0.86)">
+        <!-- Ears -->
+        <circle cx="-10.2" cy="1.8" r="2.4" fill="#EBE0CD" stroke="#1C1C1F" stroke-width="2.2"/>
+        <circle cx="10.2" cy="1.8" r="2.4" fill="#EBE0CD" stroke="#1C1C1F" stroke-width="2.2"/>
+        <!-- Face oval -->
+        <ellipse cx="0" cy="1.6" rx="9.6" ry="8.6" fill="#EFE4D2" stroke="#1C1C1F" stroke-width="2.3"/>
+        <!-- Tall textured upright pompadour / mohawk hair -->
+        <path d="M-9.2,-1.5 C-9.6,-8.5 -7.5,-13.5 -5,-15.5 C-3.5,-17.5 -1.5,-18.2 0,-18.2 C1.5,-18.2 3.5,-17.5 5,-15.5 C7.5,-13.5 9.6,-8.5 9.2,-1.5 C6.8,-4.5 3.8,-5.5 0,-5.5 C-3.8,-5.5 -6.8,-4.5 -9.2,-1.5 Z"
+              fill="#1C1C1F" stroke="#1C1C1F" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Eyebrows -->
+        <path d="M-5.8,-3.5 L-1.8,-2.8" stroke="#1C1C1F" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M1.8,-2.8 L5.8,-3.5" stroke="#1C1C1F" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Cool thick dark sunglasses -->
+        <rect x="-8.2" y="-1.4" width="7.1" height="4.8" rx="1.9" fill="#1C1C1F"/>
+        <rect x="1.1" y="-1.4" width="7.1" height="4.8" rx="1.9" fill="#1C1C1F"/>
+        <line x1="-1.4" y1="0.3" x2="1.4" y2="0.3" stroke="#1C1C1F" stroke-width="1.8"/>
+        <!-- Glare ticks -->
+        <line x1="-6.2" y1="1.2" x2="-4.4" y2="-0.3" stroke="#F4ECDE" stroke-width="1.1" stroke-linecap="round"/>
+        <line x1="3.1" y1="1.2" x2="4.9" y2="-0.3" stroke="#F4ECDE" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Smile -->
+        <path d="M-2.2,6.2 Q0,7.4 2.2,6.2" stroke="#1C1C1F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      </g>
+
+      <!-- Chunky condensed collegiate SUPERBOY text -->
+      <text x="0" y="15.8" font-family="Arial Black, 'Arial Narrow', Arial, Helvetica, sans-serif" font-size="10.2" font-weight="900" letter-spacing="0.25"
+            fill="#1B1C1F" stroke="#1B1C1F" stroke-width="0.6" text-anchor="middle" transform="scale(0.92,1.12)">SUPERBOY</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="16%" y1="5%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#333947"/>
+      <stop offset="52%" stop-color="#262B38"/>
+      <stop offset="100%" stop-color="#1A1E28"/>
+    </linearGradient>
+    <linearGradient id="neckInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161A23"/>
+      <stop offset="100%" stop-color="#242936"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#12161E" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#333947" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeR" x1="100%" y1="0%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#10131B" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#333947" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Signature mint-aqua to neon-lime vertical gradient for the palm graffiti print -->
+    <linearGradient id="palmGrad" x1="50%" y1="0%" x2="45%" y2="100%">
+      <stop offset="0%" stop-color="#53CEBA"/>
+      <stop offset="38%" stop-color="#75D893"/>
+      <stop offset="74%" stop-color="#B0E053"/>
+      <stop offset="100%" stop-color="#C6E84E"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M114,44 C128,36 172,36 186,44 C174,64 126,64 114,44 Z"
+          fill="url(#neckInner)" stroke="#10131B" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Angled white woven neck tag peeking cleanly -->
+    <path d="M142,44 L156,44 L152,52 L143,53 Z" fill="#F2F4F7" stroke="#5A6272" stroke-width="0.6"/>
+    <line x1="145" y1="48" x2="152.5" y2="47.2" stroke="#3B4252" stroke-width="1"/>
+
+    <!-- Relaxed drop-shoulder deep midnight-navy tee body -->
+    <path d="M114,44 L66,57 L20,122 L56,151 L74,132 L74,258 C74,263 78,266 84,266 L216,266 C222,266 226,263 226,258 L226,132 L244,151 L280,122 L234,57 L186,44 C174,64 126,64 114,44 Z"
+          fill="url(#fabGrad)" stroke="#10131B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Subtle sleeve depth shading -->
+    <path d="M66,57 L20,122 L56,151 L74,132 L68,94 Z" fill="url(#sleeveShadeL)"/>
+    <path d="M234,57 L280,122 L244,151 L226,132 L232,94 Z" fill="url(#sleeveShadeR)"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M114,44 C126,64 174,64 186,44 L192,48 C177,73 123,73 108,48 Z"
+          fill="#242936" stroke="#10131B" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M112,50 C126,69 174,69 188,50" stroke="#75819C" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.28"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M62,62 C59,88 62,110 74,132" stroke="#68748E" stroke-width="1.3" opacity="0.3" stroke-linecap="round"/>
+    <path d="M238,62 C241,88 238,110 226,132" stroke="#68748E" stroke-width="1.3" opacity="0.3" stroke-linecap="round"/>
+
+    <!-- Subtle fabric drape highlights & double-needle hem stitching -->
+    <path d="M89,154 C92,190 90,224 88,250" stroke="#8592B0" stroke-width="2.2" stroke-linecap="round" opacity="0.12"/>
+    <path d="M211,154 C208,190 210,224 212,250" stroke="#090C12" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+
+    <line x1="78" y1="256" x2="222" y2="256" stroke="#808CA8" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.24"/>
+    <line x1="78" y1="259" x2="222" y2="259" stroke="#808CA8" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.15"/>
+    <line x1="26" y1="117" x2="60" y2="144" stroke="#808CA8" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.24"/>
+    <line x1="274" y1="117" x2="240" y2="144" stroke="#808CA8" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.24"/>
+
+    <!-- Left-chest (viewer's RIGHT) mint-to-lime dripping graffiti "the" + palm tree graphic -->
+    <g transform="translate(193,126) scale(0.85)" fill="url(#palmGrad)">
+      <!-- Distressed brush "t" with paint drips -->
+      <path d="M-19,-4 L-15,-4 L-13.5,-11.5 L-10.2,-12.5 L-11.5,-4 L-8.5,-4 L-9,-1 L-11.8,-1 L-13.2,6.5 C-13.4,7.8 -12.2,8.2 -10.5,7.2 L-10.5,10 C-13,11.5 -16.8,10.8 -16.2,7.2 L-15.2,-1 L-19.2,-1 Z"/>
+      <path d="M-17.2,8.5 L-17.5,14.5 M-14.5,9.5 L-14.7,12.8" stroke="#BFE54F" stroke-width="1.1" stroke-linecap="round"/>
+
+      <!-- Distressed brush "h" with paint drips -->
+      <path d="M-8.8,-12 L-5.2,-13 L-7,0 C-5.2,-3.2 -2.2,-4.2 0,-3.5 C2.2,-2.8 2.6,-0.5 1.8,2.5 L0.2,9.5 L-3.2,9.8 L-1.8,2.2 C-1.4,0.4 -2.2,-0.5 -3.6,-0.2 C-5.2,0.2 -6.5,2 -7.2,4.5 L-8.2,9.8 L-11.5,9.6 Z"/>
+      <path d="M-9.8,9 L-10,12.5 M-2.2,9.5 L-2.4,13.5" stroke="#BFE54F" stroke-width="1.05" stroke-linecap="round"/>
+
+      <!-- Distressed brush "e" with paint drips -->
+      <path d="M2.2,3.5 C2.6,-1.5 6,-4.5 9.8,-3.5 C13,-2.5 13.8,1.5 11.5,4.2 L5.4,4.2 C5.4,6.5 7,7.6 9.5,7 C10.8,6.7 11.8,6 12.6,5.2 L13.2,8.2 C11.5,10 8.5,11 5.8,10.2 C2.8,9.2 1.8,6.5 2.2,3.5 Z M5.8,1.5 L9.4,1.5 C9.6,-0.4 8.8,-1.2 7.6,-1.1 C6.4,-1 5.8,0 5.8,1.5 Z"/>
+      <path d="M5.5,9.5 L5.3,13.8 M10.2,9.5 L10,12.6" stroke="#C2E64E" stroke-width="1.05" stroke-linecap="round"/>
+
+      <!-- Tropical palm tree fused seamlessly on the right -->
+      <path d="M14.2,-5 C16.5,-1 16.8,5.5 14.5,12.5 L11.5,12 C13.5,5.5 13.4,-0.5 11.8,-4.5 Z"/>
+      <path d="M12.2,11.5 L11.8,16.8 M14.2,11.5 L14,15.2" stroke="#C4E74E" stroke-width="1.15" stroke-linecap="round"/>
+
+      <!-- Lush fanned palm fronds arching over the right & top of "e" -->
+      <path d="M13,-5 C9,-9.5 4.2,-10 1.2,-7 C5.5,-7.5 9,-6 11.8,-3.5 Z"/>
+      <path d="M13,-5.5 C10.5,-11.5 7,-14.5 3.5,-13.8 C7.5,-12.2 10.2,-9.5 12.2,-5 Z"/>
+      <path d="M13.2,-6 C13,-12.5 15,-16 18.5,-16.5 C16.5,-13.5 15.2,-10 14.2,-5.5 Z"/>
+      <path d="M14,-5.5 C17.5,-10.5 21.5,-12 24.5,-10 C20.8,-9.5 17.5,-7.5 14.8,-4.2 Z"/>
+      <path d="M14.5,-4.5 C18.5,-6.8 22.5,-6.2 24,-3.2 C20.8,-4.2 17.5,-3.8 14.8,-2.8 Z"/>
+      <path d="M14.2,-3.8 C17.5,-3.2 20.2,-0.5 20.5,2.5 C18.2,0.2 16,-1.4 14,-2.2 Z"/>
+      <circle cx="22.8" cy="-12.2" r="0.8" fill="#55CEBA"/>
+      <circle cx="10.2" cy="-14.2" r="0.7" fill="#55CEBA"/>
+      <circle cx="-11.5" cy="-13.8" r="0.65" fill="#5BCFB5"/>
+    </g>
+  </g>
+</svg>

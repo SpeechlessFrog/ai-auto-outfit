@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="16%" y1="6%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#A0C4D7"/>
+      <stop offset="50%" stop-color="#85AFC5"/>
+      <stop offset="100%" stop-color="#6C97AF"/>
+    </linearGradient>
+    <linearGradient id="collarShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#769FB6"/>
+      <stop offset="100%" stop-color="#8DB5CA"/>
+    </linearGradient>
+    <!-- Ultra-fine horizontal slub heather texture (no grid artifacts) -->
+    <pattern id="heatherSlub" width="24" height="8" patternUnits="userSpaceOnUse">
+      <line x1="1" y1="1.5" x2="7" y2="1.5" stroke="#FFFFFF" stroke-width="0.7" opacity="0.09"/>
+      <line x1="13" y1="3.5" x2="21" y2="3.5" stroke="#243E50" stroke-width="0.65" opacity="0.06"/>
+      <line x1="5" y1="6" x2="12" y2="6" stroke="#243E50" stroke-width="0.6" opacity="0.05"/>
+      <line x1="17" y1="7" x2="23" y2="7" stroke="#FFFFFF" stroke-width="0.65" opacity="0.08"/>
+    </pattern>
+    <clipPath id="poloClip">
+      <path d="M119,43 L83,56 L40,108 L67,134 L85,117 L85,258 C85,263 89,266 95,266 L205,266 C211,266 215,263 215,258 L215,117 L233,134 L260,108 L217,56 L181,43 L150,70 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Fitted/tapered polo shirt body (set-in sleeves, trim cut) -->
+    <path d="M119,43 L83,56 L40,108 L67,134 L85,117 L85,258 C85,263 89,266 95,266 L205,266 C211,266 215,263 215,258 L215,117 L233,134 L260,108 L217,56 L181,43 L150,70 Z"
+          fill="url(#fabGrad)"/>
+
+    <!-- Smooth subtle heathered knit slub -->
+    <g clip-path="url(#poloClip)">
+      <rect x="35" y="38" width="230" height="232" fill="url(#heatherSlub)"/>
+    </g>
+
+    <!-- Crisp outer garment border -->
+    <path d="M119,43 L83,56 L40,108 L67,134 L85,117 L85,258 C85,263 89,266 95,266 L205,266 C211,266 215,263 215,258 L215,117 L233,134 L260,108 L217,56 L181,43 L150,70 Z"
+          fill="none" stroke="#263B4A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Set-in sleeve armhole seams -->
+    <path d="M83,56 C80,78 81,98 85,117" stroke="#263B4A" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+    <path d="M217,56 C220,78 219,98 215,117" stroke="#263B4A" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Sleeve hems -->
+    <line x1="45" y1="103" x2="72" y2="129" stroke="#263B4A" stroke-width="1.2" stroke-dasharray="3,2.5" opacity="0.38"/>
+    <line x1="255" y1="103" x2="228" y2="129" stroke="#263B4A" stroke-width="1.2" stroke-dasharray="3,2.5" opacity="0.38"/>
+
+    <!-- Signature dark charcoal "3" applique patch cleanly aligned along viewer's LEFT sleeve -->
+    <g transform="translate(59,98) rotate(36) scale(0.84)">
+      <path d="M-8,-10 L5,-10 L8,-6.5 L8,-2 L4.5,0 L8.5,2.5 L8.5,7.5 L5,11 L-8,11 L-8,5.5 L2,5.5 L2,2.2 L-5,2.2 L-5,-2 L2,-2 L2,-4.8 L-8,-4.8 Z"
+            fill="#40464E" stroke="#24292F" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M-6.4,-8.4 L4.2,-8.4 L6.4,-5.8 L6.4,-2.6 L3.2,-0.2 L6.8,2.8 L6.8,6.8 L4.2,9.4 L-6.4,9.4"
+            fill="none" stroke="#AEB6BE" stroke-width="0.7" stroke-dasharray="1.8,1.4" opacity="0.72"/>
+    </g>
+
+    <!-- Back collar inner stand + subtle GIORDANO neck print lines -->
+    <path d="M119,43 L150,70 L181,43 L174,31 C160,36 140,36 126,31 Z"
+          fill="#6E99B1" stroke="#263B4A" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M126,39 C139,43 161,43 174,39" stroke="#263B4A" stroke-width="0.9" opacity="0.35"/>
+    <line x1="141" y1="47.5" x2="159" y2="47.5" stroke="#ECF5FA" stroke-width="1.2" opacity="0.85"/>
+    <line x1="143" y1="51.2" x2="155" y2="51.2" stroke="#ECF5FA" stroke-width="1" opacity="0.78"/>
+    <line x1="145" y1="54.6" x2="154" y2="54.6" stroke="#ECF5FA" stroke-width="0.85" opacity="0.7"/>
+
+    <!-- Narrow 2-button center placket with tonal dusty-blue buttons -->
+    <rect x="143.5" y="69" width="13" height="54" rx="1.6" fill="#82ACC2" stroke="#263B4A" stroke-width="1.5"/>
+    <line x1="144.5" y1="119" x2="155.5" y2="119" stroke="#263B4A" stroke-width="0.9" stroke-dasharray="2,1.6" opacity="0.55"/>
+    <circle cx="150" cy="83" r="3" fill="#50809A" stroke="#263B4A" stroke-width="1.1"/>
+    <circle cx="149.1" cy="82.4" r="0.55" fill="#B8D8E8"/>
+    <circle cx="150.9" cy="83.6" r="0.55" fill="#B8D8E8"/>
+    <circle cx="150" cy="103" r="3" fill="#50809A" stroke="#263B4A" stroke-width="1.1"/>
+    <circle cx="149.1" cy="102.4" r="0.55" fill="#B8D8E8"/>
+    <circle cx="150.9" cy="103.6" r="0.55" fill="#B8D8E8"/>
+
+    <!-- Structured folded knit polo collar flaps -->
+    <path d="M119,43 L127,32 L134,76 L150,70 Z" fill="url(#collarShade)" stroke="#263B4A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M181,43 L173,32 L166,76 L150,70 Z" fill="url(#collarShade)" stroke="#263B4A" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="130" y1="45" x2="136" y2="71" stroke="#263B4A" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.35"/>
+    <line x1="170" y1="45" x2="164" y2="71" stroke="#263B4A" stroke-width="0.8" stroke-dasharray="2,2" opacity="0.35"/>
+
+    <!-- Crisp dark charcoal rearing horse + rider crest embroidery on left chest (viewer's RIGHT) -->
+    <g transform="translate(185,123) scale(0.98)">
+      <!-- Rearing stallion facing LEFT (refined anatomical equine silhouette) -->
+      <path d="
+        M -4,-13.5
+        L -6.2,-16.2 L -7.4,-13.8 L -9,-15.4 L -9.4,-13
+        C -11.5,-12.2 -13.6,-11 -14.8,-9.2
+        C -15.2,-8.4 -14.2,-7.4 -12.6,-7.6
+        C -11,-7.8 -9.5,-8.4 -8.2,-8
+        C -9.2,-6.2 -10.5,-3.6 -10.2,-0.8
+        C -12.8,-0.8 -15.4,0.2 -17.4,2.4
+        C -18.5,3.6 -19.2,5.6 -18.2,6.4
+        C -17.3,6.8 -16.4,5.4 -15.6,4
+        C -14.5,2.4 -12.6,1.6 -10.6,2
+        C -12.2,3.4 -13.6,5.2 -13.2,6.8
+        C -12.8,7.8 -11.4,7.4 -10.8,6.2
+        C -10.1,4.8 -9.2,3.6 -7.8,3.2
+        C -6.2,5.4 -3.6,7.4 -0.6,9
+        C 0.2,11 -0.8,13.8 -3.4,16.2
+        C -4.8,17.5 -6.6,17.8 -7.2,18.8
+        C -5.6,19.4 -3.4,18.8 -1.8,17.2
+        C 0.4,15.2 2.2,12.8 3.2,11.6
+        C 3.8,13.6 2.8,16.4 0.8,18.4
+        C -0.4,19.6 1,20.4 2.8,19.4
+        C 5.2,18 7.2,15 7.4,11.2
+        C 7.8,8.8 7.8,6.2 6.8,3.8
+        C 8.2,4.4 9.2,6.8 10.6,8.2
+        C 12.6,10 15.6,8.8 16.8,5.6
+        C 17.4,3.8 16.2,3.4 15.4,4.8
+        C 14.5,6.5 12.8,6.8 11.6,5.4
+        C 10.4,4 9.5,1.4 7.6,0.2
+        C 5.6,-2 4.2,-4.8 2.2,-7.6
+        C 0.4,-10.2 -1.8,-12.5 -4,-13.5 Z"
+        fill="#353B43" stroke="#20252B" stroke-width="0.75" stroke-linejoin="round"/>
+      <!-- Slender rider upright in saddle with raised arm -->
+      <path d="M-2.2,-7.5 C-1.4,-11 0.5,-13.8 2.8,-15.2 C4.6,-16 6.2,-14.8 6.2,-12.6 C6.2,-10.2 4.6,-7.8 3.8,-4.8 C4.8,-3 5.4,-0.8 4.6,1.2 C2.8,2.4 0.4,2 -1,0.2 C-2.2,-1.8 -2.8,-4.8 -2.2,-7.5 Z"
+            fill="#353B43" stroke="#20252B" stroke-width="0.65" stroke-linejoin="round"/>
+      <!-- Rider's raised arm reaching up-left -->
+      <path d="M0,-12.2 L-3.6,-18.8 L-1.8,-19.8 L1.8,-13.5 Z" fill="#353B43" stroke="#20252B" stroke-width="0.6"/>
+      <!-- Rider head -->
+      <circle cx="4.5" cy="-15.4" r="2.1" fill="#353B43" stroke="#20252B" stroke-width="0.6"/>
+      <!-- Subtle silver-grey embroidery sheen threads -->
+      <path d="M-7,-7 C-4,-6 -1,-3 2,1 M-2,4 C1,6 3,8 4,11 M1,-12 L3,-7"
+            stroke="#828C98" stroke-width="0.75" stroke-dasharray="1.6,1.4" stroke-linecap="round" opacity="0.62"/>
+    </g>
+
+    <!-- Subtle folds & bottom hem stitching -->
+    <path d="M98,158 C100,192 99,224 97,248" stroke="#E0F1FA" stroke-width="2" stroke-linecap="round" opacity="0.28"/>
+    <path d="M202,158 C200,192 201,224 203,248" stroke="#1E3442" stroke-width="1.8" stroke-linecap="round" opacity="0.12"/>
+    <line x1="89" y1="256" x2="211" y2="256" stroke="#263B4A" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.38"/>
+    <line x1="89" y1="259" x2="211" y2="259" stroke="#263B4A" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.24"/>
+  </g>
+</svg>

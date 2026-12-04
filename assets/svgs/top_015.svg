@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="teeWhiteGrad" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F9FAFB"/>
+      <stop offset="100%" stop-color="#ECEFF4"/>
+    </linearGradient>
+    <linearGradient id="innerNeckGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#DCE1E8"/>
+      <stop offset="100%" stop-color="#EEF1F6"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#D7DDE6" stop-opacity="0.32"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M115,45 C132,37 168,37 185,45 C174,69 126,69 115,45 Z"
+          fill="url(#innerNeckGrad)" stroke="#343C47" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Black woven inner brand neck label (matching photo) -->
+    <rect x="138.5" y="47.5" width="23" height="6.2" rx="1.2" fill="#1F242B"/>
+    <line x1="142.5" y1="50.6" x2="155" y2="50.6" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="1.8,1.2" opacity="0.85"/>
+    <circle cx="158.8" cy="50.6" r="0.8" fill="#94A3B8"/>
+
+    <!-- Fitted long-sleeve tee body & sleeves (open cuffs, clean basic silhouette) -->
+    <path d="M115,45 L84,56 C67,62 56,79 48,118 L31,229 C30,235 34,239 40,240 L56,241 C61,241 64,237 66,230 L88,136 L88,255 C88,261 92,264 98,264 L202,264 C208,264 212,261 212,255 L212,136 L234,230 C236,237 239,241 244,241 L260,240 C266,239 270,235 269,229 L252,118 C244,79 233,62 216,56 L185,45 C173,67 127,67 115,45 Z"
+          fill="url(#teeWhiteGrad)" stroke="#343C47" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Clean ribbed crewneck band -->
+    <path d="M111,47 C124,74 176,74 189,47" fill="none" stroke="#343C47" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M115,45 C127,68 173,68 185,45" fill="none" stroke="#F4F6F9" stroke-width="5.2"/>
+    <path d="M115,45 C127,68 173,68 185,45" fill="none" stroke="#343C47" stroke-width="2"/>
+    <!-- Collar topstitch -->
+    <path d="M108,49 C122,78 178,78 192,49" fill="none" stroke="#64748B" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.45"/>
+
+    <!-- Subtle set-in sleeve seams -->
+    <path d="M84,56 C86,84 89,112 88,136" stroke="#94A3B8" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+    <path d="M216,56 C214,84 211,112 212,136" stroke="#94A3B8" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+
+    <!-- Soft cotton jersey drape folds -->
+    <path d="M101,150 C105,186 102,218 99,244" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>
+    <path d="M198,156 C194,190 197,220 200,242" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+    <path d="M126,184 C144,176 160,170 176,158" stroke="#CBD5E1" stroke-width="1.3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M112,216 C132,212 152,215 170,208" stroke="#CBD5E1" stroke-width="1.2" stroke-linecap="round" opacity="0.28"/>
+
+    <!-- Open sleeve cuff & bottom hem double-needle stitching -->
+    <line x1="33" y1="231" x2="64" y2="234" stroke="#475569" stroke-width="1.1" stroke-dasharray="2.8,2.2" opacity="0.45"/>
+    <line x1="267" y1="231" x2="236" y2="234" stroke="#475569" stroke-width="1.1" stroke-dasharray="2.8,2.2" opacity="0.45"/>
+    <line x1="91" y1="256" x2="209" y2="256" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.45"/>
+    <line x1="91" y1="259" x2="209" y2="259" stroke="#475569" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.28"/>
+  </g>
+</svg>

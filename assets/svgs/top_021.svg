@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- Clean warm ivory / off-white fleece matching real photo -->
+    <linearGradient id="ecruGrad021" x1="14%" y1="5%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#FEFCF7"/>
+      <stop offset="52%" stop-color="#F6F2E7"/>
+      <stop offset="100%" stop-color="#EAE3D2"/>
+    </linearGradient>
+    <linearGradient id="ecruRib021" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F2ECE0"/>
+      <stop offset="100%" stop-color="#E7DFCE"/>
+    </linearGradient>
+    <!-- Washed faded slate-blue radial chest dye for center 16 XL sweatshirt -->
+    <radialGradient id="blueWash16" cx="50%" cy="40%" r="56%">
+      <stop offset="0%" stop-color="#D4D7DF"/>
+      <stop offset="44%" stop-color="#B0B7CA"/>
+      <stop offset="78%" stop-color="#687492"/>
+      <stop offset="100%" stop-color="#4A556E"/>
+    </radialGradient>
+    <!-- Soft misty bottom fade into off-white hem -->
+    <linearGradient id="bottomFade021" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F2ECE0" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#F2ECE0" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#EFE9DB" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="torsoClip021">
+      <rect x="81" y="112" width="138" height="135"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M111,44 C130,36 170,36 189,44 C177,69 123,69 111,44 Z"
+          fill="#E8E1D0" stroke="#3A3630" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Woven white VM2 brand neck label (matching real photo) -->
+    <rect x="136.5" y="47.5" width="27" height="7.2" rx="1.2" fill="#FFFFFF" stroke="#CFC7B6" stroke-width="0.7"/>
+    <text x="146.5" y="53.3" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="5.6" font-weight="900" fill="#1E2024">VM2</text>
+    <line x1="156" y1="51.2" x2="161" y2="51.2" stroke="#94A3B8" stroke-width="0.9"/>
+
+    <!-- Oversized boxy crewneck sweatshirt body -->
+    <path d="M111,44 L73,56 C55,62 43,82 35,123 L21,226 C20,233 25,238 32,239 L53,240 C59,240 63,236 65,229 L80,145 L80,257 C80,263 84,267 91,267 L209,267 C216,267 220,263 220,257 L220,145 L235,229 C237,236 241,240 247,240 L268,239 C275,238 280,233 279,226 L265,123 C257,82 245,62 227,56 L189,44 C176,68 124,68 111,44 Z"
+          fill="url(#ecruGrad021)" stroke="#3A3630" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Wide ribbed crewneck collar -->
+    <path d="M106,46 C121,76 179,76 194,46" fill="none" stroke="#3A3630" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M111,44 C125,70 175,70 189,44" fill="none" stroke="#F2ECE0" stroke-width="6.5"/>
+    <path d="M111,44 C125,70 175,70 189,44" fill="none" stroke="#3A3630" stroke-width="2"/>
+
+    <!-- Drop shoulder seams -->
+    <path d="M64,63 C66,90 73,118 80,145" stroke="#3A3630" stroke-width="1.2" opacity="0.28" stroke-linecap="round"/>
+    <path d="M236,63 C234,90 227,118 220,145" stroke="#3A3630" stroke-width="1.2" opacity="0.28" stroke-linecap="round"/>
+
+    <!-- Panoramic lower-half streetwear fashion-sketch crowd illustration -->
+    <g clip-path="url(#torsoClip021)">
+      <!-- 1. Back-left figure: grey hooded parka + beanie + steel-blue face mask -->
+      <g>
+        <path d="M92,143 C93,137 103,137 104,143 L103,152 C100,155 96,155 93,152 Z" fill="#C6C4BE" stroke="#3B3A38" stroke-width="0.85"/>
+        <path d="M91.5,143 C93,136 103,136 104.5,143 Q98,145 91.5,143 Z" fill="#636360" stroke="#363634" stroke-width="0.7"/>
+        <path d="M93,147 Q98,150 103,147 L102,153.5 Q98,155.5 94,153.5 Z" fill="#77A6C7" stroke="#486880" stroke-width="0.6"/>
+        <path d="M87,158 C93,153 105,153 112,159 L114,200 L86,200 Z" fill="#9E9F9D" stroke="#454644" stroke-width="0.9"/>
+        <path d="M93,159 L91,192 M100,158 L99,192 M106,160 L108,188" stroke="#5E5F5D" stroke-width="0.65" opacity="0.6"/>
+      </g>
+
+      <!-- 2. Back-center tallest figure: sketchy patterned dark streetwear coat -->
+      <g>
+        <path d="M144,132 C146,125 154,125 156,132 L155,144 C153,147 147,147 145,144 Z" fill="#D5D2CA" stroke="#474541" stroke-width="0.85"/>
+        <path d="M147,134 L149,135 M151,135 L153,134 M149,139 L151,141" stroke="#474541" stroke-width="0.7"/>
+        <path d="M130,164 C138,150 162,150 170,164 L173,192 L127,192 Z" fill="#888580" stroke="#3A3835" stroke-width="0.95"/>
+        <path d="M141,152 L150,175 L159,152" fill="#BDB9B1" stroke="#3A3835" stroke-width="0.85"/>
+        <path d="M134,162 L143,174 M138,158 L145,170 M166,162 L157,174 M162,158 L155,170" stroke="#3A3835" stroke-width="0.7" opacity="0.7"/>
+        <ellipse cx="150" cy="164" rx="2.5" ry="3.2" fill="#63615D" opacity="0.6"/>
+      </g>
+
+      <!-- 3. Back-right tall pale figure: yellow eye accents + powder-blue crewneck -->
+      <g>
+        <path d="M190,136 C191,129 200,129 201,136 L200,148 C198,151 193,151 191,148 Z" fill="#E6E3DC" stroke="#666560" stroke-width="0.8"/>
+        <circle cx="192.5" cy="139" r="1.7" fill="#DEC956" opacity="0.9"/>
+        <circle cx="198.5" cy="139" r="1.7" fill="#DEC956" opacity="0.9"/>
+        <path d="M181,158 C188,151 203,151 209,159 L211,206 L179,206 Z" fill="#A9C1D0" stroke="#5A707E" stroke-width="0.85"/>
+        <path d="M188,164 Q195,161 203,164 M185,174 L205,172 M191,168 L199,168" stroke="#69808E" stroke-width="0.7" opacity="0.65"/>
+      </g>
+
+      <!-- 4. Far-left figure: dusty burgundy-wine sweatshirt & sketched trousers -->
+      <g>
+        <path d="M82,167 C85,164 89,167 89,174 L87,181 L81,180 Z" fill="#C9C6BE" stroke="#3E3C39" stroke-width="0.8"/>
+        <path d="M80,182 L97,183 L103,218 L99,246 L80,246 Z" fill="#823B4B" stroke="#3E1E26" stroke-width="0.9"/>
+        <path d="M84,193 L94,194 M83,202 L96,204" stroke="#E5DCE0" stroke-width="1.2" opacity="0.55" stroke-dasharray="3,2"/>
+        <path d="M82,221 L101,218 L107,246 L80,246 Z" fill="#6A6867" stroke="#323130" stroke-width="0.85"/>
+        <path d="M88,224 L92,245 M95,222 L100,245" stroke="#2D2C2B" stroke-width="0.8" opacity="0.6"/>
+      </g>
+
+      <!-- 5. Mid-left figure: caramel-brown shearling/fur-collar jacket & sage-grey wide pants -->
+      <g>
+        <path d="M116,151 C118,145 125,145 127,151 L126,162 C123,165 119,165 117,162 Z" fill="#CFCBC2" stroke="#3C3A36" stroke-width="0.85"/>
+        <path d="M117,153 L126,152 M118,157 L125,157 M119,160 L124,160" stroke="#3C3A36" stroke-width="0.8"/>
+        <!-- Caramel-brown jacket -->
+        <path d="M103,172 C108,162 133,162 141,173 L145,220 L101,226 Z" fill="#9C6E49" stroke="#473120" stroke-width="0.95"/>
+        <path d="M107,184 L112,216 M136,182 L139,212 M105,198 L113,200" stroke="#5A3D27" stroke-width="0.8" opacity="0.65"/>
+        <!-- Fluffy cream shearling collar -->
+        <path d="M110,162 C105,171 107,181 114,187 L121,171 L129,187 C135,181 136,170 132,162 C127,165 115,165 110,162 Z"
+              fill="#EAE2CE" stroke="#6E5D49" stroke-width="0.85" stroke-linejoin="round"/>
+        <!-- Dark olive inner vest -->
+        <path d="M116,173 L126,173 L128,213 L114,213 Z" fill="#4C5449" stroke="#2D322B" stroke-width="0.8"/>
+        <path d="M118,214 L130,214 L131,222 L117,222 Z" fill="#6F9CC2" stroke="#3C5870" stroke-width="0.6"/>
+        <!-- Sage-grey baggy trousers -->
+        <path d="M109,220 L139,217 L143,247 L111,247 Z" fill="#8C9989" stroke="#4D564C" stroke-width="0.85"/>
+        <path d="M118,221 L120,245 M126,220 L127,245 M133,220 L135,245" stroke="#545E52" stroke-width="0.75" opacity="0.65"/>
+      </g>
+
+      <!-- 6. Mid-right figure: heather-grey WIKIPEDIA EDITOR pulled-up hoodie & ice-blue pants -->
+      <g>
+        <path d="M166,154 C168,141 181,141 182,154 L185,166 L163,166 Z" fill="#A5A8AB" stroke="#45474A" stroke-width="0.9"/>
+        <ellipse cx="174" cy="156" rx="3.2" ry="4.8" fill="#BFAEA0" stroke="#3A3835" stroke-width="0.8"/>
+        <path d="M158,170 C165,162 183,162 190,171 L194,222 L156,222 Z" fill="#A2A5A8" stroke="#45474A" stroke-width="0.9"/>
+        <path d="M161,196 L189,192 M162,208 L190,204 M163,216 L191,212" stroke="#5A5D61" stroke-width="0.75" opacity="0.65"/>
+        <text x="174" y="180" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="4.4" font-weight="800" fill="#2A2D31">WIKIPEDIA</text>
+        <text x="174" y="185" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="3.9" font-weight="700" fill="#2A2D31">EDITOR</text>
+        <!-- Ice-blue sketched trousers -->
+        <path d="M162,218 L190,218 L188,247 L160,247 Z" fill="#A6BECE" stroke="#536673" stroke-width="0.85"/>
+        <path d="M170,220 L168,245 M179,220 L177,245" stroke="#5B707F" stroke-width="0.75" opacity="0.65"/>
+      </g>
+
+      <!-- 7. Far-right figure: olive-sage crewneck with burgundy letters & slate jeans -->
+      <g>
+        <path d="M196,173 C202,166 214,165 220,169 L220,220 L194,218 Z" fill="#7E8C78" stroke="#414A3E" stroke-width="0.9"/>
+        <path d="M201,179 L216,179 M202,185 L215,185" stroke="#7E3545" stroke-width="2.1" stroke-dasharray="3.5,2" opacity="0.85"/>
+        <path d="M196,217 L219,219 L219,247 L193,247 Z" fill="#7A8898" stroke="#3F4852" stroke-width="0.85"/>
+        <path d="M203,220 L201,245 M211,221 L210,245" stroke="#4A5460" stroke-width="0.75" opacity="0.65"/>
+      </g>
+
+      <!-- 8. HERO FRONT-CENTER FIGURE: oversized washed slate-blue 16 XL boxy sweatshirt -->
+      <g>
+        <!-- Pale sculpted head above collar -->
+        <path d="M145,167 C146,160 156,160 157,167 L156,178 C153,182 149,182 146,178 Z" fill="#E3E0D8" stroke="#3E3C39" stroke-width="0.9"/>
+        <path d="M146,178 C149,182 153,182 156,178" stroke="#32353D" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- Layered sketched shirt hem below blue sweatshirt -->
+        <path d="M134,217 L168,217 L173,234 L129,233 Z" fill="#DFDBD1" stroke="#5A5853" stroke-width="0.85"/>
+        <path d="M140,221 L145,230 M154,220 L152,231 M162,222 L166,229" stroke="#6B6964" stroke-width="0.65" opacity="0.6"/>
+        <!-- Oversized washed slate-blue boxy sweatshirt with puffed scrunched sleeves -->
+        <path d="M135,183
+                 C144,179 158,179 167,183
+                 L180,190
+                 C188,187 195,192 194,202
+                 C193,210 185,214 176,212
+                 L169,220
+                 C158,225 144,225 133,220
+                 L126,212
+                 C117,214 109,210 108,202
+                 C107,192 114,187 122,190 Z"
+              fill="url(#blueWash16)" stroke="#303645" stroke-width="1.15" stroke-linejoin="round"/>
+        <!-- Draped sleeve fold creases -->
+        <path d="M123,192 C125,198 124,205 121,210 M179,192 C177,198 178,205 181,210" stroke="#363D4E" stroke-width="0.9" opacity="0.7"/>
+        <path d="M134,214 C145,217 157,217 168,214" stroke="#2D3342" stroke-width="1" opacity="0.65"/>
+        <!-- Scrunched sleeve cuffs + sketchy curled hands -->
+        <circle cx="115.5" cy="200" r="4.8" fill="#5D6985" stroke="#2D3342" stroke-width="0.95"/>
+        <circle cx="115.5" cy="200" r="2.3" fill="#E6E2D9" stroke="#3C3B38" stroke-width="0.7"/>
+        <circle cx="186.5" cy="200" r="4.8" fill="#5D6985" stroke="#2D3342" stroke-width="0.95"/>
+        <circle cx="186.5" cy="200" r="2.3" fill="#E6E2D9" stroke="#3C3B38" stroke-width="0.7"/>
+        <!-- Bold dark distressed 16 XL chest print -->
+        <text x="151" y="200.5" text-anchor="middle"
+              font-family="Impact, Arial Black, Georgia, serif" font-size="11.5" font-weight="800" letter-spacing="0.5"
+              fill="#252A34">16 XL</text>
+        <line x1="143" y1="204.5" x2="159" y2="204.5" stroke="#475063" stroke-width="0.8" stroke-dasharray="2,1.5"/>
+      </g>
+
+      <!-- Soft misty airbrush fade into the off-white hem -->
+      <rect x="81" y="232" width="138" height="16" fill="url(#bottomFade021)"/>
+    </g>
+
+    <!-- Ribbed cuffs -->
+    <path d="M23,216 L65,222 L63,237 C61,239 57,240 53,240 L32,239 C26,238 22,234 21,227 Z"
+          fill="url(#ecruRib021)" stroke="#3A3630" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M277,216 L235,222 L237,237 C239,239 243,240 247,240 L268,239 C274,238 278,234 279,227 Z"
+          fill="url(#ecruRib021)" stroke="#3A3630" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M34,220 L32,238 M45,221 L43,239 M55,222 L53,239" stroke="#3A3630" stroke-width="0.85" opacity="0.26"/>
+    <path d="M266,220 L268,238 M255,221 L257,239 M245,222 L247,239" stroke="#3A3630" stroke-width="0.85" opacity="0.26"/>
+
+    <!-- Wide ribbed bottom waistband hem -->
+    <rect x="80" y="247" width="140" height="20" rx="5" fill="url(#ecruRib021)" stroke="#3A3630" stroke-width="2.1"/>
+    <path d="M96,248 V266 M112,248 V266 M128,248 V266 M144,248 V266 M160,248 V266 M176,248 V266 M192,248 V266 M208,248 V266"
+          stroke="#3A3630" stroke-width="0.85" opacity="0.24"/>
+  </g>
+</svg>

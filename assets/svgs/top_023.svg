@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- Soft natural cotton white matching real photo -->
+    <linearGradient id="ivoryTee023" x1="14%" y1="6%" x2="86%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#F9F7F2"/>
+      <stop offset="100%" stop-color="#EEEBE2"/>
+    </linearGradient>
+    <linearGradient id="ivoryRib023" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F3EC"/>
+      <stop offset="100%" stop-color="#EBE7DC"/>
+    </linearGradient>
+    <!-- Generous smooth downward arc on wearer's left chest so full MENTAL POWERS never clips -->
+    <path id="mentalArc" d="M148,116 Q178,118 206,133"/>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M113,44 C131,36 169,36 187,44 C175,69 125,69 113,44 Z"
+          fill="#E8E5DC" stroke="#36393F" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Woven light-grey/white inner neck tag (YIBENPU JEANS detail from photo) -->
+    <rect x="137" y="48" width="26" height="6.8" rx="1" fill="#F4F3EE" stroke="#BEBAAF" stroke-width="0.7"/>
+    <text x="148" y="53.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="3.9" font-weight="800" fill="#2D3138">JEANS</text>
+    <rect x="157.5" y="48.5" width="5" height="5.8" rx="0.6" fill="#E6E5DF" stroke="#BEBAAF" stroke-width="0.5"/>
+
+    <!-- Relaxed drop-shoulder long-sleeve tee with fitted ribbed cuffs -->
+    <path d="M113,44 L77,55 C59,61 47,80 39,120 L25,227 C24,233 29,238 35,239 L53,240 C58,240 62,236 64,229 L83,142 L83,256 C83,262 87,265 94,265 L206,265 C213,265 217,262 217,256 L217,142 L236,229 C238,236 242,240 247,240 L265,239 C271,238 276,233 275,227 L261,120 C253,80 241,61 223,55 L187,44 C175,67 125,67 113,44 Z"
+          fill="url(#ivoryTee023)" stroke="#36393F" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Ribbed crew collar -->
+    <path d="M108,46 C122,74 178,74 192,46" fill="none" stroke="#36393F" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#F4F1E8" stroke-width="6"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#36393F" stroke-width="2"/>
+    <path d="M122,55 L120,60 M133,61 L132,66 M145,64 L145,69 M155,64 L155,69 M167,61 L168,66 M178,55 L180,60"
+          stroke="#64748B" stroke-width="0.7" opacity="0.35"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M70,59 C73,88 78,116 83,142" stroke="#94A3B8" stroke-width="1.2" opacity="0.42" stroke-linecap="round"/>
+    <path d="M230,59 C227,88 222,116 217,142" stroke="#94A3B8" stroke-width="1.2" opacity="0.42" stroke-linecap="round"/>
+
+    <!-- Fitted short ribbed wrist cuffs (real photo detail!) -->
+    <path d="M27,221 L63,225 L62,237 C60,239 57,240 53,240 L35,239 C29,238 25,234 25,228 Z"
+          fill="url(#ivoryRib023)" stroke="#36393F" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M273,221 L237,225 L238,237 C240,239 243,240 247,240 L265,239 C271,238 275,234 275,228 Z"
+          fill="url(#ivoryRib023)" stroke="#36393F" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M36,223 L35,238 M46,224 L45,239 M55,225 L54,239" stroke="#64748B" stroke-width="0.8" opacity="0.35"/>
+    <path d="M264,223 L265,238 M254,224 L255,239 M245,225 L246,239" stroke="#64748B" stroke-width="0.8" opacity="0.35"/>
+
+    <!-- Clean double-stitched straight bottom hem -->
+    <line x1="87" y1="257" x2="213" y2="257" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.42"/>
+    <line x1="87" y1="260" x2="213" y2="260" stroke="#475569" stroke-width="0.8" stroke-dasharray="3,2.5" opacity="0.25"/>
+
+    <!-- Wearer's left chest rose-magenta curved typography: complete MENTAL POWERS + peace emblem -->
+    <g>
+      <text font-family="Arial, Helvetica, sans-serif" font-size="5.3" font-weight="800" letter-spacing="0.2" fill="#C9597B">
+        <textPath href="#mentalArc" startOffset="46%" text-anchor="middle">MENTAL POWERS</textPath>
+      </text>
+      <!-- Tiny matching rose-magenta circled peace mark cleanly spaced past S -->
+      <g transform="translate(205.5, 132.5)">
+        <circle cx="0" cy="0" r="2.3" stroke="#C9597B" stroke-width="0.75" fill="none"/>
+        <line x1="0" y1="-2.2" x2="0" y2="2.2" stroke="#C9597B" stroke-width="0.65"/>
+        <line x1="0" y1="0" x2="-1.5" y2="1.6" stroke="#C9597B" stroke-width="0.65"/>
+        <line x1="0" y1="0" x2="1.5" y2="1.6" stroke="#C9597B" stroke-width="0.65"/>
+      </g>
+    </g>
+
+    <!-- Soft cotton jersey drape folds -->
+    <path d="M97,154 C101,190 98,220 96,245" stroke="#CBC6B8" stroke-width="1.5" stroke-linecap="round" opacity="0.38"/>
+    <path d="M202,158 C198,192 201,220 203,244" stroke="#CBC6B8" stroke-width="1.3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M148,140 C147,178 148,214 147,246" stroke="#D5D0C2" stroke-width="1.1" stroke-linecap="round" opacity="0.22"/>
+  </g>
+</svg>

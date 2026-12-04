@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.16"/>
+    </filter>
+    <!-- Washed charcoal-grey fleece matching real photo -->
+    <linearGradient id="giantsGreyGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#616266"/>
+      <stop offset="50%" stop-color="#525357"/>
+      <stop offset="100%" stop-color="#424347"/>
+    </linearGradient>
+    <linearGradient id="giantsRibGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#55565A"/>
+      <stop offset="100%" stop-color="#45464A"/>
+    </linearGradient>
+    <!-- Vintage cream-to-Giants-orange vertical gradient on FS monogram -->
+    <linearGradient id="fsGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#F6F0E6"/>
+      <stop offset="44%" stop-color="#F1E7D8"/>
+      <stop offset="62%" stop-color="#F16A28"/>
+      <stop offset="100%" stop-color="#E5561A"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M111,44 C130,36 170,36 189,44 C177,69 123,69 111,44 Z"
+          fill="#3E3F43" stroke="#242528" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Tiny inner white hexagonal neck print peeking in photo -->
+    <path d="M145,58 L148,54.5 L152,54.5 L155,58" fill="none" stroke="#E5E7EB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M147.2,58 L149,56.2 L151,56.2 L152.8,58" fill="none" stroke="#E5E7EB" stroke-width="0.9" opacity="0.7"/>
+
+    <!-- Relaxed drop-shoulder crewneck sweatshirt -->
+    <path d="M111,44 L75,56 C57,62 45,82 37,123 L22,225 C21,232 26,237 33,238 L55,240 C61,240 65,236 67,229 L82,145 L82,256 C82,262 86,266 93,266 L207,266 C214,266 218,262 218,256 L218,145 L233,229 C235,236 239,240 245,240 L267,238 C274,237 279,232 278,225 L263,123 C255,82 243,62 225,56 L189,44 C176,68 124,68 111,44 Z"
+          fill="url(#giantsGreyGrad)" stroke="#242528" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Wide ribbed crewneck collar with fine rib detailing -->
+    <path d="M106,46 C121,76 179,76 194,46" fill="none" stroke="#242528" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M111,44 C125,70 175,70 189,44" fill="none" stroke="#535458" stroke-width="7"/>
+    <path d="M111,44 C125,70 175,70 189,44" fill="none" stroke="#242528" stroke-width="2"/>
+    <path d="M119,54 L117,59 M128,60 L127,65 M138,63 L138,68 M150,64 L150,70 M162,63 L162,68 M172,60 L173,65 M181,54 L183,59"
+          stroke="#242528" stroke-width="0.9" opacity="0.45"/>
+
+    <!-- Prominent drop-shoulder seams -->
+    <path d="M64,63 C66,90 74,119 82,145" stroke="#242528" stroke-width="1.4" opacity="0.52" stroke-linecap="round"/>
+    <path d="M236,63 C234,90 226,119 218,145" stroke="#242528" stroke-width="1.4" opacity="0.52" stroke-linecap="round"/>
+
+    <!-- Ribbed cuffs -->
+    <path d="M24,215 L67,221 L65,237 C63,239 59,240 55,240 L33,238 C27,237 23,233 22,226 Z"
+          fill="url(#giantsRibGrad)" stroke="#242528" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M276,215 L233,221 L235,237 C237,239 241,240 245,240 L267,238 C273,237 277,233 278,226 Z"
+          fill="url(#giantsRibGrad)" stroke="#242528" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35,219 L33,237 M46,220 L44,238 M57,221 L55,239" stroke="#242528" stroke-width="0.9" opacity="0.42"/>
+    <path d="M265,219 L267,237 M254,220 L256,238 M243,221 L245,239" stroke="#242528" stroke-width="0.9" opacity="0.42"/>
+
+    <!-- Wide ribbed bottom hem -->
+    <rect x="82" y="246" width="136" height="20" rx="5" fill="url(#giantsRibGrad)" stroke="#242528" stroke-width="2.1"/>
+    <path d="M98,247 V265 M114,247 V265 M130,247 V265 M146,247 V265 M162,247 V265 M178,247 V265 M194,247 V265"
+          stroke="#242528" stroke-width="0.85" opacity="0.38"/>
+
+    <!-- Wearer's RIGHT chest (left side): compact vintage orange & cream BADS crest emblem -->
+    <g transform="translate(115, 128) scale(0.95)">
+      <text x="0" y="-4" text-anchor="middle" transform="rotate(-8)"
+            font-family="Georgia, Times New Roman, serif" font-size="7.4" font-weight="900" letter-spacing="0.2"
+            fill="none" stroke="#EC5E21" stroke-width="2.2" stroke-linejoin="round">BADS</text>
+      <text x="0" y="-4" text-anchor="middle" transform="rotate(-8)"
+            font-family="Georgia, Times New Roman, serif" font-size="7.4" font-weight="900" letter-spacing="0.2"
+            fill="#F5EFE5">BADS</text>
+      <path d="M-8.5,-1 Q0,-4.2 8.5,-1 L7.5,2.4 Q0,-0.8 -7.5,2.4 Z" fill="#F5EFE5" stroke="#EC5E21" stroke-width="0.9"/>
+      <path d="M-5.2,3 L4.4,1.8 L7.4,7.8 L3.6,13.2 L-3.2,12.6 L-6.6,7.6 Z"
+            fill="#EC5E21" stroke="#242528" stroke-width="0.55" stroke-linejoin="round"/>
+      <path d="M-3.3,5.5 L-1.4,10.2 M-0.4,4.8 L1.5,9.6 M2.4,4.2 L4.1,8.6" stroke="#4D4E52" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M7,3.2 L12.2,7 C13.5,8 12.7,10.2 11.1,9.8 L6.8,6.6 Z" fill="#EC5E21" stroke="#F5EFE5" stroke-width="0.6"/>
+    </g>
+
+    <!-- Wearer's LEFT chest (right side): bold prominent interlocking cream-to-orange FS baseball monogram -->
+    <g transform="translate(182, 118) scale(1.16)">
+      <!-- Upper stylized F with bold notched serifs -->
+      <path d="M-9,-18 L-6,-15 L7.5,-15 L9.5,-17 L9.5,-10 L6.5,-12 L-1.8,-12 L-1.8,-5 L5.5,-5 L7.5,-7 L7.5,-1 L5.5,-2.5 L-1.8,-2.5 L-1.8,7 L-5,10.2 L-8.2,6.2 L-6.4,4 L-6.4,-13 L-9,-15 Z"
+            fill="url(#fsGrad)" stroke="#242528" stroke-width="0.5" stroke-linejoin="round"/>
+      <!-- Interlocking lower stylized S curve in Giants orange -->
+      <path d="M1,-6 L9.5,-6 L11.5,-8 L11.5,-2 L8.2,-3.5 L3.2,-3.5 C1.5,-3.5 1.5,-1.5 3.6,-1 L7.8,0 C11.3,1 11.8,4.6 10.7,8.8 L8.6,14 L-3.2,14 L-5.2,16 L-5.2,9.8 L-2,11.2 L5.8,11.2 L6.8,5.6 C7,3.6 5.4,2.8 2.6,2.2 L-1.5,1.2 C-4.3,0.5 -4.3,-5.5 1,-6 Z"
+            fill="url(#fsGrad)" stroke="#242528" stroke-width="0.5" stroke-linejoin="round"/>
+      <path d="M-8.5,-17.5 L-6,-15 L7.5,-15 L9.2,-16.8 L9.2,-10.5 L6.4,-12.2 L-2,-12.2 L-2,-6.4 L-6.2,-6.4 L-6.2,-13.2 Z"
+            fill="#F6F0E6" opacity="0.68"/>
+    </g>
+
+    <!-- Subtle fabric drape shading -->
+    <path d="M96,154 C100,190 98,218 96,240" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.1"/>
+    <path d="M203,160 C199,194 202,218 204,239" stroke="#000000" stroke-width="2" stroke-linecap="round" opacity="0.14"/>
+  </g>
+</svg>

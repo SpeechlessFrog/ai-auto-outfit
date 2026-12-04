@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="teeWhite017" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAFBF9"/>
+      <stop offset="100%" stop-color="#ECEEEB"/>
+    </linearGradient>
+    <linearGradient id="innerNeck017" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#DFE3DF"/>
+      <stop offset="100%" stop-color="#F0F2EF"/>
+    </linearGradient>
+    <!-- Green checkerboard pattern for Bearbrick -->
+    <pattern id="greenCheck" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-4 150 150)">
+      <rect width="11" height="11" fill="#489E44"/>
+      <rect x="0" y="0" width="5.5" height="5.5" fill="#1C5828"/>
+      <rect x="5.5" y="5.5" width="5.5" height="5.5" fill="#1C5828"/>
+    </pattern>
+    <!-- Bearbrick silhouette clip -->
+    <clipPath id="bearClip">
+      <path d="M127,104
+               C119,95 106,100 108,112
+               C109,119 115,124 122,124
+               C120,133 121,144 127,150
+               L130,152
+               C123,154 118,161 118,170
+               L120,184
+               C121,189 127,191 131,187
+               L132,181
+               L136,209
+               C137,215 144,217 148,213
+               L150,197
+               L153,197
+               L155,212
+               C157,217 165,216 167,209
+               L170,179
+               L171,184
+               C173,189 180,188 181,182
+               L182,167
+               C182,157 177,152 169,150
+               L172,147
+               C177,141 178,130 175,121
+               C183,120 189,114 187,105
+               C185,95 172,93 165,103
+               C154,100 139,101 127,104 Z"/>
+    </clipPath>
+    <!-- Wide arc so full BAND BY DISCOVERED fits completely unclipped -->
+    <path id="bandArc" d="M84,178 Q149,161 216,167"/>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Inner back neck -->
+    <path d="M113,44 C131,36 169,36 187,44 C175,69 125,69 113,44 Z"
+          fill="url(#innerNeck017)" stroke="#333A42" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Subtle inner printed neck logo: BAND -->
+    <text x="150" y="54.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="6.8" font-weight="800" letter-spacing="1.4" fill="#64748B" opacity="0.82">BAND</text>
+    <rect x="142" y="56.5" width="16" height="2" rx="0.5" fill="#64748B" opacity="0.6"/>
+
+    <!-- Oversized relaxed long-sleeve tee body -->
+    <path d="M113,44 L76,55 C57,61 45,81 37,122 L22,228 C21,234 26,239 33,240 L54,241 C60,241 64,237 66,230 L81,142 L81,257 C81,263 85,266 92,266 L208,266 C215,266 219,263 219,257 L219,142 L234,230 C236,237 240,241 246,241 L267,240 C274,239 279,234 278,228 L263,122 C255,81 243,61 224,55 L187,44 C175,67 125,67 113,44 Z"
+          fill="url(#teeWhite017)" stroke="#333A42" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Ribbed crew collar -->
+    <path d="M109,46 C123,74 177,74 191,46" fill="none" stroke="#333A42" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#F4F6F3" stroke-width="5.5"/>
+    <path d="M113,44 C126,68 174,68 187,44" fill="none" stroke="#333A42" stroke-width="2"/>
+
+    <!-- Drop shoulder seams -->
+    <path d="M69,59 C72,88 77,116 81,142" stroke="#94A3B8" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+    <path d="M231,59 C228,88 223,116 219,142" stroke="#94A3B8" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+
+    <!-- Straight open sleeve cuffs & hem stitching -->
+    <line x1="25" y1="230" x2="64" y2="233" stroke="#475569" stroke-width="1.1" stroke-dasharray="2.8,2.2" opacity="0.42"/>
+    <line x1="275" y1="230" x2="236" y2="233" stroke="#475569" stroke-width="1.1" stroke-dasharray="2.8,2.2" opacity="0.42"/>
+    <line x1="85" y1="258" x2="215" y2="258" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.42"/>
+
+    <!-- Center Bearbrick green checkerboard print (faithful to photo) -->
+    <g>
+      <!-- Checkerboard fill inside Bearbrick clip -->
+      <rect x="102" y="92" width="94" height="132" fill="url(#greenCheck)" clip-path="url(#bearClip)"/>
+
+      <!-- High-contrast white negative-space highlights on Bearbrick face, ear, shoulder -->
+      <g clip-path="url(#bearClip)">
+        <!-- Left ear white crescent -->
+        <path d="M108,108 C112,105 118,107 123,115 C121,122 113,124 108,118 Z" fill="#FFFFFF"/>
+        <!-- Main white face highlight (leaving green checkerboard upper-right brow block + nose + chin shadow) -->
+        <path d="M123,113
+                 C129,103 146,101 162,104
+                 C168,108 169,113 166,115
+                 C159,112 146,112 138,117
+                 C142,124 150,129 157,129
+                 C163,129 167,125 169,120
+                 L174,135
+                 C171,140 164,141 157,138
+                 C154,134 147,133 142,136
+                 C138,139 143,141 146,142
+                 C148,145 146,152 142,154
+                 C139,152 139,146 136,145
+                 C129,145 123,143 121,135
+                 C120,126 121,118 123,113 Z" fill="#FFFFFF"/>
+        <!-- White highlight on left arm/shoulder -->
+        <path d="M118,157 C123,154 127,157 128,167 L126,185 C122,186 119,182 118,173 Z" fill="#FFFFFF"/>
+        <!-- Tiny white highlight inside right ear & paws -->
+        <ellipse cx="178" cy="116" rx="4.2" ry="3.2" fill="#FFFFFF"/>
+        <circle cx="175" cy="183" r="3.4" fill="#FFFFFF"/>
+        <circle cx="125" cy="183" r="3.1" fill="#FFFFFF"/>
+      </g>
+
+      <!-- Crisp dark green Bearbrick contour outline -->
+      <path d="M127,104
+               C119,95 106,100 108,112
+               C109,119 115,124 122,124
+               C120,133 121,144 127,150
+               L130,152
+               C123,154 118,161 118,170
+               L120,184
+               C121,189 127,191 131,187
+               L132,181
+               L136,209
+               C137,215 144,217 148,213
+               L150,197
+               L153,197
+               L155,212
+               C157,217 165,216 167,209
+               L170,179
+               L171,184
+               C173,189 180,188 181,182
+               L182,167
+               C182,157 177,152 169,150
+               L172,147
+               C177,141 178,130 175,121
+               C183,120 189,114 187,105
+               C185,95 172,93 165,103
+               C154,100 139,101 127,104 Z"
+            fill="none" stroke="#184C23" stroke-width="1.85" stroke-linejoin="round"/>
+      <path d="M122,124 C123,114 126,108 131,105" stroke="#184C23" stroke-width="1.3" stroke-linecap="round"/>
+
+      <!-- Full unclipped curved outlined typography across torso: BAND BY DISCOVERED -->
+      <text font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="900" font-style="italic" letter-spacing="0.1"
+            fill="none" stroke="#184C23" stroke-width="3" stroke-linejoin="round">
+        <textPath href="#bandArc" startOffset="50%" text-anchor="middle">BAND BY DISCOVERED</textPath>
+      </text>
+      <text font-family="Arial, Helvetica, sans-serif" font-size="8.4" font-weight="900" font-style="italic" letter-spacing="0.1"
+            fill="#FFFFFF">
+        <textPath href="#bandArc" startOffset="50%" text-anchor="middle">BAND BY DISCOVERED</textPath>
+      </text>
+
+      <!-- Cursive green script below feet: Valid Brand -->
+      <text x="163" y="220" text-anchor="middle" transform="rotate(-15 163 220)"
+            font-family="Georgia, Times New Roman, serif" font-size="9.2" font-style="italic" font-weight="700"
+            fill="#236E31">Valid Brand</text>
+    </g>
+
+    <!-- Subtle fabric drape fold -->
+    <path d="M93,154 C96,188 94,218 92,244" stroke="#CBD5E1" stroke-width="1.6" stroke-linecap="round" opacity="0.35"/>
+  </g>
+</svg>

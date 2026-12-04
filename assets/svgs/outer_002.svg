@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fab002" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#F2EDE0"/>
+      <stop offset="52%" stop-color="#E6DFCE"/>
+      <stop offset="100%" stop-color="#D5CCB6"/>
+    </linearGradient>
+    <linearGradient id="pocket002" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFEADF"/>
+      <stop offset="100%" stop-color="#DCD4C1"/>
+    </linearGradient>
+    <pattern id="mesh002" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#181A1F"/>
+      <circle cx="2" cy="2" r="0.85" fill="#2F333C"/>
+    </pattern>
+    <clipPath id="bodyClip002">
+      <path d="M116,46 L74,58 C56,64 44,86 38,128 L22,232 C22,238 28,243 37,244 L56,244 C62,244 65,238 67,230 L82,146 L80,256 C80,261 110,263 150,263 C190,263 220,261 220,256 L218,146 L233,230 C235,238 238,244 244,244 L263,244 C272,243 278,238 278,232 L262,128 C256,86 244,64 226,58 L184,46 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back high stand collar & inner lining peek -->
+    <path d="M114,52 L116,26 C128,20 172,20 184,26 L186,52 Z"
+          fill="#D9D1BC" stroke="#3B3831" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Inner neck yoke & black mesh lining cleanly visible inside open collar V -->
+    <path d="M124,32 L176,32 L166,118 L134,118 Z" fill="#EAE4D5"/>
+    <rect x="132" y="72" width="36" height="48" fill="url(#mesh002)"/>
+    <!-- Small woven collar label 'Modern Boy' -->
+    <rect x="138" y="38" width="24" height="8.5" rx="1" fill="#F8F5EE" stroke="#BEB6A2" stroke-width="0.7"/>
+    <text x="150" y="44" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="3.5" fill="#47443D">Modern Boy</text>
+    <!-- Crisp inner chest lettering 'COLL' -->
+    <text x="148" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="7.2" letter-spacing="0.3" fill="#1B1E23">COLL</text>
+
+    <!-- Main jacket body & structured sleeves -->
+    <path d="M116,46 L74,58 C56,64 44,86 38,128 L22,232 C22,238 28,243 37,244 L56,244 C62,244 65,238 67,230 L82,146 L80,256 C80,261 110,263 150,263 C190,263 220,261 220,256 L218,146 L233,230 C235,238 238,244 244,244 L263,244 C272,243 278,238 278,232 L262,128 C256,86 244,64 226,58 L184,46 L172,56 L156,114 L144,114 L126,56 Z"
+          fill="url(#fab002)" stroke="#3B3831" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Structural seams, horizontal chest panel & hem band -->
+    <g clip-path="url(#bodyClip002)">
+      <!-- Raglan / front yoke seams -->
+      <path d="M114,50 C102,78 90,112 82,146" stroke="#8C8472" stroke-width="1.2" opacity="0.65"/>
+      <path d="M186,50 C198,78 210,112 218,146" stroke="#8C8472" stroke-width="1.2" opacity="0.65"/>
+      <!-- Horizontal chest seam -->
+      <line x1="82" y1="128" x2="144" y2="128" stroke="#9B9280" stroke-width="1.15" opacity="0.7"/>
+      <line x1="156" y1="128" x2="218" y2="128" stroke="#9B9280" stroke-width="1.15" opacity="0.7"/>
+      <!-- Subtle lower hem band -->
+      <path d="M80,244 L220,244" stroke="#8C8472" stroke-width="1.3" opacity="0.7"/>
+      <!-- Tiny dark inner lining peek at bottom -->
+      <rect x="92" y="259" width="116" height="4" fill="#1B1E23" opacity="0.8"/>
+
+      <!-- Left & right sleeve cuff straps with black webbing trim & snap -->
+      <path d="M23,225 L66,229" stroke="#8C8472" stroke-width="1.3"/>
+      <path d="M24,234 L45,237 L44,243 L23,240 Z" fill="#1B1E23"/>
+      <path d="M40,231 L63,234 L62,242 L39,239 Z" fill="#EFEADF" stroke="#3B3831" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="46" cy="236" r="2.3" fill="#1B1E23"/>
+
+      <path d="M277,225 L234,229" stroke="#8C8472" stroke-width="1.3"/>
+      <path d="M276,234 L255,237 L256,243 L277,240 Z" fill="#1B1E23"/>
+      <path d="M260,231 L237,234 L238,242 L261,239 Z" fill="#EFEADF" stroke="#3B3831" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="254" cy="236" r="2.3" fill="#1B1E23"/>
+    </g>
+
+    <!-- High structured stand collar front lapels -->
+    <path d="M112,48 L118,24 L133,34 L144,114 L128,90 Z"
+          fill="#EAE4D5" stroke="#3B3831" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M188,48 L182,24 L161,32 L156,114 L173,88 Z"
+          fill="#E3DCCB" stroke="#3B3831" stroke-width="2.1" stroke-linejoin="round"/>
+
+    <!-- Exposed heavy black zipper track along collar & center front -->
+    <path d="M121,29 L144,114 L145,261" stroke="#1B1E23" stroke-width="3.1" stroke-linecap="round"/>
+    <path d="M121,29 L144,114 L145,261" stroke="#4B525E" stroke-width="1.1" stroke-dasharray="2,2"/>
+    <path d="M153,114 L153,261" stroke="#1B1E23" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Front storm flap placket (on viewer's right) with matte black snaps -->
+    <path d="M160,32 L171,34 L163,114 L161,262 L150,262 L150,114 Z"
+          fill="#EBE5D6" stroke="#3B3831" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="165" cy="42" r="2.6" fill="#1B1E23"/>
+    <circle cx="164" cy="59" r="2.6" fill="#1B1E23"/>
+    <circle cx="155.5" cy="122" r="2.1" fill="#2A2E35"/>
+    <circle cx="155.5" cy="178" r="2.1" fill="#2A2E35"/>
+    <circle cx="155.5" cy="234" r="2.1" fill="#2A2E35"/>
+
+    <!-- Viewer's right (wearer's left) upper-sleeve 3D cargo flap pocket -->
+    <path d="M231,122 L261,118 L268,160 C268,164 265,167 260,167 L236,167 C232,167 229,164 229,160 Z"
+          fill="url(#pocket002)" stroke="#3B3831" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M230,121 L262,117 L265,134 L229,136 Z"
+          fill="#EFEADF" stroke="#3B3831" stroke-width="1.6" stroke-linejoin="round"/>
+    <circle cx="247" cy="127" r="2.8" fill="#1B1E23"/>
+
+    <!-- Left large 3D bellows cargo pocket -->
+    <rect x="87" y="166" width="54" height="69" rx="3" fill="url(#pocket002)" stroke="#3B3831" stroke-width="1.7"/>
+    <path d="M86,166 L142,166 L141,187 L87,187 Z" fill="#EFEADF" stroke="#3B3831" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Black pull tab under left pocket flap -->
+    <rect x="106" y="187" width="16" height="4.5" rx="0.8" fill="#1B1E23"/>
+    <!-- Tiny black bottom edge mini-tag on left pocket -->
+    <rect x="122" y="232" width="12" height="5.5" rx="0.8" fill="#1B1E23"/>
+    <path d="M124.5,236 L126.5,233.5 L128,235.2 L129.5,233.5 L131.5,236" stroke="#F8FAFC" stroke-width="0.7"/>
+
+    <!-- Right large 3D bellows cargo pocket -->
+    <rect x="163" y="166" width="52" height="69" rx="3" fill="url(#pocket002)" stroke="#3B3831" stroke-width="1.7"/>
+    <path d="M162,166 L216,166 L215,187 L163,187 Z" fill="#EFEADF" stroke="#3B3831" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Black pull tab under right pocket flap -->
+    <rect x="181" y="187" width="16" height="4.5" rx="0.8" fill="#1B1E23"/>
+
+    <!-- Iconic black woven mountain + 'ZH' patch on right cargo pocket -->
+    <g transform="translate(174,195)">
+      <rect x="0" y="0" width="29" height="31" rx="1.8" fill="#181B20" stroke="#3B3831" stroke-width="0.9"/>
+      <!-- Corner decorative diagonal ticks -->
+      <path d="M2,5 L6,2 M27,5 L23,2 M2,26 L6,29 M27,26 L23,29" stroke="#CBD5E1" stroke-width="0.7" opacity="0.7"/>
+      <!-- Geometric multi-peak mountain line art -->
+      <path d="M4,17 L10.5,8 L15,14 L18.5,9.5 L21.5,14 L23.5,11 L26,17" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M4,17 L13,17 M19,17 L26,17" stroke="#F8FAFC" stroke-width="1.1"/>
+      <!-- Divider lines + ZH -->
+      <line x1="4" y1="22.5" x2="9.5" y2="22.5" stroke="#94A3B8" stroke-width="0.8"/>
+      <line x1="19.5" y1="22.5" x2="25" y2="22.5" stroke="#94A3B8" stroke-width="0.8"/>
+      <text x="14.5" y="24.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="5.8" letter-spacing="0.8" fill="#F8FAFC">ZH</text>
+    </g>
+  </g>
+</svg>

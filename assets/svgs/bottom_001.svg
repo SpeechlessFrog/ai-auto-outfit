@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#BCC1C9"/>
+      <stop offset="50%" stop-color="#A6ACB6"/>
+      <stop offset="100%" stop-color="#9298A3"/>
+    </linearGradient>
+    <linearGradient id="waistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0B6BF"/>
+      <stop offset="100%" stop-color="#979DA8"/>
+    </linearGradient>
+    <linearGradient id="innerWaist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B919C"/>
+      <stop offset="100%" stop-color="#767C87"/>
+    </linearGradient>
+    <pattern id="heatherTex" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2.5" r="0.75" fill="#525864" opacity="0.22"/>
+      <circle cx="7.5" cy="2" r="0.65" fill="#ffffff" opacity="0.32"/>
+      <circle cx="5.5" cy="7" r="0.8" fill="#4f5662" opacity="0.20"/>
+      <circle cx="10.5" cy="8.5" r="0.65" fill="#ffffff" opacity="0.28"/>
+      <circle cx="2.5" cy="10" r="0.6" fill="#525864" opacity="0.18"/>
+      <line x1="0.8" y1="5.5" x2="3.8" y2="5.5" stroke="#525864" stroke-width="0.55" opacity="0.16"/>
+      <line x1="6.5" y1="10.8" x2="9.8" y2="10.8" stroke="#ffffff" stroke-width="0.55" opacity="0.24"/>
+    </pattern>
+    <clipPath id="bodyClip">
+      <path d="M74,60 C72,60 69,62 68,66 L50,232 C49,237 53,241 59,241 L135,243 C140,243 143,239 144,233 L150,164 L156,233 C157,239 160,243 165,243 L241,241 C247,241 251,237 250,232 L232,66 C231,62 228,60 226,60 Z"/>
+    </clipPath>
+    <clipPath id="waistClip">
+      <path d="M73,58 Q150,65 227,58 L229,82 Q150,89 71,82 Z"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 后腰内衬弧面 -->
+    <path d="M74,58 Q150,48 226,58 L225,70 Q150,64 75,70 Z" fill="url(#innerWaist)" stroke="#333842" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- 短裤主体 -->
+    <path d="M74,60 C72,60 69,62 68,66 L50,232 C49,237 53,241 59,241 L135,243 C140,243 143,239 144,233 L150,164 L156,233 C157,239 160,243 165,243 L241,241 C247,241 251,237 250,232 L232,66 C231,62 228,60 226,60 Z" fill="url(#fabGrad)" stroke="#333842" stroke-width="2.35" stroke-linejoin="round"/>
+    <path d="M74,60 C72,60 69,62 68,66 L50,232 C49,237 53,241 59,241 L135,243 C140,243 143,239 144,233 L150,164 L156,233 C157,239 160,243 165,243 L241,241 C247,241 251,237 250,232 L232,66 C231,62 228,60 226,60 Z" fill="url(#heatherTex)"/>
+
+    <!-- 满印粗体 F O N T 字母图案（还原实拍大号斜排花灰满印） -->
+    <g clip-path="url(#bodyClip)" fill="#5E646E" opacity="0.78" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="22" text-anchor="middle">
+      <!-- 左腿（画面左侧） -->
+      <text transform="translate(80,104) rotate(14)">N</text>
+      <text transform="translate(115,112) rotate(-18)">T</text>
+      <text transform="translate(68,138) rotate(-12)">T</text>
+      <text transform="translate(100,144) rotate(18)">O</text>
+      <text transform="translate(133,134) rotate(-22)">F</text>
+      <text transform="translate(76,174) rotate(12)">O</text>
+      <text transform="translate(112,178) rotate(-16)">N</text>
+      <text transform="translate(138,168) rotate(22)">T</text>
+      <text transform="translate(64,208) rotate(-18)">N</text>
+      <text transform="translate(96,208) rotate(20)">F</text>
+      <text transform="translate(128,210) rotate(-14)">O</text>
+      <text transform="translate(78,236) rotate(16)">T</text>
+      <text transform="translate(116,236) rotate(-20)">N</text>
+      <!-- 右腿（画面右侧） -->
+      <text transform="translate(174,104) rotate(-18)">F</text>
+      <text transform="translate(212,102) rotate(24)">N</text>
+      <text transform="translate(166,138) rotate(16)">O</text>
+      <text transform="translate(202,136) rotate(-22)">T</text>
+      <text transform="translate(232,126) rotate(18)">O</text>
+      <text transform="translate(182,172) rotate(-20)">N</text>
+      <text transform="translate(218,170) rotate(16)">F</text>
+      <text transform="translate(166,204) rotate(22)">T</text>
+      <text transform="translate(198,204) rotate(-16)">O</text>
+      <text transform="translate(232,202) rotate(20)">N</text>
+      <text transform="translate(182,236) rotate(-18)">F</text>
+      <text transform="translate(218,234) rotate(14)">T</text>
+      <text transform="translate(245,168) rotate(-15)">T</text>
+    </g>
+
+    <!-- 自然垂感褶皱微高光与阴影 -->
+    <path d="M88,108 C84,152 78,194 74,228" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.16"/>
+    <path d="M212,108 C216,152 222,194 226,228" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.14"/>
+    <path d="M138,162 C135,186 133,212 132,234" stroke="#242933" stroke-width="2" stroke-linecap="round" opacity="0.10"/>
+    <path d="M162,162 C165,186 167,212 168,234" stroke="#242933" stroke-width="2" stroke-linecap="round" opacity="0.10"/>
+
+    <!-- 松紧褶皱腰头 -->
+    <path d="M73,58 Q150,65 227,58 L229,82 Q150,89 71,82 Z" fill="url(#waistGrad)" stroke="#333842" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M73,58 Q150,65 227,58 L229,82 Q150,89 71,82 Z" fill="url(#heatherTex)"/>
+    <!-- 腰头局部隐约印字 -->
+    <g clip-path="url(#waistClip)" fill="#5E646E" opacity="0.45" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="16" text-anchor="middle">
+      <text transform="translate(96,76) rotate(-14)">O</text>
+      <text transform="translate(198,77) rotate(18)">N</text>
+    </g>
+    <!-- 腰头松紧车线与抽褶纹理 -->
+    <path d="M74,66 Q150,73 226,66" stroke="#333842" stroke-width="1" stroke-dasharray="3.5,3" opacity="0.38"/>
+    <path d="M73,74 Q150,81 227,74" stroke="#333842" stroke-width="1" stroke-dasharray="3.5,3" opacity="0.38"/>
+    <g stroke="#333842" stroke-width="1" stroke-linecap="round" opacity="0.28">
+      <line x1="88" y1="62" x2="87" y2="81"/>
+      <line x1="106" y1="63" x2="105" y2="82"/>
+      <line x1="124" y1="64" x2="123" y2="83"/>
+      <line x1="176" y1="64" x2="177" y2="83"/>
+      <line x1="194" y1="63" x2="195" y2="82"/>
+      <line x1="212" y1="62" x2="213" y2="81"/>
+    </g>
+
+    <!-- 侧口袋斜线 + 门襟缝线 + 裤脚车线 -->
+    <path d="M72,92 C82,110 85,130 81,148" stroke="#333842" stroke-width="1.5" stroke-linecap="round" opacity="0.36"/>
+    <path d="M228,92 C218,110 215,130 219,148" stroke="#333842" stroke-width="1.5" stroke-linecap="round" opacity="0.36"/>
+    <path d="M150,85 L150,164" stroke="#333842" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+    <path d="M53,231 L143,233" stroke="#333842" stroke-width="1.25" stroke-dasharray="3.2,2.4" opacity="0.38"/>
+    <path d="M157,233 L247,231" stroke="#333842" stroke-width="1.25" stroke-dasharray="3.2,2.4" opacity="0.38"/>
+
+    <!-- 抽绳气眼 -->
+    <circle cx="142" cy="75" r="2.6" fill="#4B515C" stroke="#2B3038" stroke-width="0.9"/>
+    <circle cx="158" cy="75" r="2.6" fill="#4B515C" stroke="#2B3038" stroke-width="0.9"/>
+    <!-- 同色花灰圆抽绳 + 深枪灰金属绳头（实拍细节） -->
+    <path d="M142,75 C140,104 139,130 140,152" stroke="#444954" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M142,75 C140,104 139,130 140,152" stroke="#9EA4AE" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M158,75 C160,102 161,124 160,144" stroke="#444954" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M158,75 C160,102 161,124 160,144" stroke="#9EA4AE" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 深枪灰金属绳头 -->
+    <rect x="137.8" y="149" width="4.4" height="12" rx="1.6" fill="#494E56" stroke="#272A30" stroke-width="1"/>
+    <line x1="139.5" y1="150.5" x2="139.5" y2="159.5" stroke="#8F96A1" stroke-width="0.9" stroke-linecap="round"/>
+    <rect x="157.8" y="141" width="4.4" height="12" rx="1.6" fill="#494E56" stroke="#272A30" stroke-width="1"/>
+    <line x1="159.5" y1="142.5" x2="159.5" y2="151.5" stroke="#8F96A1" stroke-width="0.9" stroke-linecap="round"/>
+  </g>
+</svg>

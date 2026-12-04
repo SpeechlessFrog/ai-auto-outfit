@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="denim003" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#4F6693"/>
+      <stop offset="52%" stop-color="#3C527E"/>
+      <stop offset="86%" stop-color="#455B8A"/>
+      <stop offset="100%" stop-color="#30436B"/>
+    </linearGradient>
+    <linearGradient id="innerYoke003" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#879BB9"/>
+      <stop offset="100%" stop-color="#6E84A7"/>
+    </linearGradient>
+    <pattern id="twill003" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1,5 L5,-1 M1,7 L7,1" stroke="#FFFFFF" stroke-width="0.65" opacity="0.1"/>
+      <path d="M0,3 L6,3" stroke="#1E2B48" stroke-width="0.45" opacity="0.09"/>
+    </pattern>
+    <clipPath id="bodyClip003">
+      <path d="M116,40 L74,56 C56,63 44,86 38,132 L25,238 C25,243 30,247 38,247 L52,247 C58,247 61,242 63,234 L80,148 L78,248 C78,260 112,268 150,268 C188,268 222,260 222,248 L220,148 L237,234 C239,242 242,247 248,247 L262,247 C270,247 275,243 275,238 L262,132 C256,86 244,63 226,56 L184,40 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back collar stand & inner chambray yoke -->
+    <path d="M116,42 C122,26 135,22 150,22 C165,22 178,26 184,42 L176,66 L124,66 Z"
+          fill="url(#innerYoke003)" stroke="#1E2B48" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Dark inner collar tag -->
+    <rect x="139" y="25" width="22" height="6" rx="1" fill="#1E2534"/>
+    <line x1="143" y1="28" x2="157" y2="28" stroke="#E2E8F0" stroke-width="0.9" opacity="0.8"/>
+
+    <!-- Main denim shirt body & relaxed long sleeves -->
+    <path d="M116,40 L74,56 C56,63 44,86 38,132 L25,238 C25,243 30,247 38,247 L52,247 C58,247 61,242 63,234 L80,148 L78,248 C78,260 112,268 150,268 C188,268 222,260 222,248 L220,148 L237,234 C239,242 242,247 248,247 L262,247 C270,247 275,243 275,238 L262,132 C256,86 244,63 226,56 L184,40 C172,62 128,62 116,40 Z"
+          fill="url(#denim003)" stroke="#1E2B48" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Denim twill weave, washed highlights & light-grey contrast topstitching -->
+    <g clip-path="url(#bodyClip003)">
+      <rect x="20" y="38" width="260" height="234" fill="url(#twill003)"/>
+      <!-- Subtle washed denim fade near lower front -->
+      <ellipse cx="150" cy="226" rx="68" ry="34" fill="#7D94BD" opacity="0.16"/>
+      <!-- Soft vertical shirt drape folds -->
+      <path d="M98,90 C94,142 96,196 94,252" stroke="#223254" stroke-width="1.3" opacity="0.28" stroke-linecap="round"/>
+      <path d="M204,92 C207,144 205,196 206,250" stroke="#223254" stroke-width="1.3" opacity="0.26" stroke-linecap="round"/>
+      <path d="M126,184 C124,212 126,238 124,262" stroke="#8CA3C9" stroke-width="1.2" opacity="0.18" stroke-linecap="round"/>
+      <!-- Contrast double topstitching on shoulder yokes & armhole seams -->
+      <path d="M114,46 L72,61" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="2.4,1.8" opacity="0.82"/>
+      <path d="M112,50 L74,64" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.4,1.8" opacity="0.65"/>
+      <path d="M186,46 L228,61" stroke="#CBD5E1" stroke-width="1.05" stroke-dasharray="2.4,1.8" opacity="0.82"/>
+      <path d="M188,50 L226,64" stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.4,1.8" opacity="0.65"/>
+      <path d="M72,61 C76,94 80,122 80,148" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2.4,1.8" opacity="0.72"/>
+      <path d="M228,61 C224,94 220,122 220,148" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="2.4,1.8" opacity="0.72"/>
+
+      <!-- Buttoned barrel cuffs with contrast stitch -->
+      <path d="M26,229 L63,231" stroke="#1E2B48" stroke-width="1.5"/>
+      <path d="M26,232 L63,234" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.2,1.6" opacity="0.78"/>
+      <circle cx="48" cy="239" r="2.3" fill="#F8FAFC" stroke="#64748B" stroke-width="0.7"/>
+
+      <path d="M274,229 L237,231" stroke="#1E2B48" stroke-width="1.5"/>
+      <path d="M274,232 L237,234" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.2,1.6" opacity="0.78"/>
+      <circle cx="252" cy="239" r="2.3" fill="#F8FAFC" stroke="#64748B" stroke-width="0.7"/>
+
+      <!-- Curved hem topstitching -->
+      <path d="M80,247 C84,257 114,264 150,264 C186,264 216,257 220,247" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.4,1.8" opacity="0.72"/>
+    </g>
+
+    <!-- Front center button placket -->
+    <rect x="144" y="56" width="12" height="211" fill="#465D8C" stroke="#1E2B48" stroke-width="1.3"/>
+    <line x1="146.3" y1="60" x2="146.3" y2="265" stroke="#CBD5E1" stroke-width="0.85" stroke-dasharray="2.2,1.8" opacity="0.72"/>
+    <line x1="153.7" y1="60" x2="153.7" y2="265" stroke="#CBD5E1" stroke-width="0.85" stroke-dasharray="2.2,1.8" opacity="0.72"/>
+
+    <!-- Pointed turn-down denim shirt collar (slightly open showing chambray inner yoke) -->
+    <path d="M116,40 C114,32 120,25 127,25 L149,59 L127,76 L112,50 Z"
+          fill="#425987" stroke="#1E2B48" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M184,40 C186,32 180,25 173,25 L151,59 L173,76 L188,50 Z"
+          fill="#3B517D" stroke="#1E2B48" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Collar edge contrast topstitching -->
+    <path d="M116,49 L128,71 L146,58" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.2,1.6" opacity="0.82"/>
+    <path d="M184,49 L172,71 L154,58" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.2,1.6" opacity="0.82"/>
+
+    <!-- 6 Crisp white shirt buttons + subtle buttonholes -->
+    <g>
+      <circle cx="150" cy="60" r="2.9" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="150" cy="95" r="2.8" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="150" cy="131" r="2.8" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="150" cy="167" r="2.8" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="150" cy="203" r="2.8" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <circle cx="150" cy="239" r="2.8" fill="#F8FAFC" stroke="#64748B" stroke-width="0.8"/>
+      <!-- Tiny button center holes -->
+      <circle cx="149.2" cy="60" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="60" r="0.5" fill="#94A3B8"/>
+      <circle cx="149.2" cy="95" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="95" r="0.5" fill="#94A3B8"/>
+      <circle cx="149.2" cy="131" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="131" r="0.5" fill="#94A3B8"/>
+      <circle cx="149.2" cy="167" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="167" r="0.5" fill="#94A3B8"/>
+      <circle cx="149.2" cy="203" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="203" r="0.5" fill="#94A3B8"/>
+      <circle cx="149.2" cy="239" r="0.5" fill="#94A3B8"/><circle cx="150.8" cy="239" r="0.5" fill="#94A3B8"/>
+    </g>
+
+    <!-- Viewer's left chest pocket: open workwear patch pocket with pen slot -->
+    <g>
+      <path d="M93,120 L132,120 L132,154 C132,159 127,163 122,163 L103,163 C98,163 93,159 93,154 Z"
+            fill="#475F8F" stroke="#1E2B48" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Contrast topstitching & pen slot partition -->
+      <path d="M95.5,122.5 L129.5,122.5 L129.5,153.5 C129.5,157.5 126,160.5 122,160.5 L103,160.5 C99,160.5 95.5,157.5 95.5,153.5 Z"
+            stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.1,1.6" opacity="0.8"/>
+      <line x1="94" y1="129" x2="131" y2="129" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.1,1.6" opacity="0.82"/>
+      <path d="M119,120 L119,154 L131,154" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="2.1,1.6" opacity="0.82"/>
+    </g>
+
+    <!-- Viewer's right chest pocket: button-flap pocket + white printed slogan below -->
+    <g>
+      <path d="M169,118 L209,118 L209,154 C209,158 206,161 202,161 L176,161 C172,161 169,158 169,154 Z"
+            fill="#425987" stroke="#1E2B48" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M171.5,121 L206.5,121 L206.5,153.5 C206.5,156.5 204,158.5 201,158.5 L177,158.5 C174,158.5 171.5,156.5 171.5,153.5 Z"
+            stroke="#CBD5E1" stroke-width="0.9" stroke-dasharray="2.1,1.6" opacity="0.8"/>
+      <!-- Angled pocket flap -->
+      <path d="M168,118 L210,118 L210,130 L204,135 L174,135 L168,130 Z"
+            fill="#4B6393" stroke="#1E2B48" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M170.5,120.5 L207.5,120.5 L207.5,129 L203,132.8 L175,132.8 L170.5,129 Z"
+            stroke="#CBD5E1" stroke-width="0.85" stroke-dasharray="2.1,1.6" opacity="0.82"/>
+      <!-- Centered white pocket button -->
+      <line x1="189" y1="124" x2="189" y2="128" stroke="#CBD5E1" stroke-width="1"/>
+      <circle cx="189" cy="128.5" r="2.7" fill="#F8FAFC" stroke="#64748B" stroke-width="0.75"/>
+
+      <!-- Crisp white miniature slogan printed neatly under flap pocket -->
+      <text x="189" y="166.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="2.35" letter-spacing="0.05" fill="#F1F5F9">NOTHING IS IMPOSSIBLE TO A WILLING</text>
+      <text x="199" y="170.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="2.3" letter-spacing="0.08" fill="#F1F5F9">SINCE-BORN</text>
+    </g>
+  </g>
+</svg>

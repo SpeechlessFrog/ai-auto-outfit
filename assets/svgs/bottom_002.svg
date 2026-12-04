@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#D7DBE1"/>
+      <stop offset="52%" stop-color="#C3C8D0"/>
+      <stop offset="100%" stop-color="#ADB3BD"/>
+    </linearGradient>
+    <linearGradient id="waistGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C9CED6"/>
+      <stop offset="100%" stop-color="#B5BBC4"/>
+    </linearGradient>
+    <pattern id="heatherJogger" width="16" height="16" patternUnits="userSpaceOnUse">
+      <line x1="1" y1="2.8" x2="5.5" y2="2.8" stroke="#646c78" stroke-width="0.55" opacity="0.18"/>
+      <line x1="9" y1="2" x2="14.5" y2="2" stroke="#ffffff" stroke-width="0.6" opacity="0.32"/>
+      <line x1="4" y1="7" x2="9.5" y2="7" stroke="#ffffff" stroke-width="0.55" opacity="0.28"/>
+      <line x1="11.5" y1="9" x2="15.5" y2="9" stroke="#646c78" stroke-width="0.55" opacity="0.17"/>
+      <line x1="1" y1="12" x2="6" y2="12" stroke="#646c78" stroke-width="0.5" opacity="0.15"/>
+      <line x1="8" y1="14.2" x2="13.5" y2="14.2" stroke="#ffffff" stroke-width="0.55" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 后腰内衬与白色领标 -->
+    <path d="M84,33 Q150,24 216,33 L215,44 Q150,38 85,44 Z" fill="#A5ACB6" stroke="#363D48" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="142" y="30" width="16" height="8" rx="1.2" fill="#F6F7F9" stroke="#9AA1AC" stroke-width="0.7"/>
+    <line x1="145" y1="34" x2="155" y2="34" stroke="#646C78" stroke-width="1" opacity="0.7"/>
+
+    <!-- 束脚卫裤主体（微宽松盈润裤管、脚踝自然堆褶收口） -->
+    <path d="M83,35 L217,35 C225,62 231,94 229,128 L216,255 C215,258 212,260 208,260 L181,260 C177,260 175,258 174,254 L154,128 C153,124 147,124 146,128 L126,254 C125,258 123,260 119,260 L92,260 C88,260 85,258 84,255 L71,128 C69,94 75,62 83,35 Z" fill="url(#fabGrad)" stroke="#363D48" stroke-width="2.35" stroke-linejoin="round"/>
+    <path d="M83,35 L217,35 C225,62 231,94 229,128 L216,255 C215,258 212,260 208,260 L181,260 C177,260 175,258 174,254 L154,128 C153,124 147,124 146,128 L126,254 C125,258 123,260 119,260 L92,260 C88,260 85,258 84,255 L71,128 C69,94 75,62 83,35 Z" fill="url(#heatherJogger)"/>
+
+    <!-- 松紧腰头 -->
+    <path d="M82,34 Q150,41 218,34 L220,54 Q150,61 80,54 Z" fill="url(#waistGrad)" stroke="#363D48" stroke-width="2.15" stroke-linejoin="round"/>
+    <path d="M82,34 Q150,41 218,34 L220,54 Q150,61 80,54 Z" fill="url(#heatherJogger)"/>
+    <path d="M83,41 Q150,48 217,41" stroke="#363D48" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.38"/>
+    <path d="M82,48 Q150,55 218,48" stroke="#363D48" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.38"/>
+    <g stroke="#363D48" stroke-width="0.95" stroke-linecap="round" opacity="0.26">
+      <line x1="96" y1="38" x2="95" y2="53"/>
+      <line x1="112" y1="39" x2="111" y2="54"/>
+      <line x1="128" y1="40" x2="127" y2="55"/>
+      <line x1="172" y1="40" x2="173" y2="55"/>
+      <line x1="188" y1="39" x2="189" y2="54"/>
+      <line x1="204" y1="38" x2="205" y2="53"/>
+    </g>
+
+    <!-- 两侧标志性外露黑色金属拉链口袋 -->
+    <path d="M80,62 C76,80 74,98 76,116" stroke="#24272D" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M80,62 C76,80 74,98 76,116" stroke="#CBD2DC" stroke-width="1.8" stroke-dasharray="1.8,1.8" stroke-linecap="butt"/>
+    <rect x="73.2" y="114" width="4.2" height="7" rx="1.2" transform="rotate(14 75 117)" fill="#C9D0DA" stroke="#323740" stroke-width="0.9"/>
+    <path d="M220,62 C224,80 226,98 224,116" stroke="#24272D" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M220,62 C224,80 226,98 224,116" stroke="#CBD2DC" stroke-width="1.8" stroke-dasharray="1.8,1.8" stroke-linecap="butt"/>
+    <path d="M224,116 L230,123" stroke="#323740" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M224,116 L230,123" stroke="#D5DCE5" stroke-width="1.3" stroke-linecap="round"/>
+
+    <!-- 中缝与腿部柔和垂感高光 -->
+    <path d="M150,57 L150,126" stroke="#363D48" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M104,112 C101,162 99,206 98,246" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>
+    <path d="M196,112 C199,162 201,206 202,246" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity="0.22"/>
+    <path d="M126,162 C122,196 118,226 116,248" stroke="#2c333f" stroke-width="2" stroke-linecap="round" opacity="0.08"/>
+    <path d="M174,162 C178,196 182,226 184,248" stroke="#2c333f" stroke-width="2" stroke-linecap="round" opacity="0.08"/>
+
+    <!-- 脚踝松紧褶皱束脚口 -->
+    <path d="M89,257 L121,257 L119,271 C118,273 116,274 113,274 L97,274 C94,274 92,273 91,271 Z" fill="url(#waistGrad)" stroke="#363D48" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M179,257 L211,257 L209,271 C208,273 206,274 203,274 L187,274 C184,274 182,273 181,271 Z" fill="url(#waistGrad)" stroke="#363D48" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#363D48" stroke-width="1" stroke-linecap="round" opacity="0.34">
+      <line x1="97" y1="260" x2="97" y2="271"/>
+      <line x1="105" y1="260" x2="105" y2="271"/>
+      <line x1="113" y1="260" x2="113" y2="271"/>
+      <line x1="187" y1="260" x2="187" y2="271"/>
+      <line x1="195" y1="260" x2="195" y2="271"/>
+      <line x1="203" y1="260" x2="203" y2="271"/>
+    </g>
+
+    <!-- 实拍米白长圆棉抽绳（末端自然打结） -->
+    <circle cx="143" cy="50" r="2.3" fill="#646C78" stroke="#363D48" stroke-width="0.8"/>
+    <circle cx="157" cy="50" r="2.3" fill="#646C78" stroke="#363D48" stroke-width="0.8"/>
+    <path d="M143,50 C142,84 143,118 142,146" stroke="#9B968B" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M143,50 C142,84 143,118 142,146" stroke="#EFECE2" stroke-width="2.7" stroke-linecap="round"/>
+    <path d="M157,50 C158,86 153,122 149,154" stroke="#9B968B" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M157,50 C158,86 153,122 149,154" stroke="#EFECE2" stroke-width="2.7" stroke-linecap="round"/>
+    <circle cx="142" cy="147" r="2.6" fill="#EFECE2" stroke="#8C877C" stroke-width="1"/>
+    <circle cx="149" cy="155" r="2.7" fill="#EFECE2" stroke="#8C877C" stroke-width="1"/>
+
+    <!-- 左侧大腿（画面右）复古米白NIKE字样 + 红色Swoosh刺绣 -->
+    <g transform="translate(179,118)">
+      <path d="M2.5,11.2 C-0.5,15.5 2.4,19.4 8.8,17.4 L28.5,10.2 L10.8,14.2 C6.6,15.1 4.2,13.6 5.2,10.1 C3.6,10.4 3.0,10.8 2.5,11.2 Z" fill="#CC2E1F" stroke="#961F14" stroke-width="0.5" stroke-linejoin="round"/>
+      <text x="15.5" y="11.2" text-anchor="middle" font-family="Arial Black, Impact, Helvetica, sans-serif" font-weight="900" font-size="9.2" letter-spacing="0.3" fill="#F2EEE2" stroke="#6E747E" stroke-width="0.45" paint-order="stroke">NIKE</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="15%" y1="4%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FAFBFD"/>
+      <stop offset="100%" stop-color="#ECEFF4"/>
+    </linearGradient>
+    <linearGradient id="neckInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFE4EC"/>
+      <stop offset="100%" stop-color="#EDF0F5"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#E8ECF2" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeR" x1="100%" y1="0%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#E2E7EF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <path id="archChildHood" d="M -21,-9 Q 0,-21 21,-7"/>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M114,44 C128,36 172,36 186,44 C174,64 126,64 114,44 Z"
+          fill="url(#neckInner)" stroke="#333D4B" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Relaxed drop-shoulder tee body -->
+    <path d="M114,44 L66,57 L20,122 L56,151 L74,132 L74,258 C74,263 78,266 84,266 L216,266 C222,266 226,263 226,258 L226,132 L244,151 L280,122 L234,57 L186,44 C174,64 126,64 114,44 Z"
+          fill="url(#fabGrad)" stroke="#333D4B" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Subtle sleeve depth shading -->
+    <path d="M66,57 L20,122 L56,151 L74,132 L68,94 Z" fill="url(#sleeveShadeL)"/>
+    <path d="M234,57 L280,122 L244,151 L226,132 L232,94 Z" fill="url(#sleeveShadeR)"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M114,44 C126,64 174,64 186,44 L192,48 C177,73 123,73 108,48 Z"
+          fill="#F4F6F9" stroke="#333D4B" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M112,50 C126,69 174,69 188,50" stroke="#333D4B" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.35"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M62,62 C59,88 62,110 74,132" stroke="#333D4B" stroke-width="1.4" opacity="0.4" stroke-linecap="round"/>
+    <path d="M238,62 C241,88 238,110 226,132" stroke="#333D4B" stroke-width="1.4" opacity="0.4" stroke-linecap="round"/>
+
+    <!-- Subtle drape folds & double-needle stitch lines -->
+    <path d="M88,154 C91,190 89,224 87,250" stroke="#CBD4E1" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M211,158 C208,192 210,226 213,250" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" opacity="0.22"/>
+    <path d="M148,186 C146,214 147,236 149,254" stroke="#CBD4E1" stroke-width="1.5" stroke-linecap="round" opacity="0.3"/>
+
+    <line x1="78" y1="256" x2="222" y2="256" stroke="#333D4B" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.35"/>
+    <line x1="78" y1="259" x2="222" y2="259" stroke="#333D4B" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.24"/>
+    <line x1="26" y1="117" x2="60" y2="144" stroke="#333D4B" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+    <line x1="274" y1="117" x2="240" y2="144" stroke="#333D4B" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+
+    <!-- Left-chest (viewer's right) retro handheld CHILD HOOD graphic -->
+    <g transform="translate(194,121) scale(0.86)">
+      <!-- Complete arched top lettering: THE CHILD HOOD -->
+      <text font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-size="4.3" font-weight="800" fill="#1E293B" letter-spacing="0.2" text-anchor="middle">
+        <textPath href="#archChildHood" startOffset="50%">THE CHILD HOOD</textPath>
+      </text>
+
+      <!-- Retro handheld console screen + buttons + stacked title -->
+      <g transform="translate(0,2) rotate(5)">
+        <rect x="-12" y="-7.5" width="24" height="15" rx="2.4" fill="#232E3F" stroke="#18202C" stroke-width="1"/>
+        <rect x="-9.4" y="-5.2" width="18.8" height="10.4" rx="1.2" fill="#92AFC6"/>
+        <text x="0" y="0.2" font-family="Arial, Helvetica, sans-serif" font-size="3.1" font-weight="700" fill="#1F2B3B" text-anchor="middle" letter-spacing="0.2">LOADING</text>
+        <rect x="-6.5" y="2.2" width="13" height="1.5" rx="0.5" fill="#DCE7F0" stroke="#232E3F" stroke-width="0.45"/>
+        <rect x="-6.3" y="2.4" width="6.5" height="1.1" rx="0.3" fill="#2A3A4E"/>
+
+        <!-- Retro D-pad + A/B buttons + start/select -->
+        <g transform="translate(-5.8,12.5)">
+          <rect x="-1.4" y="-3.4" width="2.8" height="6.8" rx="0.6" fill="#8B3B3B" stroke="#232E3F" stroke-width="0.55"/>
+          <rect x="-3.4" y="-1.4" width="6.8" height="2.8" rx="0.6" fill="#8B3B3B" stroke="#232E3F" stroke-width="0.55"/>
+          <circle cx="0" cy="0" r="0.8" fill="#632626"/>
+        </g>
+        <circle cx="3.2" cy="13.2" r="1.8" fill="#8B3B3B" stroke="#232E3F" stroke-width="0.55"/>
+        <circle cx="7.4" cy="11.8" r="1.8" fill="#8B3B3B" stroke="#232E3F" stroke-width="0.55"/>
+        <rect x="-4.5" y="17.8" width="3.4" height="1.2" rx="0.6" fill="#9AA4B2" transform="rotate(-12 -4.5 17.8)"/>
+        <rect x="0.2" y="17.8" width="3.4" height="1.2" rx="0.6" fill="#9AA4B2" transform="rotate(-12 0.2 17.8)"/>
+        <rect x="6" y="17.4" width="4.4" height="2.8" rx="0.5" fill="#B6BFC9"/>
+
+        <!-- Subtext -->
+        <text x="0" y="24.6" font-family="Arial, Helvetica, sans-serif" font-size="3.1" font-weight="700" fill="#232E3F" text-anchor="middle" letter-spacing="0.15">Time-limited return</text>
+
+        <!-- Stacked outlined chunky CHILD / HOOD lettering -->
+        <g transform="translate(0,33.5)" text-anchor="middle" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" font-weight="900">
+          <text x="0" y="0" font-size="10.2" letter-spacing="0.4" fill="#8EB2CE" stroke="#1E293B" stroke-width="2" paint-order="stroke">CHILD</text>
+          <text x="0" y="9.5" font-size="10.2" letter-spacing="0.5" fill="#8EB2CE" stroke="#1E293B" stroke-width="2" paint-order="stroke">HOOD</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

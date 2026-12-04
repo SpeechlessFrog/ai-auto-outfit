@@ -1,0 +1,13 @@
+raw_photos/
+.env
+.tmp_push_payload.json
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.tmp_preview/
+.workbuddy/
+data/wardrobe_review.pdf
+.venv/
+venv/
+.DS_Store

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- 深墨冷调炭黑卫裤面料 -->
+    <linearGradient id="inkBlk" x1="16%" y1="6%" x2="84%" y2="94%">
+      <stop offset="0%" stop-color="#323745"/>
+      <stop offset="48%" stop-color="#232733"/>
+      <stop offset="100%" stop-color="#171A23"/>
+    </linearGradient>
+    <linearGradient id="inkWaist" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3240"/>
+      <stop offset="100%" stop-color="#1D202A"/>
+    </linearGradient>
+    <!-- 火焰Swoosh内部蓝紫迷彩渐变 -->
+    <linearGradient id="flameFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7688C4"/>
+      <stop offset="50%" stop-color="#4D5C8E"/>
+      <stop offset="100%" stop-color="#343E66"/>
+    </linearGradient>
+    <clipPath id="flameSwooshClip">
+      <path d="M212,199 C206,219 200,239 195,249 C191,256 182,257.5 176,253 C171,249.5 169,244 171,241 C174.5,244.5 179.5,246 183.5,244 C187.5,241.5 191,234 196,222 C201,211 206,204 212,199 Z"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- 后腰内衬与米白NIKE领标 -->
+    <path d="M84,33 Q150,24 216,33 L215,44 Q150,38 85,44 Z" fill="#171A23" stroke="#0C0E14" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="142" y="29.5" width="16" height="8.5" rx="1.2" fill="#F2EDE2" stroke="#6E7480" stroke-width="0.6"/>
+    <path d="M145.5,34.5 C145,35.8 146.2,36.6 148,36 L154.5,33.4 L148.6,34.8 C147.2,35.1 146.4,34.6 146.7,33.6 Z" fill="#232733"/>
+
+    <!-- 黑色火焰标束脚卫裤主体（微宽松盈润裤管） -->
+    <path d="M83,35 L217,35 C225,62 231,94 229,128 L216,255 C215,258 212,260 208,260 L181,260 C177,260 175,258 174,254 L154,128 C153,124 147,124 146,128 L126,254 C125,258 123,260 119,260 L92,260 C88,260 85,258 84,255 L71,128 C69,94 75,62 83,35 Z" fill="url(#inkBlk)" stroke="#0D0F16" stroke-width="2.35" stroke-linejoin="round"/>
+
+    <!-- 画面左外侧髋部米白外露拉链边条 -->
+    <path d="M80,60 C76,80 74,98 75,118" stroke="#ECE6D9" stroke-width="4.4" stroke-linecap="round"/>
+    <path d="M80,60 C76,80 74,98 75,118" stroke="#9EA4B0" stroke-width="1.3" stroke-dasharray="1.8,1.8"/>
+
+    <!-- 画面右外侧缝白色小织标 -->
+    <path d="M227,148 L232,148.5 L231,164 L226,163.5 Z" fill="#EAECEF" stroke="#2D313A" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="229" y1="151" x2="228.4" y2="161" stroke="#6E7480" stroke-width="0.7" stroke-dasharray="1.5,1.2"/>
+
+    <!-- 竖向嵌线插袋 -->
+    <rect x="86" y="66" width="8.5" height="52" rx="1.8" fill="#1B1F29" stroke="#3F4556" stroke-width="1.2"/>
+    <rect x="205.5" y="66" width="8.5" height="52" rx="1.8" fill="#1B1F29" stroke="#3F4556" stroke-width="1.2"/>
+
+    <!-- 松紧抽褶腰头 -->
+    <path d="M82,34 Q150,41 218,34 L220,54 Q150,61 80,54 Z" fill="url(#inkWaist)" stroke="#0D0F16" stroke-width="2.15" stroke-linejoin="round"/>
+    <path d="M83,41 Q150,48 217,41" stroke="#4F576A" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.58"/>
+    <path d="M82,48 Q150,55 218,48" stroke="#4F576A" stroke-width="0.95" stroke-dasharray="3.5,3" opacity="0.58"/>
+    <g stroke="#4F576A" stroke-width="0.95" stroke-linecap="round" opacity="0.44">
+      <line x1="96" y1="38" x2="95" y2="53"/>
+      <line x1="112" y1="39" x2="111" y2="54"/>
+      <line x1="128" y1="40" x2="127" y2="55"/>
+      <line x1="172" y1="40" x2="173" y2="55"/>
+      <line x1="188" y1="39" x2="189" y2="54"/>
+      <line x1="204" y1="38" x2="205" y2="53"/>
+    </g>
+
+    <!-- 中缝与腿部柔和垂感高光 -->
+    <path d="M150,57 L150,126" stroke="#495064" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M104,120 C101,168 99,210 98,246" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.11"/>
+    <path d="M196,120 C199,168 201,210 202,246" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.11"/>
+
+    <!-- 松紧束脚口 -->
+    <path d="M89,257 L121,257 L119,271 C118,273 116,274 113,274 L97,274 C94,274 92,273 91,271 Z" fill="url(#inkWaist)" stroke="#0D0F16" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M179,257 L211,257 L209,271 C208,273 206,274 203,274 L187,274 C184,274 182,273 181,271 Z" fill="url(#inkWaist)" stroke="#0D0F16" stroke-width="2.2" stroke-linejoin="round"/>
+    <g stroke="#4F576A" stroke-width="1" stroke-linecap="round" opacity="0.5">
+      <line x1="97" y1="260" x2="97" y2="271"/>
+      <line x1="105" y1="260" x2="105" y2="271"/>
+      <line x1="113" y1="260" x2="113" y2="271"/>
+      <line x1="187" y1="260" x2="187" y2="271"/>
+      <line x1="195" y1="260" x2="195" y2="271"/>
+      <line x1="203" y1="260" x2="203" y2="271"/>
+    </g>
+
+    <!-- 实拍标志性短粗米白棉绳抽绳 + 粗大绳结与小棉穗 -->
+    <path d="M144,49 C140,60 141,74 141,85" stroke="#9D9586" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M144,49 C140,60 141,74 141,85" stroke="#EFE8D8" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M156,49 C160,58 159,68 159,76" stroke="#9D9586" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M156,49 C160,58 159,68 159,76" stroke="#EFE8D8" stroke-width="3.6" stroke-linecap="round"/>
+    <ellipse cx="141" cy="86.5" rx="3.4" ry="3.8" fill="#EFE8D8" stroke="#958D7E" stroke-width="1"/>
+    <path d="M139,90 L138.2,93.5 M141,90.3 L141,94 M143,90 L143.8,93.5" stroke="#EFE8D8" stroke-width="1.1" stroke-linecap="round"/>
+    <ellipse cx="159" cy="77.5" rx="3.4" ry="3.8" fill="#EFE8D8" stroke="#958D7E" stroke-width="1"/>
+    <path d="M157,81 L156.2,84.5 M159,81.3 L159,85 M161,81 L161.8,84.5" stroke="#EFE8D8" stroke-width="1.1" stroke-linecap="round"/>
+
+    <!-- 右大腿上部（画面左袋口下）实拍橘红色小Swoosh刺绣 -->
+    <path d="M88.5,127.5 C86.5,130.5 88.8,132.8 93.2,131.6 L105.5,127.6 L94.2,129.4 C91.4,129.8 89.8,128.9 90.4,126.8 C89.5,127 88.9,127.2 88.5,127.5 Z" fill="#F05A44"/>
+
+    <!-- 左小腿下摆（画面右脚踝上方）实拍珊瑚红描边+蓝紫迷彩底+纤锐白色荆棘火焰大Swoosh -->
+    <g>
+      <path d="M212,199 C206,219 200,239 195,249 C191,256 182,257.5 176,253 C171,249.5 169,244 171,241 C174.5,244.5 179.5,246 183.5,244 C187.5,241.5 191,234 196,222 C201,211 206,204 212,199 Z" fill="url(#flameFill)"/>
+      <g clip-path="url(#flameSwooshClip)">
+        <ellipse cx="182" cy="249" rx="6.5" ry="4" fill="#2B3354" opacity="0.82"/>
+        <ellipse cx="194" cy="233" rx="5.5" ry="7.5" fill="#8A9CD4" opacity="0.72"/>
+        <ellipse cx="204" cy="215" rx="4.5" ry="5.5" fill="#2F385C" opacity="0.78"/>
+      </g>
+      <!-- 鲜明珊瑚红描边 -->
+      <path d="M212,199 C206,219 200,239 195,249 C191,256 182,257.5 176,253 C171,249.5 169,244 171,241 C174.5,244.5 179.5,246 183.5,244 C187.5,241.5 191,234 196,222 C201,211 206,204 212,199 Z" fill="none" stroke="#F4545E" stroke-width="1.65" stroke-linejoin="round"/>
+      <!-- 纤锐穿透轮廓的白色火焰闪电尖刺（充分露出蓝紫底色与红边） -->
+      <path d="M176,255 L180,242 L182,248 L188.5,241 L188,232 L192.5,235.5 L197,223 L196,216 L200.5,221.5 L213.5,210 L204,225.5 L206.5,228 L199,233.5 L201,239 L194,240.5 L191,250 L185.5,247.5 L181.5,253.5 L181,248.5 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.25" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

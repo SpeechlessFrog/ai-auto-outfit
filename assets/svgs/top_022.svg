@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.16"/>
+    </filter>
+    <!-- Athletic heather grey base gradient -->
+    <linearGradient id="heatherGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#C3C7CD"/>
+      <stop offset="50%" stop-color="#B0B5BD"/>
+      <stop offset="100%" stop-color="#9A9FA8"/>
+    </linearGradient>
+    <linearGradient id="heatherRibGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3B8C0"/>
+      <stop offset="100%" stop-color="#9EA4AD"/>
+    </linearGradient>
+    <linearGradient id="heatherHoodInner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#8C929C"/>
+      <stop offset="100%" stop-color="#A3A9B2"/>
+    </linearGradient>
+    <!-- Organic non-grid cotton heather-marl slub pattern -->
+    <pattern id="heatherMarl" width="24" height="18" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="2" x2="7" y2="2" stroke="#7A808B" stroke-width="0.8" opacity="0.28" stroke-linecap="round"/>
+      <line x1="13" y1="4" x2="19" y2="4" stroke="#E5E9EF" stroke-width="0.8" opacity="0.44" stroke-linecap="round"/>
+      <line x1="6" y1="7.5" x2="10.5" y2="7.5" stroke="#757B87" stroke-width="0.75" opacity="0.26" stroke-linecap="round"/>
+      <line x1="17" y1="10" x2="22" y2="10" stroke="#7B818C" stroke-width="0.8" opacity="0.26" stroke-linecap="round"/>
+      <line x1="1" y1="12.5" x2="6" y2="12.5" stroke="#E5E9EF" stroke-width="0.8" opacity="0.4" stroke-linecap="round"/>
+      <line x1="10" y1="15.5" x2="16" y2="15.5" stroke="#E5E9EF" stroke-width="0.75" opacity="0.38" stroke-linecap="round"/>
+      <circle cx="21" cy="2.5" r="0.5" fill="#707682" opacity="0.25"/>
+      <circle cx="12" cy="11.5" r="0.5" fill="#E6EAEF" opacity="0.35"/>
+      <circle cx="3.5" cy="16.5" r="0.5" fill="#707682" opacity="0.25"/>
+    </pattern>
+    <!-- Clip path for sleek fitted sleeveless hoodie vest -->
+    <clipPath id="vestClip022">
+      <path d="M110,56
+               L78,64
+               C65,68 55,77 48,93
+               L62,107
+               C76,121 84,142 87,166
+               L87,257
+               C87,263 91,267 97,267
+               L203,267
+               C209,267 213,263 213,257
+               L213,166
+               C216,142 224,121 238,107
+               L252,93
+               C245,77 235,68 222,64
+               L190,56
+               C176,71 124,71 110,56 Z"/>
+    </clipPath>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Structured heather-grey hood -->
+    <path d="M107,59 C104,26 124,16 150,16 C176,16 196,26 193,59 Z"
+          fill="#ADB2BA" stroke="#343A43" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M107,59 C104,26 124,16 150,16 C176,16 196,26 193,59 Z"
+          fill="url(#heatherMarl)" opacity="0.85"/>
+    <!-- Inner hood cavity -->
+    <path d="M121,55 C124,30 135,24 150,24 C165,24 176,30 179,55 C168,67 132,67 121,55 Z"
+          fill="url(#heatherHoodInner)" stroke="#343A43" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M124,52 L154,66 M176,52 L146,66" stroke="#343A43" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Fitted sleeveless hoodie vest body with cap-shoulders & deep sculpted armholes -->
+    <path d="M110,56
+             L78,64
+             C65,68 55,77 48,93
+             L62,107
+             C76,121 84,142 87,166
+             L87,257
+             C87,263 91,267 97,267
+             L203,267
+             C209,267 213,263 213,257
+             L213,166
+             C216,142 224,121 238,107
+             L252,93
+             C245,77 235,68 222,64
+             L190,56
+             C176,71 124,71 110,56 Z"
+          fill="url(#heatherGrad)" stroke="#343A43" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Organic heather marl texture clipped to vest -->
+    <rect x="44" y="52" width="212" height="220" fill="url(#heatherMarl)" clip-path="url(#vestClip022)"/>
+
+    <!-- Bound armhole opening stitching -->
+    <path d="M52,93 L65,106 C79,120 87,141 90,166" fill="none" stroke="#4B525E" stroke-width="1.3" stroke-dasharray="2.5,2.2" opacity="0.65"/>
+    <path d="M248,93 L235,106 C221,120 213,141 210,166" fill="none" stroke="#4B525E" stroke-width="1.3" stroke-dasharray="2.5,2.2" opacity="0.65"/>
+
+    <!-- Overlapping hood neckline seam -->
+    <path d="M108,57 C124,72 176,72 192,57" fill="none" stroke="#343A43" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- Signature ribbed triangle V-gusset below neckline -->
+    <path d="M141,66.5 L159,66.5 L150,86 Z" fill="#A7ADB5" stroke="#5D6470" stroke-width="1.1" stroke-linejoin="round"/>
+    <path d="M144.5,67 L144.5,75 M147.5,67 L147.5,81 M150,67 L150,85 M152.5,67 L152.5,81 M155.5,67 L155.5,75"
+          stroke="#6B7280" stroke-width="0.7" opacity="0.55"/>
+
+    <!-- Wide ribbed bottom waistband hem -->
+    <rect x="87" y="247" width="126" height="20" rx="5" fill="url(#heatherRibGrad)" stroke="#343A43" stroke-width="2.1"/>
+    <rect x="87" y="247" width="126" height="20" rx="5" fill="url(#heatherMarl)" opacity="0.65"/>
+    <path d="M103,248 V266 M119,248 V266 M135,248 V266 M150,248 V266 M165,248 V266 M181,248 V266 M197,248 V266"
+          stroke="#343A43" stroke-width="0.85" opacity="0.32"/>
+
+    <!-- Front kangaroo pocket -->
+    <path d="M114,185 L186,185 L192,214 L199,246 L101,246 L108,214 Z"
+          fill="#A3A9B2" opacity="0.52" stroke="#343A43" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M114,185 C110,199 107,212 102,226" stroke="#343A43" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M186,185 C190,199 193,212 198,226" stroke="#343A43" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M116,189 L184,189" stroke="#4B525E" stroke-width="0.9" stroke-dasharray="2.5,2.2" opacity="0.55"/>
+
+    <!-- Metallic silver hood grommets -->
+    <circle cx="138" cy="59" r="3" fill="#D1D5DB" stroke="#343A43" stroke-width="1.1"/>
+    <circle cx="138" cy="59" r="1.2" fill="#374151"/>
+    <circle cx="162" cy="59" r="3" fill="#D1D5DB" stroke="#343A43" stroke-width="1.1"/>
+    <circle cx="162" cy="59" r="1.2" fill="#374151"/>
+
+    <!-- Signature chunky braided/knotted heather-white drawstrings with metal aglets -->
+    <g>
+      <path d="M138,60 L138,106" stroke="#343A43" stroke-width="4.2" stroke-linecap="round" opacity="0.3"/>
+      <path d="M138,60 L138,106" stroke="#E1E5EA" stroke-width="2.9" stroke-linecap="round"/>
+      <ellipse cx="138" cy="79" rx="3.4" ry="2.4" transform="rotate(-18 138 79)" fill="#E4E8ED" stroke="#6B7280" stroke-width="0.9"/>
+      <ellipse cx="138" cy="83.5" rx="3.4" ry="2.4" transform="rotate(18 138 83.5)" fill="#D7DCE2" stroke="#6B7280" stroke-width="0.9"/>
+      <ellipse cx="138" cy="88" rx="3.3" ry="2.3" transform="rotate(-16 138 88)" fill="#E4E8ED" stroke="#6B7280" stroke-width="0.9"/>
+      <rect x="136.6" y="102" width="2.8" height="8.5" rx="1.2" fill="#9CA3AF" stroke="#343A43" stroke-width="0.8"/>
+
+      <path d="M162,60 L162,115" stroke="#343A43" stroke-width="4.2" stroke-linecap="round" opacity="0.3"/>
+      <path d="M162,60 L162,115" stroke="#E1E5EA" stroke-width="2.9" stroke-linecap="round"/>
+      <ellipse cx="162" cy="86" rx="3.4" ry="2.4" transform="rotate(18 162 86)" fill="#E4E8ED" stroke="#6B7280" stroke-width="0.9"/>
+      <ellipse cx="162" cy="90.5" rx="3.4" ry="2.4" transform="rotate(-18 162 90.5)" fill="#D7DCE2" stroke="#6B7280" stroke-width="0.9"/>
+      <ellipse cx="162" cy="95" rx="3.3" ry="2.3" transform="rotate(16 162 95)" fill="#E4E8ED" stroke="#6B7280" stroke-width="0.9"/>
+      <rect x="160.6" y="111" width="2.8" height="8.5" rx="1.2" fill="#9CA3AF" stroke="#343A43" stroke-width="0.8"/>
+    </g>
+
+    <!-- Subtle athletic fleece fold highlights -->
+    <path d="M99,166 C102,194 100,218 98,238" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.22"/>
+    <path d="M200,168 C197,194 199,218 201,238" stroke="#343A43" stroke-width="1.6" stroke-linecap="round" opacity="0.14"/>
+  </g>
+</svg>

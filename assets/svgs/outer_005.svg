@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fab005" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#A1A6AB"/>
+      <stop offset="50%" stop-color="#8C9196"/>
+      <stop offset="100%" stop-color="#757A80"/>
+    </linearGradient>
+    <linearGradient id="hood005" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#969BA0"/>
+      <stop offset="100%" stop-color="#767B80"/>
+    </linearGradient>
+    <!-- Authentic fine organic heather-marl fleece pattern -->
+    <pattern id="heather005" width="18" height="12" patternUnits="userSpaceOnUse">
+      <line x1="1" y1="1.5" x2="5" y2="1.5" stroke="#CFD4D9" stroke-width="0.75" opacity="0.42"/>
+      <line x1="9" y1="2.2" x2="12.5" y2="2.2" stroke="#53585E" stroke-width="0.75" opacity="0.32"/>
+      <line x1="14" y1="1.2" x2="17" y2="1.2" stroke="#C5CACF" stroke-width="0.7" opacity="0.38"/>
+      <line x1="3" y1="4.8" x2="7.5" y2="4.8" stroke="#4D5258" stroke-width="0.75" opacity="0.34"/>
+      <line x1="11" y1="5.4" x2="15" y2="5.4" stroke="#D2D7DC" stroke-width="0.75" opacity="0.4"/>
+      <line x1="0" y1="8.2" x2="3.5" y2="8.2" stroke="#C8CDD2" stroke-width="0.75" opacity="0.4"/>
+      <line x1="6" y1="8.8" x2="10.5" y2="8.8" stroke="#565B61" stroke-width="0.7" opacity="0.3"/>
+      <line x1="13" y1="8.0" x2="16.5" y2="8.0" stroke="#4F545A" stroke-width="0.75" opacity="0.28"/>
+      <line x1="2" y1="11.0" x2="6" y2="11.0" stroke="#5A5F65" stroke-width="0.7" opacity="0.28"/>
+      <line x1="9.5" y1="10.8" x2="14" y2="10.8" stroke="#CBD0D5" stroke-width="0.75" opacity="0.42"/>
+    </pattern>
+    <clipPath id="bodyClip005">
+      <path d="M118,44 L76,58 C58,64 46,88 39,132 L25,236 C25,241 30,245 38,245 L54,245 C60,245 63,240 65,232 L82,148 L80,256 C80,261 108,265 150,265 C192,265 220,261 220,256 L218,148 L235,232 C237,240 240,245 246,245 L262,245 C270,245 275,241 275,236 L261,132 C254,88 242,64 224,58 L182,44 Z"/>
+    </clipPath>
+    <clipPath id="hoodClip005">
+      <path d="M114,50 C112,26 124,18 150,18 C176,18 188,26 186,50 L176,72 L124,72 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Scuba-funnel athletic hood -->
+    <path d="M114,50 C112,26 124,18 150,18 C176,18 188,26 186,50 L176,72 L124,72 Z"
+          fill="url(#hood005)" stroke="#33373D" stroke-width="2.3" stroke-linejoin="round"/>
+    <g clip-path="url(#hoodClip005)">
+      <rect x="110" y="16" width="80" height="60" fill="url(#heather005)"/>
+    </g>
+    <!-- Crisp white inner hood/collar lining peek & dark neck tape -->
+    <path d="M132,38 C138,28 162,28 168,38 L164,52 L136,52 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1"/>
+    <path d="M136,42 C144,44 156,44 164,42" stroke="#1E2228" stroke-width="2.2"/>
+
+    <!-- Main athletic zip hoodie body & long sleeves -->
+    <path d="M118,44 L76,58 C58,64 46,88 39,132 L25,236 C25,241 30,245 38,245 L54,245 C60,245 63,240 65,232 L82,148 L80,256 C80,261 108,265 150,265 C192,265 220,261 220,256 L218,148 L235,232 C237,240 240,245 246,245 L262,245 C270,245 275,241 275,236 L261,132 C254,88 242,64 224,58 L182,44 L170,66 L150,74 L130,66 Z"
+          fill="url(#fab005)" stroke="#33373D" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Heather fleece marl texture, athletic seams, cuffs & kangaroo pockets -->
+    <g clip-path="url(#bodyClip005)">
+      <rect x="20" y="42" width="260" height="226" fill="url(#heather005)"/>
+      <!-- Set-in athletic shoulder & sleeve seams -->
+      <path d="M78,58 C78,86 80,118 82,148" stroke="#4B5056" stroke-width="1.3" opacity="0.58"/>
+      <path d="M222,58 C222,86 220,118 218,148" stroke="#4B5056" stroke-width="1.3" opacity="0.58"/>
+      <!-- Soft vertical fleece shading -->
+      <path d="M100,112 C98,154 98,184 96,216" stroke="#52575D" stroke-width="1.5" opacity="0.22"/>
+      <path d="M202,112 C204,154 204,184 206,216" stroke="#52575D" stroke-width="1.5" opacity="0.22"/>
+
+      <!-- Smooth stretch-fleece hem band & sleeve cuff bands -->
+      <path d="M80,250 C112,255 188,255 220,250" stroke="#3E434A" stroke-width="1.6" opacity="0.72"/>
+      <path d="M26,232 L64,234" stroke="#3E434A" stroke-width="1.5" opacity="0.72"/>
+      <path d="M274,232 L236,234" stroke="#3E434A" stroke-width="1.5" opacity="0.72"/>
+
+      <!-- Horizontal kangaroo pocket waist seam -->
+      <line x1="82" y1="184" x2="218" y2="184" stroke="#4B5056" stroke-width="1.35" opacity="0.72"/>
+      <!-- Split kangaroo hand-warmer pockets -->
+      <path d="M114,185 L97,249 L147,249 L147,185 Z" fill="#82878C" opacity="0.28"/>
+      <path d="M186,185 L203,249 L153,249 L153,185 Z" fill="#82878C" opacity="0.28"/>
+      <!-- Double-stitched angled pocket openings -->
+      <path d="M115,186 L98,249" stroke="#3B4046" stroke-width="2" stroke-linecap="round"/>
+      <path d="M119,187 L102,249" stroke="#4B5056" stroke-width="1" stroke-dasharray="2,2" opacity="0.65"/>
+      <path d="M185,186 L202,249" stroke="#3B4046" stroke-width="2" stroke-linecap="round"/>
+      <path d="M181,187 L198,249" stroke="#4B5056" stroke-width="1" stroke-dasharray="2,2" opacity="0.65"/>
+
+      <!-- Signature vertical light-grey hidden zip pocket on viewer's left side -->
+      <rect x="94.5" y="196" width="3.8" height="31" rx="1" fill="#E2E8F0" stroke="#64748B" stroke-width="0.7"/>
+      <rect x="94.9" y="191" width="3" height="6.5" rx="1" fill="#1E2228"/>
+    </g>
+
+    <!-- Front scuba-collar hood fold panels -->
+    <path d="M118,44 C122,26 130,22 136,28 L147,66 C135,64 124,57 118,44 Z"
+          fill="url(#hood005)" stroke="#33373D" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M182,44 C178,26 170,22 164,28 L153,66 C165,64 176,57 182,44 Z"
+          fill="url(#hood005)" stroke="#33373D" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M118,44 C122,26 130,22 136,28 L147,66 C135,64 124,57 118,44 Z" fill="url(#heather005)" opacity="0.7"/>
+    <path d="M182,44 C178,26 170,22 164,28 L153,66 C165,64 176,57 182,44 Z" fill="url(#heather005)" opacity="0.7"/>
+
+    <!-- Light silver-grey full-length center zipper & black pull tab -->
+    <rect x="147.6" y="51" width="4.8" height="213" rx="0.8" fill="#DCE2E8" stroke="#64748B" stroke-width="0.8"/>
+    <line x1="150" y1="53" x2="150" y2="262" stroke="#94A3B8" stroke-width="1" stroke-dasharray="1.8,1.8"/>
+    <rect x="147.4" y="51" width="5.2" height="10.5" rx="1.6" fill="#1C2026" stroke="#0F172A" stroke-width="0.6"/>
+    <circle cx="150" cy="58.5" r="1" fill="#64748B"/>
+
+    <!-- Thick flat jet-BLACK hood drawstrings with knotted ends -->
+    <g>
+      <!-- Left drawstring -->
+      <circle cx="136" cy="46" r="2.2" fill="#181B20"/>
+      <path d="M136,46 C135,66 136,80 137,93" stroke="#181B20" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- Knot -->
+      <ellipse cx="137" cy="95" rx="3.4" ry="4.2" fill="#181B20"/>
+      <path d="M136.5,98 L134,111" stroke="#181B20" stroke-width="2.4" stroke-linecap="round"/>
+
+      <!-- Right drawstring -->
+      <circle cx="164" cy="46" r="2.2" fill="#181B20"/>
+      <path d="M164,46 C165,66 164,80 163,93" stroke="#181B20" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- Knot -->
+      <ellipse cx="163" cy="95" rx="3.4" ry="4.2" fill="#181B20"/>
+      <path d="M163.5,98 L166,112" stroke="#181B20" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- Iconic black Nike Swoosh on left chest (viewer's right) -->
+    <path d="M180.5,95.5 C176.2,100.2 174.4,105.6 176.4,108.4 C178.5,111.2 183.4,110.2 189.2,107.8 L209.5,99.2 L186.8,104.5 C183.3,105.2 180.6,104.4 180.2,102.1 C179.9,100.2 180.2,97.8 180.5,95.5 Z"
+          fill="#14171A"/>
+  </g>
+</svg>

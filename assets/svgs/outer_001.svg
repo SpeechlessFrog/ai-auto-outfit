@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fab001" x1="12%" y1="4%" x2="88%" y2="96%">
+      <stop offset="0%" stop-color="#C8C232"/>
+      <stop offset="48%" stop-color="#B6AF24"/>
+      <stop offset="100%" stop-color="#9A941B"/>
+    </linearGradient>
+    <linearGradient id="hood001" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#B9B227"/>
+      <stop offset="100%" stop-color="#8F8A18"/>
+    </linearGradient>
+    <linearGradient id="sheen001" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDE0" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#4A490B" stop-opacity="0.14"/>
+    </linearGradient>
+    <clipPath id="bodyClip001">
+      <path d="M114,48 L76,60 C58,66 46,88 38,132 L24,234 C24,239 29,243 37,243 L52,243 C58,243 61,238 63,230 L80,144 L78,254 C78,260 108,264 150,264 C192,264 222,260 222,254 L220,144 L237,230 C239,238 242,243 248,243 L263,243 C271,243 276,239 276,234 L262,132 C254,88 242,66 224,60 L186,48 C176,66 124,66 114,48 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back hood silhouette -->
+    <path d="M110,54 C104,27 120,18 150,18 C180,18 196,27 190,54 Z"
+          fill="url(#hood001)" stroke="#4C4A12" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Inner hood neck opening -->
+    <path d="M126,52 C128,35 138,31 150,31 C162,31 172,35 174,52 C164,62 136,62 126,52 Z"
+          fill="#8A8517" stroke="#4C4A12" stroke-width="1.4" opacity="0.85"/>
+    <!-- White inner collar neck tab -->
+    <path d="M142,46 L158,46 L155,54 L145,54 Z" fill="#F8FAFC" opacity="0.85"/>
+
+    <!-- Main body & long sleeves -->
+    <path d="M114,48 L76,60 C58,66 46,88 38,132 L24,234 C24,239 29,243 37,243 L52,243 C58,243 61,238 63,230 L80,144 L78,254 C78,260 108,264 150,264 C192,264 222,260 222,254 L220,144 L237,230 C239,238 242,243 248,243 L263,243 C271,243 276,239 276,234 L262,132 C254,88 242,66 224,60 L186,48 C176,66 124,66 114,48 Z"
+          fill="url(#fab001)" stroke="#4C4A12" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Subtle crinkle sheen & lightweight nylon folds clipped inside body -->
+    <g clip-path="url(#bodyClip001)">
+      <rect x="20" y="45" width="260" height="225" fill="url(#sheen001)"/>
+      <!-- Soft vertical lightweight drape folds -->
+      <path d="M98,86 C94,132 96,192 94,252" stroke="#858014" stroke-width="1.3" opacity="0.28" stroke-linecap="round"/>
+      <path d="M118,96 C122,148 119,204 123,254" stroke="#E5E162" stroke-width="1.6" opacity="0.22" stroke-linecap="round"/>
+      <path d="M182,92 C178,144 181,196 177,252" stroke="#858014" stroke-width="1.3" opacity="0.26" stroke-linecap="round"/>
+      <path d="M204,104 C208,154 205,204 208,250" stroke="#E5E162" stroke-width="1.4" opacity="0.2" stroke-linecap="round"/>
+      <path d="M52,130 C46,166 42,196 38,228" stroke="#858014" stroke-width="1.2" opacity="0.25" stroke-linecap="round"/>
+      <path d="M248,130 C254,166 258,196 262,228" stroke="#858014" stroke-width="1.2" opacity="0.25" stroke-linecap="round"/>
+      <!-- Raglan / angled shoulder seams -->
+      <path d="M108,52 C92,76 84,108 80,144" stroke="#5A5816" stroke-width="1.2" opacity="0.5"/>
+      <path d="M192,52 C208,76 216,108 220,144" stroke="#5A5816" stroke-width="1.2" opacity="0.5"/>
+      <!-- Side pocket seams & subtle gathering -->
+      <path d="M90,174 C88,200 88,228 90,254" stroke="#5A5816" stroke-width="1.15" opacity="0.48"/>
+      <path d="M210,174 C212,200 212,228 210,254" stroke="#5A5816" stroke-width="1.15" opacity="0.48"/>
+      <!-- White reflective pocket piping tabs -->
+      <path d="M80,196 L91,197.5" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M209,197.5 L220,196" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Elastic cuff gather lines -->
+      <path d="M25,231 C36,233 48,234 61,231" stroke="#4C4A12" stroke-width="1.4" opacity="0.65"/>
+      <path d="M275,231 C264,233 252,234 239,231" stroke="#4C4A12" stroke-width="1.4" opacity="0.65"/>
+      <path d="M35,233 L34,242 M44,234 L44,242 M52,233 L53,241" stroke="#5A5816" stroke-width="0.9" opacity="0.45"/>
+      <path d="M265,233 L266,242 M256,234 L256,242 M248,233 L247,241" stroke="#5A5816" stroke-width="0.9" opacity="0.45"/>
+      <!-- Elastic bottom hem line -->
+      <path d="M79,252 C110,258 190,258 221,252" stroke="#4C4A12" stroke-width="1.2" opacity="0.5"/>
+    </g>
+
+    <!-- Front draped hood flaps resting over collar -->
+    <path d="M108,42 C112,62 128,74 147,76 L147,56 C134,53 122,42 117,29 C112,32 109,37 108,42 Z"
+          fill="#BFB82B" stroke="#4C4A12" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M192,42 C188,62 172,74 153,76 L153,56 C166,53 178,42 183,29 C188,32 191,37 192,42 Z"
+          fill="#B2AB23" stroke="#4C4A12" stroke-width="1.9" stroke-linejoin="round"/>
+    <!-- Hood inner fold creases -->
+    <path d="M119,49 C126,60 135,67 145,70" stroke="#6E6A14" stroke-width="1.1" opacity="0.55" stroke-linecap="round"/>
+    <path d="M181,49 C174,60 165,67 155,70" stroke="#6E6A14" stroke-width="1.1" opacity="0.55" stroke-linecap="round"/>
+
+    <!-- White hood bungee cords, eyelets & cord-lock toggles -->
+    <circle cx="126" cy="39" r="2.4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.8"/>
+    <circle cx="174" cy="39" r="2.4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.8"/>
+    <path d="M126,39 C120,34 114,35 110,39 C112,31 116,26 118,26" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M174,39 C180,34 186,35 190,39 C188,31 184,26 182,26" stroke="#F8FAFC" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="106" y="34" width="5.5" height="9" rx="2.2" transform="rotate(-14 108 38)" fill="#F8FAFC" stroke="#64748B" stroke-width="0.9"/>
+    <rect x="188.5" y="34" width="5.5" height="9" rx="2.2" transform="rotate(14 191 38)" fill="#F8FAFC" stroke="#64748B" stroke-width="0.9"/>
+
+    <!-- Crisp full-length WHITE front zipper -->
+    <rect x="147.2" y="55" width="5.6" height="208" rx="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.8"/>
+    <line x1="150" y1="56" x2="150" y2="262" stroke="#CBD5E1" stroke-width="1.1" stroke-dasharray="1.8,1.8"/>
+    <!-- White zipper slider & pull tab -->
+    <rect x="147.4" y="57" width="5.2" height="6" rx="1.4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+    <path d="M148.4,63 L151.6,63 L152.2,71.5 C152.2,72.8 147.8,72.8 147.8,71.5 Z" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+
+    <!-- Left-chest reflective silver stylized italic 'H' logo -->
+    <g transform="translate(179,126)">
+      <path d="M2.8,0 L6.4,0 L4.5,5.6 C6.8,5.1 9.0,6.6 10.6,5.8 L12.5,0 L16.1,0 L12.1,12.5 L8.6,12.5 L10.2,7.5 C8.2,8.1 6.0,6.8 3.9,7.6 L2.4,12.5 L-1.0,12.5 Z"
+            fill="#D4DCE3" stroke="#8F9BA6" stroke-width="0.45" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

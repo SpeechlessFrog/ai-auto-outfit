@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabTop001" x1="14%" y1="4%" x2="86%" y2="96%">
+      <stop offset="0%" stop-color="#929674"/>
+      <stop offset="52%" stop-color="#7F8362"/>
+      <stop offset="100%" stop-color="#696D4F"/>
+    </linearGradient>
+    <radialGradient id="haloTop001" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EAE8D5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#7F8362" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bodyClipTop001">
+      <path d="M112,34 L74,48 C56,55 44,76 38,112 L28,176 C28,180 32,183 38,183 L74,185 L80,148 L79,258 C79,263 110,266 150,266 C190,266 221,263 221,258 L220,148 L226,185 L262,183 C268,183 272,180 272,176 L262,112 C256,76 244,55 226,48 L188,34 C174,64 126,64 112,34 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Inner back neck opening & white 'SANFU' woven label clearly visible -->
+    <path d="M112,34 C126,45 174,45 188,34 L184,64 C168,72 132,72 116,64 Z"
+          fill="#63674A" stroke="#393C27" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M114,35 C128,48 172,48 186,35" stroke="#4D5137" stroke-width="1.2" opacity="0.7"/>
+    <rect x="141" y="45" width="18" height="10" rx="0.9" fill="#F4F5F0" stroke="#9EA28A" stroke-width="0.6"/>
+    <text x="150" y="51.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="4.1" letter-spacing="0.2" fill="#2A2D22">SANFU</text>
+
+    <!-- Oversized drop-shoulder army-olive crewneck tee body -->
+    <path d="M112,34 L74,48 C56,55 44,76 38,112 L28,176 C28,180 32,183 38,183 L74,185 L80,148 L79,258 C79,263 110,266 150,266 C190,266 221,263 221,258 L220,148 L226,185 L262,183 C268,183 272,180 272,176 L262,112 C256,76 244,55 226,48 L188,34 C174,64 126,64 112,34 Z"
+          fill="url(#fabTop001)" stroke="#393C27" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Drop-shoulder seams, double-needle hems & soft cotton drape folds -->
+    <g clip-path="url(#bodyClipTop001)">
+      <!-- Drop-shoulder sleeve join seams -->
+      <path d="M58,76 C68,98 75,122 80,148" stroke="#4D5137" stroke-width="1.4" opacity="0.65"/>
+      <path d="M242,76 C232,98 225,122 220,148" stroke="#4D5137" stroke-width="1.4" opacity="0.65"/>
+      <!-- Soft vertical cotton folds -->
+      <path d="M106,120 C102,168 104,216 101,260" stroke="#53573C" stroke-width="1.6" opacity="0.25" stroke-linecap="round"/>
+      <path d="M144,140 C142,184 146,222 143,262" stroke="#A4A886" stroke-width="1.5" opacity="0.2" stroke-linecap="round"/>
+      <path d="M196,174 C199,208 197,236 199,260" stroke="#53573C" stroke-width="1.6" opacity="0.24" stroke-linecap="round"/>
+      <!-- Sleeve hem double-needle stitch -->
+      <path d="M30,174 L74,176" stroke="#4D5137" stroke-width="1.15" opacity="0.62"/>
+      <path d="M30,177.5 L74,179.5" stroke="#4D5137" stroke-width="0.9" stroke-dasharray="2.4,1.8" opacity="0.5"/>
+      <path d="M270,174 L226,176" stroke="#4D5137" stroke-width="1.15" opacity="0.62"/>
+      <path d="M270,177.5 L226,179.5" stroke="#4D5137" stroke-width="0.9" stroke-dasharray="2.4,1.8" opacity="0.5"/>
+      <!-- Bottom hem double-needle stitch -->
+      <path d="M80,256 C112,260 188,260 220,256" stroke="#4D5137" stroke-width="1.15" opacity="0.6"/>
+      <path d="M80,259.5 C112,263.5 188,263.5 220,259.5" stroke="#4D5137" stroke-width="0.9" stroke-dasharray="2.4,1.8" opacity="0.48"/>
+    </g>
+
+    <!-- Chunky ribbed crewneck band -->
+    <path d="M105,36 C120,73 180,73 195,36 L188,33 C174,64 126,64 112,33 Z"
+          fill="#878B6A" stroke="#393C27" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M109,42 C125,75 175,75 191,42" stroke="#4D5137" stroke-width="1" stroke-dasharray="2.4,2" opacity="0.65"/>
+
+    <!-- Signature Left-Chest Graphic: Headphones + Music Note + Cassette + 'Rock & Roll' -->
+    <g transform="translate(163,115)">
+      <!-- Subtle airbrush vintage spray halo -->
+      <ellipse cx="22" cy="22" rx="23" ry="20" fill="url(#haloTop001)"/>
+
+      <!-- Tiny beamed eighth music note at upper left -->
+      <path d="M11,11 L11,4.5 L16.5,2.5 L16.5,9" stroke="#F4F2E6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="9.6" cy="11.2" rx="1.7" ry="1.2" transform="rotate(-20 9.6 11.2)" fill="#F4F2E6"/>
+      <ellipse cx="15.1" cy="9.2" rx="1.7" ry="1.2" transform="rotate(-20 15.1 9.2)" fill="#F4F2E6"/>
+
+      <!-- Tilted retro over-ear headphones -->
+      <g transform="rotate(28 25 20)">
+        <!-- Curved padded headband -->
+        <path d="M14,20 C14,9.5 34,9.5 34,20" stroke="#F4F2E6" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M15.8,19.5 C16.2,11.6 31.8,11.6 32.2,19.5" stroke="#9EA286" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+        <!-- Left earcup -->
+        <ellipse cx="15" cy="22.5" rx="4.6" ry="5.8" fill="#F4F2E6" stroke="#53573C" stroke-width="0.9"/>
+        <ellipse cx="16.4" cy="22.5" rx="2" ry="4.4" fill="#D5D5C3"/>
+        <!-- Right earcup -->
+        <ellipse cx="33" cy="22.5" rx="4.6" ry="5.8" fill="#F4F2E6" stroke="#53573C" stroke-width="0.9"/>
+        <ellipse cx="31.6" cy="22.5" rx="2" ry="4.4" fill="#D5D5C3"/>
+      </g>
+
+      <!-- Tiny retro cassette tape tucked below-left -->
+      <g transform="translate(8,24) rotate(-8)">
+        <rect x="0" y="0" width="9.5" height="6.2" rx="1" fill="#ECEAE0" stroke="#53573C" stroke-width="0.7"/>
+        <circle cx="3" cy="3" r="1.1" fill="#696D4F"/>
+        <circle cx="6.5" cy="3" r="1.1" fill="#696D4F"/>
+        <line x1="2.2" y1="5.1" x2="7.3" y2="5.1" stroke="#696D4F" stroke-width="0.7"/>
+      </g>
+
+      <!-- Distressed brush-script 'Rock & Roll' angled slightly -->
+      <g transform="translate(20,39) rotate(13)">
+        <text x="0" y="0" text-anchor="middle" font-family="Georgia, Arial, sans-serif" font-style="italic" font-weight="800" font-size="7.4" letter-spacing="-0.2" fill="#F4F2E6">Rock &amp; Roll</text>
+        <path d="M-15,2.2 C-5,1.2 6,2.8 14,1.6" stroke="#EAE7D6" stroke-width="0.85" stroke-dasharray="4,1.5" opacity="0.78" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- Vertical light-blue & dusty-slate seersucker pinstripe pattern -->
+    <pattern id="vStripe004" width="4.8" height="10" patternUnits="userSpaceOnUse">
+      <rect width="4.8" height="10" fill="#D5E3F4"/>
+      <rect x="0" y="0" width="1.5" height="10" fill="#637CA1"/>
+      <rect x="1.8" y="0" width="0.9" height="10" fill="#EBF2FA" opacity="0.72"/>
+      <!-- Subtle horizontal seersucker pucker ripple -->
+      <line x1="0" y1="3" x2="4.8" y2="3" stroke="#FFFFFF" stroke-width="0.5" opacity="0.28"/>
+      <line x1="0" y1="7.5" x2="4.8" y2="7.5" stroke="#8FA5C4" stroke-width="0.4" opacity="0.22"/>
+    </pattern>
+    <!-- Horizontal stripe pattern for collar & inner back yoke -->
+    <pattern id="hStripe004" width="10" height="4.8" patternUnits="userSpaceOnUse">
+      <rect width="10" height="4.8" fill="#D5E3F4"/>
+      <rect x="0" y="0" width="10" height="1.5" fill="#637CA1"/>
+      <rect x="0" y="1.8" width="10" height="0.9" fill="#EBF2FA" opacity="0.72"/>
+    </pattern>
+    <linearGradient id="shade004" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#334B72" stop-opacity="0.14"/>
+    </linearGradient>
+    <clipPath id="bodyClip004">
+      <path d="M116,42 L74,56 C58,62 46,82 40,114 L29,174 C29,178 33,181 39,181 L74,183 L80,148 L80,256 C80,262 110,265 150,265 C190,265 220,262 220,256 L220,148 L226,183 L261,181 C267,181 271,178 271,174 L260,114 C254,82 242,62 226,56 L184,42 C172,64 128,64 116,42 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Inner back collar & neck opening (horizontal stripes matching photo) -->
+    <path d="M116,44 C122,28 135,24 150,24 C165,24 178,28 184,44 L176,68 L124,68 Z"
+          fill="url(#hStripe004)" stroke="#2C3E5B" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M122,38 C132,33 168,33 178,38 L176,66 L124,66 Z" fill="#9EB2CE" opacity="0.22"/>
+    <!-- White woven neck label -->
+    <rect x="137" y="27" width="26" height="8" rx="1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.7"/>
+    <line x1="141" y1="30.5" x2="159" y2="30.5" stroke="#334155" stroke-width="1"/>
+    <line x1="143" y1="33" x2="157" y2="33" stroke="#64748B" stroke-width="0.8"/>
+
+    <!-- Relaxed drop-shoulder boxy short-sleeve striped shirt body -->
+    <path d="M116,42 L74,56 C58,62 46,82 40,114 L29,174 C29,178 33,181 39,181 L74,183 L80,148 L80,256 C80,262 110,265 150,265 C190,265 220,262 220,256 L220,148 L226,183 L261,181 C267,181 271,178 271,174 L260,114 C254,82 242,62 226,56 L184,42 C172,64 128,64 116,42 Z"
+          fill="url(#vStripe004)" stroke="#2C3E5B" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Subtle lighting gradient, drop-shoulder seams & sleeve hem stitching -->
+    <g clip-path="url(#bodyClip004)">
+      <rect x="24" y="40" width="252" height="228" fill="url(#shade004)"/>
+      <!-- Drop-shoulder seams (authentic loose fit) -->
+      <path d="M62,74 C70,96 76,120 80,148" stroke="#354A6B" stroke-width="1.35" opacity="0.65"/>
+      <path d="M238,74 C230,96 224,120 220,148" stroke="#354A6B" stroke-width="1.35" opacity="0.65"/>
+      <!-- Soft vertical drape shadows -->
+      <path d="M104,116 C102,168 104,218 103,258" stroke="#2C3E5B" stroke-width="1.4" opacity="0.16"/>
+      <path d="M198,168 C199,202 198,234 198,258" stroke="#2C3E5B" stroke-width="1.4" opacity="0.16"/>
+      <!-- Sleeve hem stitch lines -->
+      <path d="M31,174 L74,176" stroke="#354A6B" stroke-width="1.15" opacity="0.6"/>
+      <path d="M269,174 L226,176" stroke="#354A6B" stroke-width="1.15" opacity="0.6"/>
+      <!-- Bottom hem stitch -->
+      <path d="M81,256 C112,260 188,260 219,256" stroke="#354A6B" stroke-width="1.1" opacity="0.55"/>
+    </g>
+
+    <!-- Front center placket & pale blue-white buttons -->
+    <rect x="145" y="58" width="10" height="206" fill="url(#vStripe004)" stroke="#354A6B" stroke-width="1.2"/>
+    <g>
+      <circle cx="150" cy="64" r="2.7" fill="#EFF5FC" stroke="#647B9E" stroke-width="0.85"/>
+      <circle cx="150" cy="108" r="2.7" fill="#EFF5FC" stroke="#647B9E" stroke-width="0.85"/>
+      <circle cx="150" cy="154" r="2.7" fill="#EFF5FC" stroke="#647B9E" stroke-width="0.85"/>
+      <circle cx="150" cy="198" r="2.7" fill="#EFF5FC" stroke="#647B9E" stroke-width="0.85"/>
+      <circle cx="150" cy="240" r="2.7" fill="#EFF5FC" stroke="#647B9E" stroke-width="0.85"/>
+    </g>
+
+    <!-- Turn-down shirt collar with horizontal stripes -->
+    <path d="M116,42 C115,33 121,26 128,27 L149,59 L126,75 L110,51 Z"
+          fill="url(#hStripe004)" stroke="#2C3E5B" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M184,42 C185,33 179,26 172,27 L151,59 L174,75 L190,51 Z"
+          fill="url(#hStripe004)" stroke="#2C3E5B" stroke-width="2.1" stroke-linejoin="round"/>
+
+    <!-- Signature Left-Chest Varsity 'P' Patch + Cute Bear holding Baguette -->
+    <g transform="translate(174,118) scale(0.94)">
+      <!-- Crisp white felt border behind varsity P -->
+      <path d="M0,0 L23,0 L30,7 L30,22 L23,28 L13,28 L13,34 L17,34 L17,43 L0,43 L0,34 L3.5,34 L3.5,9 L0,9 Z"
+            fill="#F8FAFC" stroke="#F8FAFC" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- Deep navy varsity block 'P' -->
+      <path d="M0,0 L23,0 L30,7 L30,22 L23,28 L13,28 L13,34 L17,34 L17,43 L0,43 L0,34 L3.5,34 L3.5,9 L0,9 Z"
+            fill="#141E33" stroke="#0F172A" stroke-width="0.8" stroke-linejoin="round"/>
+      <!-- Inner counter hole of 'P' -->
+      <rect x="13" y="9" width="7.2" height="10" rx="1" fill="#E3ECF8" stroke="#F8FAFC" stroke-width="1"/>
+
+      <!-- Cute Cream Cartoon Bear overlapping lower-right of 'P' -->
+      <g transform="translate(13,20)">
+        <!-- Bear ears -->
+        <circle cx="6" cy="4" r="3" fill="#F5F1E6" stroke="#141E33" stroke-width="1.3"/>
+        <circle cx="17" cy="4.5" r="3" fill="#F5F1E6" stroke="#141E33" stroke-width="1.3"/>
+        <!-- Bear head -->
+        <ellipse cx="11.5" cy="9.5" rx="7.5" ry="6.2" fill="#F5F1E6" stroke="#141E33" stroke-width="1.3"/>
+        <!-- Bear face (tiny eyes & snout) -->
+        <circle cx="9.2" cy="8.2" r="0.85" fill="#141E33"/>
+        <circle cx="13.8" cy="8.4" r="0.85" fill="#141E33"/>
+        <ellipse cx="11.5" cy="10.4" rx="1.2" ry="0.8" fill="#141E33"/>
+        <!-- Bear chubby body & legs -->
+        <path d="M5,14 C3,19 4,25 8,26 L10,23.5 L13.5,24 L14.5,26.5 C18.5,26 19.5,20 18,14 Z"
+              fill="#F5F1E6" stroke="#141E33" stroke-width="1.3" stroke-linejoin="round"/>
+        <!-- Baguette held diagonally across bear's belly -->
+        <g transform="rotate(24 11.5 18)">
+          <rect x="1.5" y="15.2" width="21" height="5.2" rx="2.6" fill="#F4EAD4" stroke="#141E33" stroke-width="1.25"/>
+          <line x1="6" y1="17.8" x2="17" y2="17.8" stroke="#141E33" stroke-width="0.9" stroke-dasharray="1.8,1.2"/>
+        </g>
+        <!-- Little paws hugging baguette -->
+        <circle cx="7.5" cy="17.5" r="1.8" fill="#F5F1E6" stroke="#141E33" stroke-width="1.1"/>
+        <circle cx="15.2" cy="20.2" r="1.8" fill="#F5F1E6" stroke="#141E33" stroke-width="1.1"/>
+        <!-- Tiny '???' marks to right of bear -->
+        <text x="20.5" y="13" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="5" fill="#141E33" transform="rotate(14 21 12)">???</text>
+      </g>
+    </g>
+  </g>
+</svg>

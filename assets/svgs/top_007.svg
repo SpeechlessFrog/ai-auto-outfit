@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <linearGradient id="fabGrad" x1="16%" y1="5%" x2="86%" y2="95%">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="52%" stop-color="#F1EDE2"/>
+      <stop offset="100%" stop-color="#E4DFCF"/>
+    </linearGradient>
+    <linearGradient id="neckInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8D3C4"/>
+      <stop offset="100%" stop-color="#E9E5D8"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeL" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#DDD8C8" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F8F5EE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sleeveShadeR" x1="100%" y1="0%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#D6D1C0" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#F8F5EE" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back neckline interior -->
+    <path d="M114,44 C128,36 172,36 186,44 C174,64 126,64 114,44 Z"
+          fill="url(#neckInner)" stroke="#3A3C36" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Woven white neck tag -->
+    <path d="M137,45 L163,45 L159,53 L141,53 Z" fill="#FFFFFF" stroke="#8C9188" stroke-width="0.9"/>
+    <line x1="142" y1="48.5" x2="158" y2="48.5" stroke="#2D332E" stroke-width="1.2"/>
+    <line x1="145" y1="51" x2="155" y2="51" stroke="#6E756F" stroke-width="0.8"/>
+
+    <!-- Relaxed drop-shoulder tee body -->
+    <path d="M114,44 L66,57 L20,122 L56,151 L74,132 L74,258 C74,263 78,266 84,266 L216,266 C222,266 226,263 226,258 L226,132 L244,151 L280,122 L234,57 L186,44 C174,64 126,64 114,44 Z"
+          fill="url(#fabGrad)" stroke="#3A3C36" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Subtle sleeve shading -->
+    <path d="M66,57 L20,122 L56,151 L74,132 L68,94 Z" fill="url(#sleeveShadeL)"/>
+    <path d="M234,57 L280,122 L244,151 L226,132 L232,94 Z" fill="url(#sleeveShadeR)"/>
+
+    <!-- Thick ribbed crew collar -->
+    <path d="M114,44 C126,64 174,64 186,44 L192,48 C177,73 123,73 108,48 Z"
+          fill="#EDE9DC" stroke="#3A3C36" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M112,50 C126,69 174,69 188,50" stroke="#3A3C36" stroke-width="0.9" stroke-dasharray="2.5,2.5" opacity="0.34"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M62,62 C59,88 62,110 74,132" stroke="#3A3C36" stroke-width="1.4" opacity="0.38" stroke-linecap="round"/>
+    <path d="M238,62 C241,88 238,110 226,132" stroke="#3A3C36" stroke-width="1.4" opacity="0.38" stroke-linecap="round"/>
+
+    <!-- Fabric drape folds & double-needle stitching -->
+    <path d="M89,154 C92,190 90,224 88,250" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M211,154 C208,190 210,224 212,250" stroke="#757366" stroke-width="1.8" stroke-linecap="round" opacity="0.14"/>
+
+    <line x1="78" y1="256" x2="222" y2="256" stroke="#3A3C36" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.35"/>
+    <line x1="78" y1="259" x2="222" y2="259" stroke="#3A3C36" stroke-width="0.9" stroke-dasharray="3,2.5" opacity="0.22"/>
+    <line x1="26" y1="117" x2="60" y2="144" stroke="#3A3C36" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+    <line x1="274" y1="117" x2="240" y2="144" stroke="#3A3C36" stroke-width="1.1" stroke-dasharray="3,2.5" opacity="0.34"/>
+
+    <!-- Left-chest (viewer's right) sculpted green typographic forest tree + storybook creatures -->
+    <g transform="translate(194,132) scale(0.92)">
+      <!-- Ground slope -->
+      <path d="M-10,18 L12,21.5" stroke="#5B4A3A" stroke-width="1.6" stroke-linecap="round"/>
+
+      <!-- Tall dark brown tree trunk rising into sculpted leafy crown -->
+      <path d="M-2.8,19 L-1,-1 L2.8,-1 L4,19.5 Z" fill="#3B2D24" stroke="#281E18" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M0.4,5 L-5.5,-1" stroke="#3B2D24" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M1.2,4 L6.5,-2" stroke="#3B2D24" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Sculpted taller triangular-organic leafy letter blobs ("Noi / ReAC" foliage tree) -->
+      <!-- Top foliage tier -->
+      <path d="M-7,-10 C-9,-16 -4,-22 1,-23 C5,-24 9,-19 8,-14 L4,-11 L2,-15 L-2,-11 Z" fill="#37683D" stroke="#264A2B" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M6,-17 C9,-20 14,-16 13,-10 C12,-6 7,-6 6,-10 Z" fill="#4D8450" stroke="#264A2B" stroke-width="0.8"/>
+      <circle cx="9.4" cy="-12.5" r="1.4" fill="#F1EDE2"/>
+      <circle cx="13.8" cy="-15.2" r="2.1" fill="#5D965A" stroke="#264A2B" stroke-width="0.7"/>
+
+      <!-- Mid-left leafy lobe -->
+      <path d="M-15,0 C-17,-6 -12,-11 -6,-10 C-2,-9 -2,-4 -5,-1 C-4,3 -9,6 -13,4 Z" fill="#3C6F42" stroke="#264A2B" stroke-width="0.85" stroke-linejoin="round"/>
+      <circle cx="-9.5" cy="-4.5" r="1.5" fill="#F1EDE2"/>
+
+      <!-- Center leafy arch over trunk -->
+      <path d="M-4,-8 C-1,-12 4,-11 6,-7 C7,-3 4,0 1,-1 C-3,0 -5,-3 -4,-8 Z" fill="#4E8350" stroke="#264A2B" stroke-width="0.8"/>
+      <circle cx="1.2" cy="-5.5" r="1.2" fill="#F1EDE2"/>
+
+      <!-- Mid-right leafy lobe -->
+      <path d="M5,-5 C8,-9 15,-7 16,-1 C17,5 12,10 7,8 C4,6 4,0 5,-5 Z" fill="#36663B" stroke="#264A2B" stroke-width="0.85" stroke-linejoin="round"/>
+      <circle cx="10.8" cy="1.8" r="1.7" fill="#F1EDE2"/>
+
+      <!-- Cute tiny white Moomin-like character standing LEFT of trunk -->
+      <g transform="translate(-8.5,13)">
+        <ellipse cx="0" cy="1.2" rx="2.4" ry="3.4" fill="#FFFFFF" stroke="#3A3C36" stroke-width="0.75"/>
+        <ellipse cx="1.2" cy="-2.3" rx="2.5" ry="1.8" fill="#FFFFFF" stroke="#3A3C36" stroke-width="0.75"/>
+        <circle cx="-0.4" cy="-3.8" r="0.8" fill="#FFFFFF" stroke="#3A3C36" stroke-width="0.6"/>
+        <circle cx="1.2" cy="-2.5" r="0.45" fill="#2A2A2A"/>
+      </g>
+
+      <!-- Tiny storybook friend & little green figure RIGHT of trunk -->
+      <g transform="translate(8,14.5)">
+        <ellipse cx="-1" cy="-2.6" rx="2.3" ry="1.7" fill="#B5CDD9" stroke="#3A3C36" stroke-width="0.65"/>
+        <path d="M-2.2,-0.8 L0.4,-0.8 L1,3.5 L-2.8,3.5 Z" fill="#C97E67" stroke="#3A3C36" stroke-width="0.65"/>
+        <ellipse cx="3.2" cy="2.6" rx="1.6" ry="2.2" fill="#5D755B" stroke="#2D382B" stroke-width="0.65"/>
+      </g>
+    </g>
+  </g>
+</svg>

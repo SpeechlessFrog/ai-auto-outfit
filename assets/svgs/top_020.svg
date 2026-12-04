@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- Creamy milk-white fleece matching real photo -->
+    <linearGradient id="creamHoodGrad" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#FDFBF5"/>
+      <stop offset="50%" stop-color="#F5F0E4"/>
+      <stop offset="100%" stop-color="#E8E0CE"/>
+    </linearGradient>
+    <linearGradient id="creamRibGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0E9DA"/>
+      <stop offset="100%" stop-color="#E4DAC6"/>
+    </linearGradient>
+    <linearGradient id="hoodInterior" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#DFD5C0"/>
+      <stop offset="100%" stop-color="#EAE2CF"/>
+    </linearGradient>
+    <!-- Arched paths positioned cleanly below drawstrings for zero overlap -->
+    <path id="uniArch" d="M110,126 Q150,96 190,126"/>
+    <path id="glasArch" d="M92,151 Q150,138 208,151"/>
+  </defs>
+  <g filter="url(#dropShadow)">
+    <!-- Structured pullover hood -->
+    <path d="M108,58 C104,24 125,15 150,15 C175,15 196,24 192,58 Z"
+          fill="#EFE8D8" stroke="#3D3831" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M121,54 C123,28 135,23 150,23 C165,23 177,28 179,54 C168,66 132,66 121,54 Z"
+          fill="url(#hoodInterior)" stroke="#3D3831" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M126,53 C136,61 154,65 170,58" stroke="#3D3831" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+
+    <!-- Relaxed hoodie torso & sleeves -->
+    <path d="M112,55 L76,65 C58,71 46,90 38,128 L24,227 C23,233 28,238 35,239 L55,240 C61,240 65,236 67,229 L82,148 L82,257 C82,263 86,266 93,266 L207,266 C214,266 218,263 218,257 L218,148 L233,229 C235,236 239,240 245,240 L265,239 C272,238 277,233 276,227 L262,128 C254,90 242,71 224,65 L188,55 C175,69 125,69 112,55 Z"
+          fill="url(#creamHoodGrad)" stroke="#3D3831" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Overlapping hood collar seam line -->
+    <path d="M110,56 C124,71 176,71 190,56" fill="none" stroke="#3D3831" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- Drop-shoulder seams -->
+    <path d="M68,70 C70,96 76,124 82,148" stroke="#3D3831" stroke-width="1.2" opacity="0.32" stroke-linecap="round"/>
+    <path d="M232,70 C230,96 224,124 218,148" stroke="#3D3831" stroke-width="1.2" opacity="0.32" stroke-linecap="round"/>
+
+    <!-- Ribbed cuffs -->
+    <path d="M26,217 L66,222 L64,237 C62,239 59,240 55,240 L35,239 C29,238 25,234 24,228 Z"
+          fill="url(#creamRibGrad)" stroke="#3D3831" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M274,217 L234,222 L236,237 C238,239 241,240 245,240 L265,239 C271,238 275,234 276,228 Z"
+          fill="url(#creamRibGrad)" stroke="#3D3831" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M36,220 L34,238 M47,221 L45,239 M57,222 L55,239" stroke="#3D3831" stroke-width="0.85" opacity="0.3"/>
+    <path d="M264,220 L266,238 M253,221 L255,239 M243,222 L245,239" stroke="#3D3831" stroke-width="0.85" opacity="0.3"/>
+
+    <!-- Ribbed waist hem -->
+    <rect x="82" y="246" width="136" height="20" rx="5" fill="url(#creamRibGrad)" stroke="#3D3831" stroke-width="2.1"/>
+    <path d="M98,247 V265 M114,247 V265 M130,247 V265 M146,247 V265 M162,247 V265 M178,247 V265 M194,247 V265"
+          stroke="#3D3831" stroke-width="0.85" opacity="0.28"/>
+
+    <!-- Dark gunmetal grommets -->
+    <circle cx="137" cy="60" r="2.7" fill="#5D554C" stroke="#3D3831" stroke-width="1"/>
+    <circle cx="137" cy="60" r="1.1" fill="#2F2A24"/>
+    <circle cx="163" cy="60" r="2.7" fill="#5D554C" stroke="#3D3831" stroke-width="1"/>
+    <circle cx="163" cy="60" r="1.1" fill="#2F2A24"/>
+
+    <!-- Authentic University of Glasgow tall collegiate varsity graphic (zero drawstring clash!) -->
+    <g>
+      <!-- Arched UNIVERSITY (white outline + deep maroon fill) -->
+      <text font-family="Impact, Arial Black, Georgia, serif" font-size="9.6" font-weight="700" letter-spacing="1.4"
+            fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round">
+        <textPath href="#uniArch" startOffset="50%" text-anchor="middle">UNIVERSITY</textPath>
+      </text>
+      <text font-family="Impact, Arial Black, Georgia, serif" font-size="9.6" font-weight="700" letter-spacing="1.4"
+            fill="#5C1B30">
+        <textPath href="#uniArch" startOffset="50%" text-anchor="middle">UNIVERSITY</textPath>
+      </text>
+
+      <!-- Centered OF -->
+      <text x="150" y="125" text-anchor="middle"
+            font-family="Georgia, Times New Roman, serif" font-size="7.4" font-weight="800" letter-spacing="0.8"
+            fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round">OF</text>
+      <text x="150" y="125" text-anchor="middle"
+            font-family="Georgia, Times New Roman, serif" font-size="7.4" font-weight="800" letter-spacing="0.8"
+            fill="#5C1B30">OF</text>
+
+      <!-- Tall bold varsity block GLASGOW (condensed vertical varsity proportions matching photo!) -->
+      <g transform="translate(150, 146) scale(0.86, 1.24) translate(-150, -146)">
+        <text font-family="Impact, Arial Black, Georgia, serif" font-size="22.5" font-weight="700" letter-spacing="1.8"
+              fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">
+          <textPath href="#glasArch" startOffset="50%" text-anchor="middle">GLASGOW</textPath>
+        </text>
+        <text font-family="Impact, Arial Black, Georgia, serif" font-size="22.5" font-weight="700" letter-spacing="1.8"
+              fill="#5C1B30">
+          <textPath href="#glasArch" startOffset="50%" text-anchor="middle">GLASGOW</textPath>
+        </text>
+      </g>
+
+      <!-- Navy collegiate EST. 1451 underneath -->
+      <text x="150" y="166.5" text-anchor="middle"
+            font-family="Impact, Arial Black, Georgia, serif" font-size="9.8" font-weight="700" letter-spacing="1.1"
+            fill="#1D3354">EST. 1451</text>
+    </g>
+
+    <!-- Flat woven cream drawstrings hanging neatly above print -->
+    <g>
+      <path d="M137,61 C136,72 135,81 134,91" stroke="#3D3831" stroke-width="4.4" stroke-linecap="round" opacity="0.28"/>
+      <path d="M137,61 C136,72 135,81 134,91" stroke="#F4EFE1" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M137,61 C136,72 135,81 134,91" stroke="#B7AD9A" stroke-width="1" stroke-dasharray="1.6,2" stroke-linecap="round"/>
+      <rect x="131.8" y="89.5" width="4.4" height="5.2" rx="1.2" fill="#EAE2D0" stroke="#7A7265" stroke-width="0.9"/>
+
+      <path d="M163,61 C164,72 165,81 166,91" stroke="#3D3831" stroke-width="4.4" stroke-linecap="round" opacity="0.28"/>
+      <path d="M163,61 C164,72 165,81 166,91" stroke="#F4EFE1" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M163,61 C164,72 165,81 166,91" stroke="#B7AD9A" stroke-width="1" stroke-dasharray="1.6,2" stroke-linecap="round"/>
+      <rect x="163.8" y="89.5" width="4.4" height="5.2" rx="1.2" fill="#EAE2D0" stroke="#7A7265" stroke-width="0.9"/>
+    </g>
+
+    <!-- Front kangaroo pocket with angled side entries & double topstitch -->
+    <path d="M111,186 L189,186 L195,214 L203,245 L97,245 L105,214 Z"
+          fill="#EDE6D5" opacity="0.62" stroke="#3D3831" stroke-width="1.9" stroke-linejoin="round"/>
+    <path d="M111,186 C107,199 104,211 98,225" stroke="#3D3831" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M189,186 C193,199 196,211 202,225" stroke="#3D3831" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M113,190 L187,190" stroke="#7A7265" stroke-width="0.9" stroke-dasharray="2.5,2.2" opacity="0.5"/>
+
+    <!-- Soft garment fold accent -->
+    <path d="M93,154 C96,188 94,218 92,238" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  </g>
+</svg>

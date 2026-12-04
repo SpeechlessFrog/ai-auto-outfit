@@ -1,0 +1,72 @@
+name: Daily Outfit Push
+
+on:
+  schedule:
+    # UTC 22:35 对应北京时间（UTC+8）次日 06:35
+    - cron: '35 22 * * *'
+  workflow_dispatch:
+    inputs:
+      gemini_model:
+        description: '可选：覆盖默认 Gemini 模型（留空则使用脚本默认 gemini-4-hydrogen）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-outfit
+  cancel-in-progress: false
+
+jobs:
+  daily-outfit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install CJK fonts for outfit card rendering
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Step A - Generate daily outfit and card
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          GEMINI_MODEL: ${{ inputs.gemini_model || vars.GEMINI_MODEL }}
+        run: python scripts/daily_outfit.py --step generate
+
+      - name: Step B - Commit and push updated history and outfit card
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json output/today_outfit.png
+          if git diff --cached --quiet; then
+            echo "No changes to history or outfit card, skipping commit."
+          else
+            TODAY=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+            git commit -m "chore: update outfit history and card (${TODAY})"
+            git push origin HEAD:main
+          fi
+
+      - name: Step C - Push outfit card to WeChat with commit-pinned CDN URL
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: |
+          COMMIT_SHA=$(git rev-parse HEAD)
+          export OUTFIT_IMAGE_URL="https://cdn.jsdelivr.net/gh/${{ github.repository }}@${COMMIT_SHA}/output/today_outfit.png"
+          echo "Using OUTFIT_IMAGE_URL=${OUTFIT_IMAGE_URL}"
+          sleep 5
+          python scripts/daily_outfit.py --step push

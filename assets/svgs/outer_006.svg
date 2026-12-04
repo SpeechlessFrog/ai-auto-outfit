@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none">
+  <defs>
+    <filter id="dropShadow" x="-12%" y="-10%" width="124%" height="126%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4.5" flood-color="#1e293b" flood-opacity="0.14"/>
+    </filter>
+    <!-- Authentic emerald-green, denim-blue, espresso-brown & white tartan plaid -->
+    <pattern id="plaid006" width="32" height="32" patternUnits="userSpaceOnUse">
+      <!-- Base vibrant emerald green -->
+      <rect width="32" height="32" fill="#4CA972"/>
+      <!-- Vertical denim-slate blue broad band -->
+      <rect x="16" y="0" width="13" height="32" fill="#4F77B0" opacity="0.78"/>
+      <!-- Horizontal denim-slate blue broad band (creates teal/navy intersections) -->
+      <rect x="0" y="16" width="32" height="13" fill="#4A72AC" opacity="0.62"/>
+      <!-- Subtle lighter mint-green highlight thread inside green blocks -->
+      <rect x="5.5" y="0" width="2.2" height="32" fill="#77CA98" opacity="0.35"/>
+      <rect x="0" y="5.5" width="32" height="2.2" fill="#77CA98" opacity="0.32"/>
+      <!-- Dark espresso-brown tartan bands -->
+      <rect x="0" y="0" width="2.4" height="32" fill="#2A201B" opacity="0.86"/>
+      <rect x="12.5" y="0" width="1.6" height="32" fill="#2A201B" opacity="0.78"/>
+      <rect x="29.5" y="0" width="1.5" height="32" fill="#2A201B" opacity="0.72"/>
+      <rect x="0" y="0" width="32" height="2.4" fill="#2A201B" opacity="0.84"/>
+      <rect x="0" y="12.5" width="32" height="1.6" fill="#2A201B" opacity="0.76"/>
+      <rect x="0" y="29.5" width="32" height="1.5" fill="#2A201B" opacity="0.7"/>
+      <!-- Crisp white accent windowpane lines -->
+      <rect x="2.6" y="0" width="0.95" height="32" fill="#F1F6F3" opacity="0.82"/>
+      <rect x="14.4" y="0" width="0.85" height="32" fill="#F1F6F3" opacity="0.72"/>
+      <rect x="21.5" y="0" width="0.75" height="32" fill="#E8F1F8" opacity="0.45"/>
+      <rect x="0" y="2.6" width="32" height="0.95" fill="#F1F6F3" opacity="0.8"/>
+      <rect x="0" y="14.4" width="32" height="0.85" fill="#F1F6F3" opacity="0.7"/>
+      <rect x="0" y="21.5" width="32" height="0.75" fill="#E8F1F8" opacity="0.42"/>
+    </pattern>
+    <linearGradient id="shade006" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="55%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#142228" stop-opacity="0.18"/>
+    </linearGradient>
+    <clipPath id="bodyClip006">
+      <path d="M116,42 L74,56 C58,62 46,82 40,114 L29,174 C29,178 33,181 39,181 L74,183 L80,148 L80,256 C80,262 110,265 150,265 C190,265 220,262 220,256 L220,148 L226,183 L261,181 C267,181 271,178 271,174 L260,114 C254,82 242,62 226,56 L184,42 C172,64 128,64 116,42 Z"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#dropShadow)">
+    <!-- Back collar stand & inner yoke -->
+    <path d="M116,44 C122,28 135,24 150,24 C165,24 178,28 184,44 L176,68 L124,68 Z"
+          fill="url(#plaid006)" stroke="#1E2C28" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M122,34 C132,30 168,30 178,34 L176,66 L124,66 Z" fill="#182422" opacity="0.22"/>
+    <!-- Black 'SANFU' neck label neatly inside collar stand -->
+    <rect x="139" y="33" width="22" height="7" rx="1" fill="#16181C"/>
+    <text x="150" y="38.1" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="4.1" letter-spacing="0.35" fill="#E2E8F0">SANFU</text>
+
+    <!-- Main boxy drop-shoulder short-sleeve plaid shirt -->
+    <path d="M116,42 L74,56 C58,62 46,82 40,114 L29,174 C29,178 33,181 39,181 L74,183 L80,148 L80,256 C80,262 110,265 150,265 C190,265 220,262 220,256 L220,148 L226,183 L261,181 C267,181 271,178 271,174 L260,114 C254,82 242,62 226,56 L184,42 C172,64 128,64 116,42 Z"
+          fill="url(#plaid006)" stroke="#1E2C28" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Lighting gradient, drop-shoulder seams & hem lines -->
+    <g clip-path="url(#bodyClip006)">
+      <rect x="24" y="40" width="252" height="228" fill="url(#shade006)"/>
+      <!-- Drop-shoulder seams -->
+      <path d="M62,74 C70,96 76,120 80,148" stroke="#1B2A25" stroke-width="1.4" opacity="0.65"/>
+      <path d="M238,74 C230,96 224,120 220,148" stroke="#1B2A25" stroke-width="1.4" opacity="0.65"/>
+      <!-- Soft vertical shirt drape folds -->
+      <path d="M104,122 C102,172 104,218 102,258" stroke="#121E1B" stroke-width="1.6" opacity="0.22"/>
+      <path d="M196,170 C198,205 196,236 196,258" stroke="#121E1B" stroke-width="1.6" opacity="0.22"/>
+      <!-- Sleeve & bottom hem stitch -->
+      <path d="M31,174 L74,176" stroke="#1B2A25" stroke-width="1.2" opacity="0.6"/>
+      <path d="M269,174 L226,176" stroke="#1B2A25" stroke-width="1.2" opacity="0.6"/>
+      <path d="M81,256 C112,260 188,260 219,256" stroke="#1B2A25" stroke-width="1.2" opacity="0.6"/>
+    </g>
+
+    <!-- Front center placket & 5 matte black buttons -->
+    <rect x="145" y="58" width="10" height="206" fill="url(#plaid006)" stroke="#1E2C28" stroke-width="1.25"/>
+    <g>
+      <circle cx="150" cy="64" r="2.9" fill="#181B20" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="150" cy="108" r="2.9" fill="#181B20" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="150" cy="154" r="2.9" fill="#181B20" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="150" cy="198" r="2.9" fill="#181B20" stroke="#475569" stroke-width="0.6"/>
+      <circle cx="150" cy="240" r="2.9" fill="#181B20" stroke="#475569" stroke-width="0.6"/>
+      <!-- Subtle button sheen -->
+      <circle cx="149.2" cy="63.2" r="0.6" fill="#94A3B8" opacity="0.7"/>
+      <circle cx="149.2" cy="107.2" r="0.6" fill="#94A3B8" opacity="0.7"/>
+      <circle cx="149.2" cy="153.2" r="0.6" fill="#94A3B8" opacity="0.7"/>
+      <circle cx="149.2" cy="197.2" r="0.6" fill="#94A3B8" opacity="0.7"/>
+      <circle cx="149.2" cy="239.2" r="0.6" fill="#94A3B8" opacity="0.7"/>
+    </g>
+
+    <!-- Turn-down plaid shirt collar -->
+    <path d="M116,42 C115,33 121,26 128,27 L149,59 L126,75 L110,51 Z"
+          fill="url(#plaid006)" stroke="#1E2C28" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M184,42 C185,33 179,26 172,27 L151,59 L174,75 L190,51 Z"
+          fill="url(#plaid006)" stroke="#1E2C28" stroke-width="2.1" stroke-linejoin="round"/>
+
+    <!-- Signature Left-Chest White Flying Peace Dove Embroidery -->
+    <g transform="translate(173,118) scale(0.9)">
+      <!-- Olive branch held in beak -->
+      <path d="M26.5,14.5 C30.5,15.2 33.5,17.2 35.5,20" stroke="#15181C" stroke-width="1.35" stroke-linecap="round"/>
+      <ellipse cx="30.5" cy="13.5" rx="2.4" ry="1.1" transform="rotate(-32 30.5 13.5)" fill="#181C1B"/>
+      <ellipse cx="33.5" cy="16" rx="2.4" ry="1.1" transform="rotate(-12 33.5 16)" fill="#181C1B"/>
+      <ellipse cx="29.8" cy="17.8" rx="2.3" ry="1.1" transform="rotate(42 29.8 17.8)" fill="#181C1B"/>
+      <ellipse cx="33.2" cy="20.4" rx="2.2" ry="1.1" transform="rotate(28 33.2 20.4)" fill="#181C1B"/>
+
+      <!-- Back wing -->
+      <path d="M15,15 C14,8 17,2 21,1.5 C21.5,4.2 20.8,6.5 22.8,6.2 C22.5,9 21.5,11.8 20.2,14.5 Z"
+            fill="#F8FAFC" stroke="#15181C" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Main dove body, uplifted scalloped front wing & fanned tail -->
+      <path d="M27,13.5 C25,11.5 22.2,11.5 20,13.5 L15.5,17.5 C12.5,14.2 12.2,6.8 9.2,3 C7.2,4.8 7.5,7.2 5.4,7.4 C5.2,9.8 6.5,11.2 4.2,12.2 C4.8,14.4 6.5,15.5 5.2,17.2 C7.2,19 9.5,19.8 11.4,20.8 L3.2,24.8 C3.6,27.2 6.5,29.5 10.2,29.8 L13.8,26.8 C19.5,27.2 24.5,23.2 25.5,17.5 L28.2,15 Z"
+            fill="#F8FAFC" stroke="#15181C" stroke-width="1.55" stroke-linejoin="round"/>
+      <!-- Wing feather inner creases -->
+      <path d="M8.5,11 L13.2,15.5 M7.8,15.2 L12.5,18.2" stroke="#15181C" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Tiny eye & beak tip -->
+      <circle cx="24" cy="14" r="0.95" fill="#15181C"/>
+      <!-- Bold 'PEACE' lettering across dove's belly -->
+      <text x="17.8" y="23.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="4.6" letter-spacing="0.15" fill="#15181C" transform="rotate(-24 17.8 23.2)">PEACE</text>
+    </g>
+  </g>
+</svg>
