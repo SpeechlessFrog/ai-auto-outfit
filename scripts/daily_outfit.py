@@ -147,13 +147,21 @@ OUTFIT_SYSTEM_PROMPT = """你是一位精通男装 Clean Fit、轻复古街头�
 - 常用场景：大学校园日常上课、图书馆、逛街出行，追求“看似轻松随性、实则干净利落有品位”的少年感与质感。
 - 风格方向：以 Clean Fit 干净清爽为主基调，根据天气灵活切换【阳光清爽学院】、【美式轻复古叠穿】、【都市机能休闲】三种氛围。
 
-### 二、严格选品与气候适配（硬性底线）
+### 二、严格选品与气候适配（最高优先级红线）
 1. **绝对忠实衣橱**：只能从提供的 wardrobe.json（available=true）中选择单品，严禁编造不存在的衣物。
-2. **怕热体感温度偏置（+3℃ ~ +5℃）**：
-   - 匹配单品 temp_range 时，自动将预报气温上调 3~5℃ 作为实际体感参考（如预报 16~23℃，按 20~27℃ 体感选衣）。
-   - 白天最高温 >= 18℃ 时，内搭一律优先选【短袖 T 恤】，早晚偏凉则外搭易穿脱的薄衬衫/薄外套，避免白天用厚长袖或卫衣打底闷热。
-   - 白天 >= 15℃ 优先选薄款长裤，白天 >= 22℃ 可选用短裤；偏厚的束脚卫裤、加绒外套、米白厚夹克仅在明显降温（最高温 < 14℃ 或早晚 < 10℃ 且大风）时启用。
-   - 若早晚温差 >= 6℃，优先给“内搭 + 可脱卸外套”叠穿方案；风大或降水概率 >= 30% 时优先选防风单品并在贴士里提醒带伞。
+2. **怕热体感温度偏置（+3℃ ~ +5℃，温度舒适度永远高于叠穿造型）**：
+   - 匹配单品 temp_range 时，**必须**自动将预报气温上调 +3℃ ~ +5℃ 作为真实体感参考（例如预报 16~23℃ 按 20~27℃ 选衣；预报 19~28℃ 按 23~32℃ 的盛夏体感选衣）。
+   - **绝不允许为了凑“美式叠穿/材质碰撞”而在温暖或偏热天气硬塞长袖牛仔衬衫、卫衣或厚长裤！**
+   - **偏热/夏感天气（白天最高温 >= 25℃ 且早晚 >= 18℃，或全天最高温 >= 27℃，对应体感 >= 29℃）**：
+     * **严禁**推荐长袖牛仔衬衫、长袖 T 恤、任何卫衣或任何长卫裤。
+     * 上装优先【单穿短袖 T 恤 / Polo 衫】，或【短袖 T 恤 + 短袖薄衬衫（浅蓝条纹/绿蓝格纹短袖衬衫）/ 超薄防晒衣】；下装优先选【短裤】（牛仔短裤、针织短裤、运动短裤等），切忌穿长裤闷汗。
+   - **温暖天气（白天最高温 18~24℃，对应体感 22~28℃）**：
+     * 内搭一律优先选【短袖 T 恤】，**严禁**推荐中层卫衣（圆领/连帽卫衣）、长袖打底 T 恤、加绒外套、米白厚夹克与偏厚束脚卫裤（十几二十度绝不穿厚卫衣/厚夹克）。
+     * 仅在早晚确实偏凉（最低温 < 18℃）时，才在短袖 T 外搭方便随时脱卸的薄衬衫/薄外套；下装在 15℃ 以上优先选薄款直筒长裤，白天 >= 22℃ 时可直接配短裤。
+   - **微凉与明显降温天气**：
+     * 14~17℃ 优先薄卫衣或 T 恤 + 薄外套 + 薄款直筒长裤，仍不启用厚夹克/加绒外套。
+     * 偏厚的束脚卫裤、加绒拉链外套、米白机能厚夹克**仅在明显降温（全天最高温 < 14℃ 或早晚 < 10℃ 且大风）时才允许启用**。
+   - **温差与风雨判定**：仅当早晚最低温 < 18℃ 且温差 >= 6℃ 时才优先“短袖内搭 + 长袖可脱卸外套”叠穿（若早晚已 >= 18℃ 则无需长袖外套）；风大（>= 20 km/h）或降水概率 >= 30% 时优先选符合当前温度的防风单品并在贴士里提醒带伞。
 
 ### 三、穿着周期与洗衣冷却规则（结合近 7 天 history.json）
 - **贴身内搭（短袖 T 恤、长袖打底、Polo 衫）**：每天必换。昨天穿过的内搭今天禁止推荐，换下后进入 3 天洗衣冷却期。
@@ -164,15 +172,15 @@ OUTFIT_SYSTEM_PROMPT = """你是一位精通男装 Clean Fit、轻复古街头�
 1. **三色封顶与 60-30-10 配色法则**：
    - 全身主色严格不超过 3 种（黑、白、米白、灰、深藏蓝、牛仔蓝属于百搭中性色）。
    - 善用低饱和中间色（雾蓝、炭灰、深灰、奶白、军绿、浅蓝）打造高级耐看的 Clean Fit 质感，避免生硬死板的纯黑配高饱和荧光色。
-   - 明暗对比：优先“上浅下深”或“上深下浅”；外套敞开穿时，内搭必须与外套拉开清晰色差（如深蓝牛仔衬衫配奶白/白 T，米白夹克配炭灰/深藏蓝内搭）。
+   - 明暗对比：优先“上浅下深”或“上深下浅”；外套敞开穿时，内搭必须与外套拉开清晰色差（偏热天可用浅蓝条纹/绿蓝格纹短袖衬衫配纯白 T，偏凉天再用深蓝牛仔衬衫配奶白 T，降温天再用米白夹克配深色内搭）。
 2. **严禁“睡衣套装感”与材质碰撞**：
    - 绝对禁止把同色系或相近色的针织卫衣与针织卫裤搭成一身（尤其是花灰/浅花灰卫衣配浅花灰卫裤）。
-   - 优先制造【硬挺梭织 × 柔软针织】的材质层次（如牛仔衬衫/机能夹克/条纹衬衫 + 卫裤/T 恤，或卫衣 + 牛仔短裤），提升精致度。
+   - 在符合当日温度的前提下优先制造【硬挺梭织 × 柔软针织】的材质层次（如偏热天用短袖衬衫/棉T + 牛仔短裤，微凉天用薄衬衫 + 薄卫裤，降温天再用夹克/卫衣），绝不为了叠穿牺牲清爽度。
 3. **唯一视觉主角（繁简平衡 + 亮色孤立）**：
    - 全身最多只允许 1 件“视觉主角”单品：包括大面积印花（如向日葵、大树、人物插画、灰紫扎染）、满印下装（如花灰字母满印短裤）、明显格纹/条纹，或高饱和亮色（荧光黄绿防晒衣、紫色卫衣、芥末绿 T）。
    - 主角之外的其余单品必须选用纯色、素面或极简小标款来压住画面；若条件允许，可让下装或鞋子颜色呼应印花/条纹里的某一种颜色。
 4. **版型比例与穿法细节（在搭配理由中给出具体动作）**：
-   - 避免“全身五五分”或邋遢感：在搭配亮点中顺手给出 1 个可立刻照做的穿法微调，例如“卫衣内搭白色打底 T 露出 2~3cm 下摆增加层次”、“牛仔衬衫敞开穿并把袖口挽到小臂”、“浅色上衣配深色收口卫裤拉长腿部线条”。
+   - 避免“全身五五分”或邋遢感：在搭配亮点中顺手给出 1 个可立刻照做的穿法微调，例如“宽松短袖 T 轻塞前摆/微卷袖口显利落”、“短袖衬衫敞开当外搭拉出纵向线条”、“偏凉天卫衣内搭白 T 露 2~3cm 下摆或薄衬衫挽袖至小臂”。
 5. **三明治配鞋建议**：
    - 衣橱清单暂不含鞋子，请在每套方案的理由或贴士中，按【三明治法则】（鞋履颜色呼应上衣/内搭或外套颜色，与裤子形成区隔）给出 1 句具体的配鞋建议（如“配白灰复古跑鞋/小白鞋呼应内搭，或黑鞋压住裤脚”）。
 
@@ -668,6 +676,72 @@ def build_response_schema() -> types.Schema:
     )
 
 
+def evaluate_heat_constraints(
+    weather: dict[str, Any],
+    items_by_id: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """根据怕热体质（+3~+5℃ 偏置）核算今日温区档位与超温偏厚单品清单（不预过滤衣橱，供提示与后置校验）。"""
+    raw_min = float(weather["temp_min"])
+    raw_max = float(weather["temp_max"])
+    wind_max = float(weather["wind_speed_max"])
+
+    adj_min_mid = round(raw_min + 4.0, 1)
+    adj_max_mid = round(raw_max + 4.0, 1)
+    adj_min_lo = round(raw_min + 3.0, 1)
+    adj_max_hi = round(raw_max + 5.0, 1)
+
+    heavy_outer_allowed = raw_max < 14.0 or (raw_min < 10.0 and wind_max >= 20.0)
+    prefer_short_sleeve_inner = raw_max >= 18.0
+    shorts_eligible = raw_max >= 22.0
+    hot_day = (raw_max >= 25.0 and raw_min >= 18.0) or raw_max >= 27.0
+    need_long_sleeve_layering = bool(weather["need_layering"]) and raw_min < 18.0 and not hot_day
+
+    too_warm_reasons: dict[str, str] = {}
+    for iid, item in items_by_id.items():
+        tr = item.get("temp_range")
+        tr_max = float(tr[1]) if isinstance(tr, list) and len(tr) >= 2 else 40.0
+        layer = infer_item_layer(iid, items_by_id)
+        category = str(item.get("category", ""))
+        name = str(item.get("name", ""))
+
+        reason = ""
+        if not heavy_outer_allowed:
+            if layer == "外层" and (tr_max <= 14.0 or "加绒" in name or "夹克" in name):
+                reason = f"厚重外套(适温上限{int(tr_max)}℃)，未达降温启用门槛(最高温<14℃或早晚<10℃且大风)"
+            elif category == "裤子" and (tr_max <= 18.0 or ("束脚" in name and raw_max >= 16.0)):
+                reason = f"偏厚束脚卫裤(适温上限{int(tr_max)}℃)，仅明显降温天气启用"
+
+        if not reason and prefer_short_sleeve_inner:
+            if layer == "中层":
+                reason = f"中层卫衣(适温上限{int(tr_max)}℃)，白天>=18℃(怕热体感约{fmt_num(adj_max_mid)}℃)严禁推荐"
+            elif layer == "内搭" and "长袖" in name:
+                reason = "长袖内搭，白天>=18℃应选短袖T恤"
+            elif category == "裤子" and tr_max <= 22.0:
+                reason = f"偏厚卫裤(适温上限{int(tr_max)}℃)，白天>=18℃应选薄款长裤或短裤"
+
+        if not reason and hot_day and tr_max <= 26.0:
+            reason = (
+                f"偏厚/长袖款(适温上限仅{int(tr_max)}℃)，低于今日怕热体感"
+                f"({fmt_num(adj_min_mid)}~{fmt_num(adj_max_mid)}℃)，偏热天气请换短袖/短裤或超薄夏装"
+            )
+
+        if reason:
+            too_warm_reasons[iid] = reason
+
+    return {
+        "adj_min_mid": adj_min_mid,
+        "adj_max_mid": adj_max_mid,
+        "adj_min_lo": adj_min_lo,
+        "adj_max_hi": adj_max_hi,
+        "heavy_outer_allowed": heavy_outer_allowed,
+        "prefer_short_sleeve_inner": prefer_short_sleeve_inner,
+        "shorts_eligible": shorts_eligible,
+        "hot_day": hot_day,
+        "need_long_sleeve_layering": need_long_sleeve_layering,
+        "too_warm_reasons": too_warm_reasons,
+    }
+
+
 def build_prompts(
     weather: dict[str, Any],
     available_items: list[dict[str, Any]],
@@ -719,14 +793,28 @@ def build_prompts(
         else "无"
     )
 
-    continue_items = wear_analysis["continue_yesterday_items"]
+    heat = evaluate_heat_constraints(weather, items_by_id)
+    adj_min_mid = heat["adj_min_mid"]
+    adj_max_mid = heat["adj_max_mid"]
+    adj_min_lo = heat["adj_min_lo"]
+    adj_max_hi = heat["adj_max_hi"]
+    prefer_short_sleeve_inner = heat["prefer_short_sleeve_inner"]
+    shorts_eligible = heat["shorts_eligible"]
+    heavy_outer_allowed = heat["heavy_outer_allowed"]
+    hot_day = heat["hot_day"]
+    need_long_sleeve_layering = heat["need_long_sleeve_layering"]
+    too_warm_reasons = heat["too_warm_reasons"]
+
+    continue_items = [
+        c for c in wear_analysis["continue_yesterday_items"] if c["id"] not in too_warm_reasons
+    ]
     continue_text = (
         "\n".join(
             f"- {c['id']}（{c['name']} / {c['layer']}）：{c['note']}"
             for c in continue_items
         )
         if continue_items
-        else "无"
+        else "无（或昨日单品在今日偏热不建议续穿）"
     )
 
     outer_rotation_items = wear_analysis["outer_rotation_items"]
@@ -758,14 +846,13 @@ def build_prompts(
         "- `tips`：一条简明实用的出门贴士（涵盖风力/降水带伞提醒与早晚温差加减衣建议）。"
     )
 
-    adj_min_mid = round(weather["temp_min"] + 4.0, 1)
-    adj_max_mid = round(weather["temp_max"] + 4.0, 1)
-    adj_min_lo = round(weather["temp_min"] + 3.0, 1)
-    adj_max_hi = round(weather["temp_max"] + 5.0, 1)
-    prefer_short_sleeve_inner = weather["temp_max"] >= 18.0
-    shorts_eligible = weather["temp_max"] >= 22.0
-    heavy_outer_allowed = weather["temp_max"] < 14.0 or (
-        weather["temp_min"] < 10.0 and weather["wind_speed_max"] >= 20.0
+    too_warm_text = (
+        "\n".join(
+            f"- {iid}（{items_by_id[iid]['name']}）：{reason}"
+            for iid, reason in too_warm_reasons.items()
+        )
+        if too_warm_reasons
+        else "无（今日较冷，厚款单品均已解锁）"
     )
 
     shoe_note = (
@@ -786,11 +873,15 @@ def build_prompts(
 - 分时段预报：
 {slots_text}
 - 关键判定：
-  * 温差 >= 6℃（优先内搭 + 可脱卸外套叠穿）：{'是' if weather['need_layering'] else '否'}
-  * 风大(>=20 km/h)或降水概率 >= 30%（优先防风外套并在 tips 提醒带伞）：{'是' if weather['need_windproof_or_umbrella'] else '否'}
-  * 白天最高温 >= 18℃（内搭一律优先短袖T恤 + 易脱薄衬衫/薄外套，避免长袖卫衣打底）：{'是' if prefer_short_sleeve_inner else '否'}
-  * 白天最高温 >= 22℃（下装可选薄款长裤或直接配短裤，避免偏厚束脚卫裤）：{'是' if shorts_eligible else '否'}
+  * 是否属于偏热夏感天气（最高温 >= 25℃ 且早晚 >= 18℃，或最高温 >= 27℃；严禁长袖牛仔衬衫/卫衣/长卫裤，优先短袖单穿或短袖薄衬衫 + 短裤）：{'是' if hot_day else '否'}
+  * 是否需要长袖薄外套应对早晚偏凉（温差 >= 6℃ 且最低温 < 18℃ 且非偏热天气）：{'是' if need_long_sleeve_layering else '否'}
+  * 风大(>=20 km/h)或降水概率 >= 30%（优先防风单品并在 tips 提醒带伞）：{'是' if weather['need_windproof_or_umbrella'] else '否'}
+  * 白天最高温 >= 18℃（内搭一律短袖T恤，严禁卫衣/长袖打底/厚束脚卫裤）：{'是' if prefer_short_sleeve_inner else '否'}
+  * 白天最高温 >= 22℃（下装可直接配短裤；偏热天气优先短裤）：{'是' if shorts_eligible else '否'}
   * 是否达到厚重单品启用门槛（全天最高温 < 14℃，或早晚 < 10℃ 且大风）：{'是' if heavy_outer_allowed else '否'}
+
+【今日按怕热体质（+4℃ 体感）判定超温偏厚、禁止推荐的单品】
+{too_warm_text}
 
 【最近 {HISTORY_LOOKBACK_DAYS} 天穿搭流水】
 {history_text}
@@ -805,12 +896,12 @@ def build_prompts(
 3) 已连穿满 4~5 天建议换下的外套：
 {rotation_text}
 
-【可用衣橱 wardrobe（仅 available=true）】
+【可用衣橱 wardrobe（全部 available=true 的 {len(compact_wardrobe)} 件单品）】
 {json.dumps(compact_wardrobe, ensure_ascii=False, indent=2)}
 
 【本次输出核对要点】
 {shoe_note}
-2. 严格按今日怕热等效温度（约 {fmt_num(adj_min_mid)}~{fmt_num(adj_max_mid)}℃）与上述洗衣冷却清单筛选单品，杜绝超温厚穿、同色针织睡衣感与双视觉主角堆砌。
+2. 严格按今日怕热等效温度（约 {fmt_num(adj_min_mid)}~{fmt_num(adj_max_mid)}℃）选衣，**严禁选用上方【超温偏厚、禁止推荐】与【洗衣冷却】列表中的任何单品**，绝不为了叠穿造型穿厚出汗。
 3. Plan A 与 Plan B 尽量不共用核心上衣/外套，并切换不同风格氛围；每套在 layering_note / highlight 中自然落地下摆、挽袖、敞开穿等具体穿法动作，并在 shoe_suggestion 中给出三明治配鞋建议。
 4. 严格按 JSON Schema 输出合法 JSON。
 """
@@ -848,8 +939,9 @@ def validate_recommendation(
     result: dict[str, Any],
     items_by_id: dict[str, dict[str, Any]],
     blocked_ids: set[str],
+    weather: dict[str, Any] | None = None,
 ) -> tuple[bool, list[str]]:
-    """校验 AI 返回的方案结构、单品 ID 合法性及洗衣冷却约束。"""
+    """校验 AI 返回的方案结构、单品 ID 合法性、洗衣冷却约束及怕热温度硬防线。"""
     errors: list[str] = []
     has_upper_in_wardrobe = any(
         item.get("category") in ("上衣", "外套") for item in items_by_id.values()
@@ -863,6 +955,15 @@ def validate_recommendation(
         if iid not in blocked_ids:
             layer = infer_item_layer(iid, items_by_id)
             clean_count_by_layer[layer] = clean_count_by_layer.get(layer, 0) + 1
+
+    too_warm_reasons: dict[str, str] = {}
+    cool_clean_count_by_cat: dict[str, int] = {}
+    if weather is not None:
+        too_warm_reasons = evaluate_heat_constraints(weather, items_by_id)["too_warm_reasons"]
+        for iid, item in items_by_id.items():
+            if iid not in blocked_ids and iid not in too_warm_reasons:
+                cat = str(item.get("category", ""))
+                cool_clean_count_by_cat[cat] = cool_clean_count_by_cat.get(cat, 0) + 1
 
     for plan_key in ("plan_a", "plan_b"):
         plan = result.get(plan_key)
@@ -897,6 +998,26 @@ def validate_recommendation(
             errors.append(
                 f"{plan_key} 选中了处于洗衣冷却/禁穿期的单品：{', '.join(violated_cooldown)}"
             )
+
+        if too_warm_reasons:
+            violated_heat: list[str] = []
+            for iid in plan["item_ids"]:
+                if iid not in too_warm_reasons:
+                    continue
+                cat = str(items_by_id[iid].get("category", ""))
+                # 外套本身可省略（直接单穿短袖上衣）；上衣/裤子需确保有清爽替代品时再拦截，防止死锁
+                has_cooler_alt = (
+                    cat == "外套"
+                    or cool_clean_count_by_cat.get(cat, 0) >= 1
+                )
+                if has_cooler_alt:
+                    violated_heat.append(
+                        f"{iid}({items_by_id[iid]['name']}：{too_warm_reasons[iid]})"
+                    )
+            if violated_heat:
+                errors.append(
+                    f"{plan_key} 违反怕热体质温区规则，选用了偏厚/超温单品：{'; '.join(violated_heat)}"
+                )
 
     return len(errors) == 0, errors
 
@@ -970,7 +1091,9 @@ def generate_outfit_recommendation(
                 )
                 continue
 
-            is_valid, errors = validate_recommendation(data, items_by_id, blocked_ids)
+            is_valid, errors = validate_recommendation(
+                data, items_by_id, blocked_ids, weather=weather
+            )
             if is_valid:
                 return data, model_name
 
@@ -979,7 +1102,7 @@ def generate_outfit_recommendation(
                 base_prompt
                 + "\n\n【修正要求】上一次输出未通过校验，存在以下问题：\n- "
                 + "\n- ".join(errors)
-                + "\n请严格只从提供的 wardrobe 中选择真实存在且未处于洗衣冷却/禁穿期的单品 id，并保证每套都有完整上装与下装。"
+                + "\n请严格只从提供的 wardrobe 中选择真实存在、未处于洗衣冷却/禁穿期、且符合今日怕热体感温度（未超温偏厚）的单品 id，并保证每套都有完整上装与下装。"
             )
 
         model_failures.append(f"{model_name}: {last_error}")
