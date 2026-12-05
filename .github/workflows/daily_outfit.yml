@@ -1,9 +1,6 @@
 name: Daily Outfit Push
 
 on:
-  schedule:
-    # UTC 22:35 对应北京时间（UTC+8）次日 06:35
-    - cron: '35 22 * * *'
   workflow_dispatch:
     inputs:
       gemini_model:
