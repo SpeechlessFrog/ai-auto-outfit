@@ -164,9 +164,14 @@ OUTFIT_SYSTEM_PROMPT = """你是一位精通男装 Clean Fit、轻复古街头�
    - **温差与风雨判定**：仅当早晚最低温 < 18℃ 且温差 >= 6℃ 时才优先“短袖内搭 + 长袖可脱卸外套”叠穿（若早晚已 >= 18℃ 则无需长袖外套）；风大（>= 20 km/h）或降水概率 >= 30% 时优先选符合当前温度的防风单品并在贴士里提醒带伞。
 
 ### 三、穿着周期与洗衣冷却规则（结合近 7 天 history.json）
-- **贴身内搭（短袖 T 恤、长袖打底、Polo 衫）**：每天必换。昨天穿过的内搭今天禁止推荐，换下后进入 3 天洗衣冷却期。
-- **中层卫衣 & 裤子**：允许连穿 2~3 天。若今日温度与风格合适，优先建议继续穿昨天的卫衣或裤子（在理由中自然注明“续穿昨日”），只更换内搭或外套；连穿满 2~3 天或因温差换下后，进入 3 天洗衣冷却期。
-- **外套**：允许连穿 4~5 天，只要符合当天温度和防风需求即可继续沿用，不强行每日更换。
+- **每日必换（穿 1 天即洗，换下后进入 3 天洗衣冷却期，严禁连续两天推荐）**：
+  * 所有短袖上衣（短袖 T 恤、Polo 衫）
+  * 所有长袖上衣（长袖 T 恤、长袖打底衫、贴身/单穿的长袖衬衫）
+  * 所有短裤（牛仔短裤、针织短裤、运动短裤等）
+- **允许连穿 2~3 天（换下后进入 3 天洗衣冷却期）**：
+  * 仅限【长裤】（卫裤、休闲长裤等）以及【内搭了打底 T 恤的套头卫衣】。温度和风格合适时可优先建议“续穿昨日”（在理由中自然注明“续穿昨日”），只更换每日必换的内搭或短裤；连穿满 2~3 天或因温差换下后，进入 3 天洗衣冷却期。
+- **允许连穿 4~5 天**：
+  * 各类【外套】（夹克、防晒衣、敞开当外套叠穿的牛仔/条纹/格纹衬衫等），只要符合当天温度和防风需求即可继续沿用，不强行每日更换。
 
 ### 四、核心审美法则（决定“帅不帅”的关键）
 1. **三色封顶与 60-30-10 配色法则**：
@@ -474,13 +479,67 @@ def infer_item_layer(item_id: str, items_by_id: dict[str, dict[str, Any]]) -> st
     return "内搭"
 
 
+def is_shorts_item(item: dict[str, Any] | None) -> bool:
+    """判断单品是否为短裤（短裤属于每日必换，严禁连续两天推荐）。"""
+    if not item:
+        return False
+    name = str(item.get("name", ""))
+    return any(kw in name for kw in ("短裤", "五分裤", "七分裤", "中裤"))
+
+
+def classify_wear_cycle(
+    item_id: str,
+    items_by_id: dict[str, dict[str, Any]],
+    worn_day_ids: list[str] | None = None,
+) -> tuple[str, str]:
+    """根据单品细分类别返回穿着周期类型与中文标签。
+
+    返回值 (cycle_type, cycle_label)：
+    - ("daily", ...): 每日必换（短袖上衣、长袖上衣/打底、贴身/单穿衬衫、所有短裤），穿 1 天即入 3 天洗衣冷却期
+    - ("mid_or_long_pants", ...): 允许连穿 2~3 天（仅限长裤、内搭打底 T 恤的套头卫衣）
+    - ("outer", ...): 允许连穿 4~5 天（夹克、防晒衣、敞开当外套叠穿的牛仔/条纹/格纹衬衫等）
+    """
+    item = items_by_id.get(item_id)
+    layer = infer_item_layer(item_id, items_by_id)
+    category = str(item.get("category", "")).strip() if item else ""
+    name = str(item.get("name", "")).strip() if item else ""
+
+    if layer == "下装" or category == "裤子":
+        if is_shorts_item(item):
+            return "daily", "短裤"
+        return "mid_or_long_pants", "长裤"
+
+    if layer == "内搭":
+        if "长袖" in name:
+            return "daily", "长袖上衣"
+        return "daily", "短袖上衣"
+
+    if layer == "中层":
+        if "卫衣" in name:
+            return "mid_or_long_pants", "套头卫衣"
+        return "daily", "长袖上衣"
+
+    if layer == "外层" or category == "外套":
+        # 衬衫若当天未搭配内搭 T 恤（属于贴身/单穿），按每日必换处理；敞开叠穿则按外套处理
+        if "衬衫" in name and worn_day_ids is not None:
+            has_inner_t = any(
+                other_id != item_id and infer_item_layer(other_id, items_by_id) == "内搭"
+                for other_id in worn_day_ids
+            )
+            if not has_inner_t:
+                return "daily", "单穿衬衫"
+        return "outer", "外套"
+
+    return "daily", "贴身单品"
+
+
 def analyze_wear_history(
     history: list[dict[str, Any]],
     today_str: str,
     items_by_id: dict[str, dict[str, Any]],
     days: int = HISTORY_LOOKBACK_DAYS,
 ) -> dict[str, Any]:
-    """分析最近 N 天穿搭历史，计算单品连穿天数、昨日续穿建议与 3 天洗衣冷却状态。"""
+    """分析最近 N 天穿搭历史，按细分品类计算连穿天数、昨日续穿建议与 3 天洗衣冷却状态。"""
     today = date.fromisoformat(today_str)
     yesterday = today - timedelta(days=1)
 
@@ -507,6 +566,7 @@ def analyze_wear_history(
 
     blocked_items: list[dict[str, Any]] = []
     blocked_ids: set[str] = set()
+    blocked_reasons: dict[str, str] = {}
     continue_yesterday_items: list[dict[str, Any]] = []
     continue_streak_map: dict[str, int] = {}
     outer_rotation_items: list[dict[str, Any]] = []
@@ -518,6 +578,9 @@ def analyze_wear_history(
         worn_yesterday = last_worn == yesterday
         layer = infer_item_layer(iid, items_by_id)
         item_name = items_by_id[iid]["name"] if iid in items_by_id else iid
+        cycle_type, cycle_label = classify_wear_cycle(
+            iid, items_by_id, worn_day_ids=worn_by_date.get(last_worn)
+        )
 
         # 统计截止昨日的连续穿着天数（向前追踪超出 7 天的历史，防止外套连穿计数截断）
         streak = 0
@@ -527,41 +590,42 @@ def analyze_wear_history(
                 streak += 1
                 cursor -= timedelta(days=1)
 
-        if layer == "内搭":
+        if cycle_type == "daily":
+            # 短裤、短袖上衣、长袖上衣、贴身/单穿衬衫：绝不标“可续穿昨日”，穿 1 天即进入 3 天洗衣冷却期
             if 1 <= days_since_last <= LAUNDRY_COOLDOWN_DAYS:
                 blocked_ids.add(iid)
                 if worn_yesterday:
                     reason = (
-                        f"昨日穿过（内搭每天必换），今日禁止推荐，"
+                        f"昨日穿过（{cycle_label}每日必换，严禁连续两天推荐），今日禁止推荐，"
                         f"进入 {LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却（冷却第 1/{LAUNDRY_COOLDOWN_DAYS} 天）"
                     )
                 else:
                     reason = (
-                        f"{last_worn.isoformat()} 穿过已换下，处于 {LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期"
+                        f"{last_worn.isoformat()} 穿过已换下（{cycle_label}每日必换），处于 {LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期"
                         f"（冷却第 {days_since_last}/{LAUNDRY_COOLDOWN_DAYS} 天），今日禁止推荐"
                     )
+                blocked_reasons[iid] = reason
                 blocked_items.append(
                     {"id": iid, "name": item_name, "layer": layer, "reason": reason}
                 )
 
-        elif layer in ("中层", "下装"):
+        elif cycle_type == "mid_or_long_pants":
+            # 仅限长裤与内搭了打底 T 恤的套头卫衣：允许连穿 2~3 天，换下后进入 3 天洗衣冷却期
             if worn_yesterday:
                 if streak >= MID_BOTTOM_MAX_STREAK:
                     blocked_ids.add(iid)
+                    reason = (
+                        f"已连续穿着满 {streak} 天，今日必须换下并进入 "
+                        f"{LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期（禁止推荐）"
+                    )
+                    blocked_reasons[iid] = reason
                     blocked_items.append(
-                        {
-                            "id": iid,
-                            "name": item_name,
-                            "layer": layer,
-                            "reason": (
-                                f"已连续穿着满 {streak} 天，今日必须换下并进入 "
-                                f"{LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期（禁止推荐）"
-                            ),
-                        }
+                        {"id": iid, "name": item_name, "layer": layer, "reason": reason}
                     )
                 else:
                     next_day = streak + 1
                     continue_streak_map[iid] = next_day
+                    extra_tip = "（内搭打底 T 恤时允许连穿 2~3 天）" if cycle_label == "套头卫衣" else "（长裤允许连穿 2~3 天）"
                     continue_yesterday_items.append(
                         {
                             "id": iid,
@@ -570,26 +634,23 @@ def analyze_wear_history(
                             "streak": streak,
                             "next_day": next_day,
                             "note": (
-                                f"昨日已穿（已连穿 {streak} 天，允许连穿 2~3 天），"
-                                f"温度与风格合适时优先「续穿昨日」（今日为连穿第 {next_day} 天）"
+                                f"昨日已穿（已连穿 {streak} 天，{extra_tip}），"
+                                f"温度与风格合适时可优先「续穿昨日」（今日为连穿第 {next_day} 天）"
                             ),
                         }
                     )
             elif 2 <= days_since_last <= LAUNDRY_COOLDOWN_DAYS:
                 blocked_ids.add(iid)
+                reason = (
+                    f"{last_worn.isoformat()} 后已换下，处于 {LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期"
+                    f"（冷却第 {days_since_last}/{LAUNDRY_COOLDOWN_DAYS} 天），今日禁止推荐"
+                )
+                blocked_reasons[iid] = reason
                 blocked_items.append(
-                    {
-                        "id": iid,
-                        "name": item_name,
-                        "layer": layer,
-                        "reason": (
-                            f"{last_worn.isoformat()} 后已换下，处于 {LAUNDRY_COOLDOWN_DAYS} 天洗衣冷却期"
-                            f"（冷却第 {days_since_last}/{LAUNDRY_COOLDOWN_DAYS} 天），今日禁止推荐"
-                        ),
-                    }
+                    {"id": iid, "name": item_name, "layer": layer, "reason": reason}
                 )
 
-        elif layer == "外层":
+        elif cycle_type == "outer":
             if worn_yesterday:
                 if streak >= OUTER_MAX_STREAK:
                     outer_rotation_items.append(
@@ -622,6 +683,7 @@ def analyze_wear_history(
         "recent_records": recent_records,
         "blocked_items": blocked_items,
         "blocked_ids": blocked_ids,
+        "blocked_reasons": blocked_reasons,
         "continue_yesterday_items": continue_yesterday_items,
         "continue_streak_map": continue_streak_map,
         "outer_rotation_items": outer_rotation_items,
@@ -940,9 +1002,11 @@ def validate_recommendation(
     items_by_id: dict[str, dict[str, Any]],
     blocked_ids: set[str],
     weather: dict[str, Any] | None = None,
+    blocked_reasons: dict[str, str] | None = None,
 ) -> tuple[bool, list[str]]:
-    """校验 AI 返回的方案结构、单品 ID 合法性、洗衣冷却约束及怕热温度硬防线。"""
+    """校验 AI 返回的方案结构、单品 ID 合法性、细分品类洗衣冷却约束及怕热温度硬防线。"""
     errors: list[str] = []
+    reasons_map = blocked_reasons or {}
     has_upper_in_wardrobe = any(
         item.get("category") in ("上衣", "外套") for item in items_by_id.values()
     )
@@ -988,15 +1052,27 @@ def validate_recommendation(
         if has_lower_in_wardrobe and "裤子" not in categories:
             errors.append(f"{plan_key} 缺少裤子/下装。")
 
-        violated_cooldown = [
-            f"{iid}({items_by_id[iid]['name']})"
-            for iid in plan["item_ids"]
-            if iid in blocked_ids
-            and clean_count_by_layer.get(infer_item_layer(iid, items_by_id), 0) >= 1
-        ]
+        violated_cooldown: list[str] = []
+        for iid in plan["item_ids"]:
+            if iid not in blocked_ids:
+                continue
+            item = items_by_id[iid]
+            cat = str(item.get("category", ""))
+            layer = infer_item_layer(iid, items_by_id)
+            has_clean_alt = (
+                cat == "外套"
+                or (
+                    cool_clean_count_by_cat.get(cat, 0) >= 1
+                    if weather is not None
+                    else clean_count_by_layer.get(layer, 0) >= 1
+                )
+            )
+            if has_clean_alt:
+                detail = f"：{reasons_map[iid]}" if iid in reasons_map else ""
+                violated_cooldown.append(f"{iid}({item['name']}{detail})")
         if violated_cooldown:
             errors.append(
-                f"{plan_key} 选中了处于洗衣冷却/禁穿期的单品：{', '.join(violated_cooldown)}"
+                f"{plan_key} 选中了处于洗衣冷却/禁穿期的单品（短裤/短袖/长袖上衣严禁连穿）：{'; '.join(violated_cooldown)}"
             )
 
         if too_warm_reasons:
@@ -1042,6 +1118,7 @@ def generate_outfit_recommendation(
     )
     schema = build_response_schema()
     blocked_ids = wear_analysis["blocked_ids"]
+    blocked_reasons = wear_analysis.get("blocked_reasons") or {}
     model_candidates = resolve_gemini_models()
 
     model_failures: list[str] = []
@@ -1092,7 +1169,11 @@ def generate_outfit_recommendation(
                 continue
 
             is_valid, errors = validate_recommendation(
-                data, items_by_id, blocked_ids, weather=weather
+                data,
+                items_by_id,
+                blocked_ids,
+                weather=weather,
+                blocked_reasons=blocked_reasons,
             )
             if is_valid:
                 return data, model_name
