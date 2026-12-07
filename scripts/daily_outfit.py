@@ -50,7 +50,12 @@ OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 PUSHPLUS_URL = "https://www.pushplus.plus/send"
 DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
 FALLBACK_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash")
-GEMINI_HTTP_TIMEOUT_MS = 40_000
+GEMINI_HTTP_TIMEOUT_MS = 90_000
+GEMINI_THINKING_BUDGET = 1024
+GEMINI_MAX_ROUNDS = 2
+GEMINI_ROUND_BACKOFF_SECONDS = 20
+LOCAL_FALLBACK_MODEL_TAG = "local-rule-fallback"
+LOCAL_FALLBACK_NOTICE = "今日 Gemini 接口高负载，已自动启用本地规则兜底搭配"
 
 TARGET_SLOTS = (
     ("08:00", "08:00 早"),
@@ -813,8 +818,9 @@ def build_prompts(
     """构造 Gemini 的系统提示词与用户输入。"""
     has_shoes = any(item.get("category") == "鞋子" for item in available_items)
 
-    compact_wardrobe = [
-        {
+    compact_wardrobe: list[dict[str, Any]] = []
+    for item in available_items:
+        entry: dict[str, Any] = {
             "id": item["id"],
             "name": item["name"],
             "category": item["category"],
@@ -823,11 +829,16 @@ def build_prompts(
             "fit": item["fit"],
             "style": item["style"],
             "temp_range": item["temp_range"],
-            "windproof": item["windproof"],
-            "waterproof": item["waterproof"],
         }
-        for item in available_items
-    ]
+        if item.get("windproof"):
+            entry["windproof"] = True
+        if item.get("waterproof"):
+            entry["waterproof"] = True
+        compact_wardrobe.append(entry)
+    compact_wardrobe_json = "[\n" + ",\n".join(
+        json.dumps(entry, ensure_ascii=False, separators=(",", ":"))
+        for entry in compact_wardrobe
+    ) + "\n]"
 
     recent_records = wear_analysis["recent_records"]
     if recent_records:
@@ -959,7 +970,7 @@ def build_prompts(
 {rotation_text}
 
 【可用衣橱 wardrobe（全部 available=true 的 {len(compact_wardrobe)} 件单品）】
-{json.dumps(compact_wardrobe, ensure_ascii=False, indent=2)}
+{compact_wardrobe_json}
 
 【本次输出核对要点】
 {shoe_note}
@@ -1098,14 +1109,411 @@ def validate_recommendation(
     return len(errors) == 0, errors
 
 
+NEUTRAL_COLORS = {
+    "白", "奶白", "米白", "黑", "炭灰", "深灰", "花灰", "浅花灰",
+    "深蓝", "深藏蓝", "藏蓝",
+}
+LIGHT_TONE_COLORS = {"白", "奶白", "米白", "浅花灰", "浅蓝", "浅蓝白条纹", "白灰渐变"}
+DARK_TONE_COLORS = {"黑", "炭灰", "深灰", "深蓝", "深藏蓝", "藏蓝", "军绿", "绿蓝格纹", "紫色", "灰紫"}
+GREY_KNIT_COLORS = {"花灰", "浅花灰", "深灰", "炭灰", "白灰渐变"}
+HERO_ITEM_KEYWORDS = (
+    "向日葵", "大树", "棕榈", "人物", "扎染", "满印", "格纹", "条纹", "荧光", "紫色", "芥末绿",
+)
+
+
+def _color_tone(color: str) -> str:
+    if color in LIGHT_TONE_COLORS:
+        return "light"
+    if color in DARK_TONE_COLORS:
+        return "dark"
+    return "mid"
+
+
+def _is_visual_hero(item: dict[str, Any]) -> bool:
+    name = str(item.get("name", ""))
+    color = str(item.get("color", ""))
+    return any(kw in name or kw in color for kw in HERO_ITEM_KEYWORDS)
+
+
+def _is_pajama_clash(upper_items: list[dict[str, Any]], bottom_item: dict[str, Any]) -> bool:
+    """检查是否存在同色系针织卫衣 + 针织卫裤的睡衣套装感。"""
+    b_name = str(bottom_item.get("name", ""))
+    b_color = str(bottom_item.get("color", ""))
+    if "卫裤" not in b_name:
+        return False
+    for u in upper_items:
+        u_layer = str(u.get("layer", ""))
+        u_name = str(u.get("name", ""))
+        u_color = str(u.get("color", ""))
+        if u_layer == "中层" or "卫衣" in u_name:
+            if u_color == b_color or (u_color in GREY_KNIT_COLORS and b_color in GREY_KNIT_COLORS):
+                return True
+    return False
+
+
+def _sandwich_shoe_suggestion(
+    upper_items: list[dict[str, Any]],
+    bottom_item: dict[str, Any],
+) -> str:
+    """按三明治法则生成配鞋建议：呼应上衣/内搭或外套颜色，与下装拉开区隔。"""
+    b_tone = _color_tone(str(bottom_item.get("color", "")))
+    primary_upper = upper_items[-1] if upper_items else {}
+    u_tone = _color_tone(str(primary_upper.get("color", "")))
+    if b_tone == "dark":
+        return "建议配米白/灰白复古跑鞋或小白鞋，呼应浅色上装并与深色下装拉开层次。"
+    if b_tone == "light":
+        if u_tone == "dark":
+            return "建议配炭灰/深蓝或黑白拼色板鞋，呼应深色上装并压住浅色下装。"
+        return "建议配灰白或深灰复古跑鞋，稳住浅色下装线条又保持整体清爽。"
+    return "建议配干净小白鞋或灰白复古跑鞋，呼应上装主调并与裤脚形成自然区隔。"
+
+
+def _pick_best_combo(
+    candidate_uppers: list[list[dict[str, Any]]],
+    candidate_bottoms: list[dict[str, Any]],
+    continue_ids: set[str],
+    need_windproof: bool,
+    prefer_shorts: bool,
+    avoid_upper_ids: set[str] | None = None,
+    avoid_bottom_ids: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """按中性色优先、明暗对比、防睡衣感与唯一视觉主角原则，为兜底引擎选出最高分组合。"""
+    avoid_u = avoid_upper_ids or set()
+    avoid_b = avoid_bottom_ids or set()
+    best_score = -10_000.0
+    best_combo: list[dict[str, Any]] = []
+
+    for u_list in candidate_uppers:
+        u_ids = {u["id"] for u in u_list}
+        for b in candidate_bottoms:
+            score = 0.0
+            if u_ids & avoid_u:
+                score -= 120.0
+            if b["id"] in avoid_b:
+                score -= 40.0
+
+            if _is_pajama_clash(u_list, b):
+                score -= 200.0
+
+            combo = [*u_list, b]
+            hero_count = sum(1 for it in combo if _is_visual_hero(it))
+            if hero_count > 1:
+                score -= 90.0 * (hero_count - 1)
+            elif hero_count == 1:
+                score += 8.0
+
+            # 中性色优先
+            for it in combo:
+                c = str(it.get("color", ""))
+                if c in NEUTRAL_COLORS:
+                    score += 14.0
+                elif c in {"雾蓝", "浅蓝", "军绿", "浅蓝白条纹"}:
+                    score += 10.0
+
+            # 明暗对比：上浅下深 / 上深下浅加分，上下同色扣分
+            b_color = str(b.get("color", ""))
+            b_tone = _color_tone(b_color)
+            main_upper = u_list[-1]
+            u_color = str(main_upper.get("color", ""))
+            u_tone = _color_tone(u_color)
+            if u_color == b_color:
+                score -= 45.0
+            elif u_tone != b_tone:
+                score += 18.0
+
+            # 若有外层 + 内搭，鼓励内外拉开色差
+            if len(u_list) >= 2:
+                outer_c = str(u_list[0].get("color", ""))
+                inner_c = str(u_list[-1].get("color", ""))
+                if outer_c == inner_c:
+                    score -= 35.0
+                elif _color_tone(outer_c) != _color_tone(inner_c):
+                    score += 16.0
+
+            # 续穿昨日（仅合法的长裤/外套/卫衣）优先
+            for it in combo:
+                if it["id"] in continue_ids:
+                    score += 22.0
+
+            # 防风 / 短裤适配加分
+            if need_windproof and any(it.get("windproof") for it in u_list):
+                score += 25.0
+            if prefer_shorts and is_shorts_item(b):
+                score += 20.0
+
+            # 材质碰撞加分（梭织牛仔/衬衫/夹克 × 针织）
+            names_joined = " ".join(str(it.get("name", "")) for it in combo)
+            has_woven = any(k in names_joined for k in ("牛仔", "衬衫", "夹克", "防晒衣"))
+            has_knit = any(k in names_joined for k in ("T恤", "卫衣", "卫裤", "针织"))
+            if has_woven and has_knit:
+                score += 12.0
+
+            if score > best_score:
+                best_score = score
+                best_combo = combo
+
+    return best_combo
+
+
+def build_local_fallback_recommendation(
+    weather: dict[str, Any],
+    available_items: list[dict[str, Any]],
+    items_by_id: dict[str, dict[str, Any]],
+    wear_analysis: dict[str, Any],
+) -> dict[str, Any]:
+    """当 Gemini 全部重试仍不可用时，按本地四档怕热温区、洗衣冷却与基础配色规则生成兜底方案。"""
+    heat = evaluate_heat_constraints(weather, items_by_id)
+    blocked_ids = set(wear_analysis.get("blocked_ids") or set())
+    too_warm_ids = set(heat["too_warm_reasons"].keys())
+    continue_ids = {
+        c["id"]
+        for c in (wear_analysis.get("continue_yesterday_items") or [])
+        if c["id"] not in too_warm_ids and c["id"] not in blocked_ids
+    }
+
+    def _is_too_thin(item: dict[str, Any]) -> bool:
+        tr = item.get("temp_range")
+        tr_min = float(tr[0]) if isinstance(tr, list) and len(tr) >= 1 else -10.0
+        # 偏冷/微凉天气不选最低适温接近或高于当日怕热最高体感的夏装（如 17℃ 天不穿 22~35℃ 防晒衣或 20℃ 短袖衬衫）
+        return tr_min >= heat["adj_max_mid"] - 1.0
+
+    def eligible(predicate: Any) -> list[dict[str, Any]]:
+        strict = [
+            it for it in available_items
+            if it["id"] not in blocked_ids
+            and it["id"] not in too_warm_ids
+            and not _is_too_thin(it)
+            and predicate(it)
+        ]
+        if strict:
+            return strict
+        temp_ok = [
+            it for it in available_items
+            if it["id"] not in blocked_ids and it["id"] not in too_warm_ids and predicate(it)
+        ]
+        if temp_ok:
+            return temp_ok
+        cool_only = [it for it in available_items if it["id"] not in too_warm_ids and predicate(it)]
+        if cool_only:
+            return cool_only
+        clean_only = [it for it in available_items if it["id"] not in blocked_ids and predicate(it)]
+        if clean_only:
+            return clean_only
+        return [it for it in available_items if predicate(it)]
+
+    outers = eligible(lambda it: infer_item_layer(it["id"], items_by_id) == "外层")
+    mids = eligible(lambda it: infer_item_layer(it["id"], items_by_id) == "中层")
+    inners = eligible(lambda it: infer_item_layer(it["id"], items_by_id) == "内搭")
+    bottoms = eligible(lambda it: it.get("category") == "裤子")
+
+    # 构建符合当前温区档位的候选上装组合（单穿 / 轻叠穿 / 保暖叠穿）
+    upper_combos: list[list[dict[str, Any]]] = []
+    if heat["hot_day"]:
+        # 偏热夏感：单穿短袖 T / Polo，或短袖 T + 短袖衬衫/超薄防晒衣
+        for t in inners:
+            upper_combos.append([t])
+        for o in outers:
+            for t in inners:
+                upper_combos.append([o, t])
+    elif heat["prefer_short_sleeve_inner"]:
+        # 温暖（18~24℃）：早晚偏凉或大风/降雨时优先短袖 T + 薄外套/薄衬衫，否则也可单穿短袖
+        if heat["need_long_sleeve_layering"] or weather["need_windproof_or_umbrella"]:
+            for o in outers:
+                for t in inners:
+                    upper_combos.append([o, t])
+            if not upper_combos:
+                for t in inners:
+                    upper_combos.append([t])
+        else:
+            for t in inners:
+                upper_combos.append([t])
+            for o in outers:
+                for t in inners:
+                    upper_combos.append([o, t])
+    elif not heat["heavy_outer_allowed"]:
+        # 微凉（14~17℃）：套头卫衣 + 内搭打底 T，或薄外套 + 内搭 T
+        for m in mids:
+            if inners:
+                for t in inners[:6]:
+                    upper_combos.append([m, t])
+            else:
+                upper_combos.append([m])
+        for o in outers:
+            for t in inners:
+                upper_combos.append([o, t])
+    else:
+        # 明显降温（<14℃ 或早晚 <10℃ 且大风）：保暖外套 + 内搭/卫衣
+        for o in outers:
+            for t in inners:
+                upper_combos.append([o, t])
+            for m in mids:
+                upper_combos.append([o, m])
+        if not upper_combos:
+            for m in mids:
+                upper_combos.append([m])
+
+    if not upper_combos:
+        for it in inners or mids or outers:
+            upper_combos.append([it])
+
+    # 在 18~24℃ 非偏热天气下，若温度 < 22℃ 优先薄款长裤
+    if not heat["shorts_eligible"]:
+        long_bottoms = [b for b in bottoms if not is_shorts_item(b)]
+        if long_bottoms:
+            bottoms = long_bottoms
+
+    need_windproof = bool(weather["need_windproof_or_umbrella"])
+    prefer_shorts = bool(heat["hot_day"])
+
+    combo_a = _pick_best_combo(
+        candidate_uppers=upper_combos,
+        candidate_bottoms=bottoms,
+        continue_ids=continue_ids,
+        need_windproof=need_windproof,
+        prefer_shorts=prefer_shorts,
+    )
+    a_upper_ids = {it["id"] for it in combo_a if it.get("category") != "裤子"}
+    a_bottom_ids = {it["id"] for it in combo_a if it.get("category") == "裤子"}
+
+    combo_b = _pick_best_combo(
+        candidate_uppers=upper_combos,
+        candidate_bottoms=bottoms,
+        continue_ids=set(),
+        need_windproof=need_windproof,
+        prefer_shorts=prefer_shorts,
+        avoid_upper_ids=a_upper_ids,
+        avoid_bottom_ids=a_bottom_ids,
+    )
+
+    def format_plan(combo: list[dict[str, Any]], is_primary: bool) -> dict[str, Any]:
+        item_ids = sort_item_ids([it["id"] for it in combo], items_by_id)
+        ordered = [items_by_id[iid] for iid in item_ids]
+        uppers = [it for it in ordered if it.get("category") != "裤子"]
+        bottom = next((it for it in ordered if it.get("category") == "裤子"), ordered[-1])
+        has_outer = any(infer_item_layer(it["id"], items_by_id) == "外层" for it in uppers)
+        cont_names = [it["name"] for it in ordered if it["id"] in continue_ids]
+        cont_note = f"（续穿昨日：{cont_names[0]}）" if cont_names else ""
+
+        if heat["hot_day"]:
+            title = "清爽 Clean Fit 短打" if is_primary else "透气街头休闲备选"
+            layering_note = (
+                f"白天气温偏高，外搭敞开穿拉出纵向线条，热时随时脱掉单穿短袖最清爽{cont_note}。"
+                if has_outer
+                else f"全天体感偏热，直接单穿宽松短袖配短裤最透气，微卷袖口更显利落{cont_note}。"
+            )
+        elif heat["prefer_short_sleeve_inner"]:
+            title = "轻盈叠穿 Clean Fit" if is_primary else "日常清爽通勤备选"
+            layering_note = (
+                f"早晚微凉套上外层并挽袖至小臂，中午直接单穿短袖内搭不闷汗{cont_note}。"
+                if has_outer
+                else f"白天温暖，单穿短袖配轻便下装即可保持干爽利落{cont_note}。"
+            )
+        elif not heat["heavy_outer_allowed"]:
+            title = "微凉层次日常" if is_primary else "复古简约备选"
+            layering_note = f"微凉天气注意叠穿层次，内搭打底 T 适当露出 2~3cm 下摆更显比例{cont_note}。"
+        else:
+            title = "降温防风保暖" if is_primary else "机能休闲防寒备选"
+            layering_note = f"降温天气外层拉链/扣子按风力随时调节，进室内方便穿脱{cont_note}。"
+
+        colors = " + ".join(dict.fromkeys(str(it.get("color", "")) for it in ordered if it.get("color")))
+        highlight = (
+            f"中性色系（{colors}）明暗呼应干净耐看，严格避开冷却与超温单品，清爽利落不显闷{cont_note}。"
+        )
+        return {
+            "title": title,
+            "item_ids": item_ids,
+            "layering_note": layering_note,
+            "shoe_suggestion": _sandwich_shoe_suggestion(uppers, bottom),
+            "highlight": highlight,
+        }
+
+    weather_summary = (
+        f"今日{weather['weather_desc']}，预报 {fmt_num(weather['temp_min'])}~{fmt_num(weather['temp_max'])}℃"
+        f"（怕热体感约 {fmt_num(heat['adj_min_mid'])}~{fmt_num(heat['adj_max_mid'])}℃），"
+        f"温差 {fmt_num(weather['temp_diff'])}℃，最大风速 {fmt_num(weather['wind_speed_max'])} km/h。"
+    )
+
+    tip_parts: list[str] = []
+    if weather["precip_prob_max"] >= 30:
+        tip_parts.append(f"降水概率 {weather['precip_prob_max']}%，出门记得带折叠伞")
+    if weather["wind_speed_max"] >= 20.0:
+        tip_parts.append(f"海风偏大（{weather['wind_level']}级），注意防风")
+    if heat["hot_day"]:
+        tip_parts.append("白天怕热体感偏高，尽量选清爽短袖短裤并注意补水")
+    elif heat["need_long_sleeve_layering"]:
+        tip_parts.append("早晚与中午温差明显，建议按时段灵活穿脱外层")
+    else:
+        tip_parts.append("按早中晚体感随时微调衣着，保持干爽舒适")
+    tips = "；".join(tip_parts) + "。"
+
+    return {
+        "weather_summary": weather_summary,
+        "plan_a": format_plan(combo_a, is_primary=True),
+        "plan_b": format_plan(combo_b, is_primary=False),
+        "tips": tips,
+    }
+
+
+def _call_gemini_content(
+    client: genai.Client,
+    model_name: str,
+    prompt: str,
+    system_instruction: str,
+    schema: types.Schema,
+    thinking_mode_cache: dict[str, str],
+) -> Any:
+    """调用 Gemini 生成内容，优先启用轻量 thinking 预算以提速；若模型不支持则自动降级 thinking 配置。"""
+    modes_order = ("budget", "level_low", "none")
+    start_mode = thinking_mode_cache.get(model_name, "budget")
+    start_idx = modes_order.index(start_mode) if start_mode in modes_order else 0
+
+    for mode in modes_order[start_idx:]:
+        cfg_kwargs: dict[str, Any] = {
+            "system_instruction": system_instruction,
+            "response_mime_type": "application/json",
+            "response_schema": schema,
+            "temperature": 0.7,
+        }
+        if mode == "budget":
+            cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                thinking_budget=GEMINI_THINKING_BUDGET
+            )
+        elif mode == "level_low" and hasattr(types, "ThinkingLevel"):
+            cfg_kwargs["thinking_config"] = types.ThinkingConfig(
+                thinking_level=types.ThinkingLevel.LOW
+            )
+
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=prompt,
+                config=types.GenerateContentConfig(**cfg_kwargs),
+            )
+            thinking_mode_cache[model_name] = mode
+            return resp
+        except Exception as exc:
+            err_lower = str(exc).lower()
+            is_thinking_unsupported = mode != "none" and (
+                "thinking" in err_lower
+                and any(tok in err_lower for tok in ("400", "invalid_argument", "unsupported", "not support"))
+            )
+            if is_thinking_unsupported:
+                continue
+            raise
+
+    raise RuntimeError(f"模型 {model_name} 调用失败")
+
+
 def generate_outfit_recommendation(
     weather: dict[str, Any],
     available_items: list[dict[str, Any]],
     items_by_id: dict[str, dict[str, Any]],
     wear_analysis: dict[str, Any],
     api_key: str,
+    max_rounds: int = GEMINI_MAX_ROUNDS,
+    round_backoff_seconds: float = GEMINI_ROUND_BACKOFF_SECONDS,
 ) -> tuple[dict[str, Any], str]:
-    """调用 Gemini API 生成穿搭方案，支持 GEMINI_MODEL 覆盖与模型自动降级。"""
+    """调用 Gemini API 生成穿搭方案；支持 90s 超时、思考预算控制、2 轮跨模型退避重试与本地规则兜底。"""
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(timeout=GEMINI_HTTP_TIMEOUT_MS),
@@ -1120,78 +1528,107 @@ def generate_outfit_recommendation(
     blocked_ids = wear_analysis["blocked_ids"]
     blocked_reasons = wear_analysis.get("blocked_reasons") or {}
     model_candidates = resolve_gemini_models()
+    thinking_mode_cache: dict[str, str] = {}
 
-    model_failures: list[str] = []
+    all_failures: list[str] = []
 
-    for idx, model_name in enumerate(model_candidates):
-        prompt = base_prompt
-        last_error = ""
+    for round_idx in range(1, max_rounds + 1):
+        round_failures: list[str] = []
+        if round_idx > 1:
+            print(
+                f"      [RETRY] 正在进行第 {round_idx}/{max_rounds} 轮候选模型轮询"
+                f"（{' -> '.join(model_candidates)}）..."
+            )
 
-        for attempt in range(1, 3):
-            response = None
-            for api_try in range(1, 3):
-                try:
-                    response = client.models.generate_content(
-                        model=model_name,
-                        contents=prompt,
-                        config=types.GenerateContentConfig(
+        for idx, model_name in enumerate(model_candidates):
+            prompt = base_prompt
+            last_error = ""
+
+            for attempt in range(1, 3):
+                response = None
+                for api_try in range(1, 3):
+                    try:
+                        response = _call_gemini_content(
+                            client=client,
+                            model_name=model_name,
+                            prompt=prompt,
                             system_instruction=system_instruction,
-                            response_mime_type="application/json",
-                            response_schema=schema,
-                            temperature=0.7,
-                        ),
-                    )
-                    break
-                except Exception as exc:
-                    err_text = str(exc)
-                    last_error = f"API 调用异常：{err_text}"
-                    is_transient = any(
-                        token in err_text
-                        for token in ("503", "UNAVAILABLE", "500", "disconnected", "timeout", "Timeout")
-                    )
-                    if is_transient and api_try == 1:
-                        time.sleep(2)
-                        continue
+                            schema=schema,
+                            thinking_mode_cache=thinking_mode_cache,
+                        )
+                        break
+                    except Exception as exc:
+                        err_text = str(exc)
+                        last_error = f"API 调用异常：{err_text}"
+                        # 仅对瞬时断连做 1 次 2 秒原地重试；503/504/超时直接顺延下一个候选模型以加快本轮降级
+                        is_quick_disconnect = any(
+                            token in err_text
+                            for token in ("disconnected", "ConnectionReset", "RemoteProtocolError")
+                        )
+                        if is_quick_disconnect and api_try == 1:
+                            time.sleep(2)
+                            continue
+                        break
+
+                if response is None:
                     break
 
-            if response is None:
-                break
+                raw_text = response.text or ""
+                try:
+                    data = parse_json_text(raw_text)
+                except json.JSONDecodeError as exc:
+                    last_error = f"第 {attempt} 次返回不是合法 JSON：{exc}"
+                    prompt = (
+                        base_prompt
+                        + "\n\n【修正要求】上一次输出无法解析为合法 JSON，请严格仅输出符合 Schema 的 JSON。"
+                    )
+                    continue
 
-            raw_text = response.text or ""
-            try:
-                data = parse_json_text(raw_text)
-            except json.JSONDecodeError as exc:
-                last_error = f"第 {attempt} 次返回不是合法 JSON：{exc}"
+                is_valid, errors = validate_recommendation(
+                    data,
+                    items_by_id,
+                    blocked_ids,
+                    weather=weather,
+                    blocked_reasons=blocked_reasons,
+                )
+                if is_valid:
+                    return data, model_name
+
+                last_error = "; ".join(errors)
                 prompt = (
                     base_prompt
-                    + "\n\n【修正要求】上一次输出无法解析为合法 JSON，请严格仅输出符合 Schema 的 JSON。"
+                    + "\n\n【修正要求】上一次输出未通过校验，存在以下问题：\n- "
+                    + "\n- ".join(errors)
+                    + "\n请严格只从提供的 wardrobe 中选择真实存在、未处于洗衣冷却/禁穿期、且符合今日怕热体感温度（未超温偏厚）的单品 id，并保证每套都有完整上装与下装。"
                 )
-                continue
 
-            is_valid, errors = validate_recommendation(
-                data,
-                items_by_id,
-                blocked_ids,
-                weather=weather,
-                blocked_reasons=blocked_reasons,
+            round_failures.append(f"R{round_idx}:{model_name}: {last_error}")
+            if idx < len(model_candidates) - 1:
+                next_model = model_candidates[idx + 1]
+                print(
+                    f"      [WARN] 第 {round_idx} 轮模型 {model_name} 失败（{last_error}），自动降级至 {next_model}..."
+                )
+
+        all_failures.extend(round_failures)
+        if round_idx < max_rounds:
+            print(
+                f"      [WARN] 第 {round_idx}/{max_rounds} 轮全部候选模型均失败，"
+                f"等待 {int(round_backoff_seconds)} 秒后重试下一轮..."
             )
-            if is_valid:
-                return data, model_name
+            if round_backoff_seconds > 0:
+                time.sleep(round_backoff_seconds)
 
-            last_error = "; ".join(errors)
-            prompt = (
-                base_prompt
-                + "\n\n【修正要求】上一次输出未通过校验，存在以下问题：\n- "
-                + "\n- ".join(errors)
-                + "\n请严格只从提供的 wardrobe 中选择真实存在、未处于洗衣冷却/禁穿期、且符合今日怕热体感温度（未超温偏厚）的单品 id，并保证每套都有完整上装与下装。"
-            )
-
-        model_failures.append(f"{model_name}: {last_error}")
-        if idx < len(model_candidates) - 1:
-            next_model = model_candidates[idx + 1]
-            print(f"      [WARN] 模型 {model_name} 失败（{last_error}），自动降级至 {next_model}...")
-
-    raise RuntimeError(f"所有候选 Gemini 模型均失败：{' | '.join(model_failures)}")
+    print(
+        f"      [WARN] 全部 {max_rounds} 轮 Gemini 调用均失败，自动启用本地规则兜底引擎"
+        f"（失败记录数：{len(all_failures)}）。"
+    )
+    fallback_rec = build_local_fallback_recommendation(
+        weather=weather,
+        available_items=available_items,
+        items_by_id=items_by_id,
+        wear_analysis=wear_analysis,
+    )
+    return fallback_rec, LOCAL_FALLBACK_MODEL_TAG
 
 
 def load_cjk_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -1716,10 +2153,11 @@ def render_wechat_html(
     items_by_id: dict[str, dict[str, Any]],
     continue_streak_map: dict[str, int] | None = None,
     outfit_image_url: str = "",
+    fallback_notice: str = "",
 ) -> str:
     """渲染适合手机微信阅读的简洁 HTML 穿搭卡片。
 
-    版块顺序：顶部天气概况 -> Plan A 高亮卡片 -> Plan B 卡片 -> 早中晚温度简表 -> 出门贴士
+    版块顺序：（可选兜底提示）-> 顶部天气概况 -> Plan A 高亮卡片 -> Plan B 卡片 -> 早中晚温度简表 -> 出门贴士
     """
     diff_bg = "#f59e0b" if weather["need_layering"] else "#475569"
     diff_text = f"温差 {fmt_num(weather['temp_diff'])}℃"
@@ -1756,10 +2194,20 @@ def render_wechat_html(
     )
     weather_summary = recommendation.get("weather_summary", "")
     tips = recommendation.get("tips", "")
+    fallback_banner = (
+        f"""
+    <div style="background-color:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12px;line-height:1.45;padding:7px 12px;border-radius:10px;margin-bottom:10px;text-align:center;">
+      {esc(fallback_notice)}
+    </div>
+        """.strip()
+        if fallback_notice
+        else ""
+    )
 
     return f"""
 <div style="background-color:#f4f6f9;padding:12px 8px;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#1e293b;line-height:1.5;">
   <div style="max-width:520px;margin:0 auto;">
+    {fallback_banner}
 
     <!-- 1. 顶部天气概况 -->
     <div style="background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#334155 100%);background-color:#1e293b;color:#ffffff;border-radius:14px;padding:18px 16px 14px 16px;margin-bottom:14px;">
@@ -1909,12 +2357,16 @@ def save_push_payload(
     payload_path: Path = PUSH_PAYLOAD_PATH,
 ) -> Path:
     """将待推送的标题与穿搭数据暂存到本地临时文件，供 --step push 阶段读取。"""
+    fallback_notice = (
+        LOCAL_FALLBACK_NOTICE if used_model == LOCAL_FALLBACK_MODEL_TAG else ""
+    )
     payload = {
         "title": title,
         "weather": weather,
         "recommendation": recommendation,
         "continue_streak_map": continue_streak_map,
         "used_model": used_model,
+        "fallback_notice": fallback_notice,
     }
     payload_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
@@ -2019,12 +2471,16 @@ def run_push_from_payload(pushplus_token: str, outfit_image_url: str) -> None:
     _, items_by_id = load_wardrobe()
 
     title = str(payload["title"])
+    fallback_notice = str(payload.get("fallback_notice") or "").strip()
+    if not fallback_notice and payload.get("used_model") == LOCAL_FALLBACK_MODEL_TAG:
+        fallback_notice = LOCAL_FALLBACK_NOTICE
     html_content = render_wechat_html(
         weather=payload["weather"],
         recommendation=payload["recommendation"],
         items_by_id=items_by_id,
         continue_streak_map=payload.get("continue_streak_map") or {},
         outfit_image_url=outfit_image_url,
+        fallback_notice=fallback_notice,
     )
 
     print("[2/2] 正在通过 PushPlus 推送至微信...")
@@ -2074,12 +2530,16 @@ def main(argv: list[str] | None = None) -> None:
     ctx = run_generate_stage(gemini_api_key=gemini_api_key, total_steps=6)
 
     print("[5/6] 正在渲染卡片并推送至微信（PushPlus）...")
+    fallback_notice = (
+        LOCAL_FALLBACK_NOTICE if ctx["used_model"] == LOCAL_FALLBACK_MODEL_TAG else ""
+    )
     html_content = render_wechat_html(
         weather=ctx["weather"],
         recommendation=ctx["recommendation"],
         items_by_id=ctx["items_by_id"],
         continue_streak_map=ctx["wear_analysis"]["continue_streak_map"],
         outfit_image_url=outfit_image_url,
+        fallback_notice=fallback_notice,
     )
     send_pushplus(pushplus_token, ctx["title"], html_content)
     if outfit_image_url:
