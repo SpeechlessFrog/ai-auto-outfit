@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       gemini_model:
-        description: '可选：覆盖默认 Gemini 模型（留空则使用脚本默认 gemini-4-hydrogen）'
+        description: '可选：覆盖默认 Gemini 模型（留空则使用脚本默认 gemini-4-helium）'
         required: false
         default: ''
 

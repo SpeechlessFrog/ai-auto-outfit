@@ -5,7 +5,7 @@
 1. 加载本地 .env 或云端环境变量（兼容 HTTP_PROXY / HTTPS_PROXY、GEMINI_MODEL 与 OUTFIT_IMAGE_URL）
 2. 调用 Open-Meteo API 获取厦门翔安区当天预报
 3. 读取 data/wardrobe.json 可用单品与 data/history.json 近 7 天穿搭记录，计算连穿天数与洗衣冷却期
-4. 调用 Gemini API（默认 gemini-4-hydrogen，失败自动降级至 gemini-3.8-flash 等）生成严格 JSON 穿搭方案
+4. 调用 Gemini API（默认 gemini-4-helium，失败自动降级至 gemini-4-hydrogen / gemini-3.8-flash 等）生成严格 JSON 穿搭方案
 5. 从 assets/svgs/ 读取 Plan A 单品矢量图，合成为手账风拼图保存至 output/today_outfit.png
 6. 渲染移动端适配 HTML 卡片（若配置 OUTFIT_IMAGE_URL 则嵌入拼图）并通过 PushPlus 推送到微信
 7. 将今日 Plan A 单品 ID 写入 data/history.json（仅保留近 14 天）
@@ -48,8 +48,13 @@ CST = timezone(timedelta(hours=8))
 
 OPEN_METEO_URL = "https://api.open-meteo.com/v1/forecast"
 PUSHPLUS_URL = "https://www.pushplus.plus/send"
-DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
-FALLBACK_GEMINI_MODELS = ("gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash")
+DEFAULT_GEMINI_MODEL = "gemini-4-helium"
+FALLBACK_GEMINI_MODELS = (
+    "gemini-4-hydrogen",
+    "gemini-3.8-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+)
 GEMINI_HTTP_TIMEOUT_MS = 90_000
 GEMINI_THINKING_BUDGET = 1024
 GEMINI_MAX_ROUNDS = 2
